@@ -1,6 +1,6 @@
 # A Description is Worth a Million Clicks
 
-[Paper](https://ssrn.com/abstract=7733660) · [Interactive figures](https://andrefcruz.github.io/preferences-as-text/) · [Replication data](https://doi.org/10.5281/zenodo.25304576) · [Benchmark](https://huggingface.co/datasets/acruz/preferences-as-text) · [Citation](CITATION.cff)
+[📄 Paper](https://ssrn.com/abstract=7733660) · [📊 Interactive figures](https://andrefcruz.github.io/preferences-as-text/) · [📦 Replication data](https://doi.org/10.5281/zenodo.25304576) · [🤗 Benchmark](https://huggingface.co/datasets/acruz/preferences-as-text)
 
 This companion repository contains code to rerun the paper’s experiments and reproduce its tables and figures.
 
