@@ -10,7 +10,6 @@ Usage (from the repository root):
     python scripts/analysis/multi_llm_metrics.py --split validation
 """
 import argparse
-import glob
 import re
 import sys
 from pathlib import Path
@@ -21,7 +20,9 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from llms_for_md.utils.user_wise_metrics import _ndcg_at_k, _precision_at_k, _user_auc  # noqa: E402
+from llms_for_md.utils.user_wise_metrics import (  # noqa: E402
+    _ndcg_at_k, _precision_at_k, _user_auc, latest_predictions_csv,
+)
 import multi_llm_winrate_figures as W  # noqa: E402
 
 V_1M = "all-selected-models-cf-train-interactions-1M_sel-ndcg-at-10"
@@ -92,21 +93,27 @@ def collect(split: str, rng, results_root: Path, multi_llm_root: Path) -> pd.Dat
     trees = TREES if split == "test" else TREES_VALIDATION
     for model, (tree_name, v1, v2) in trees.items():
         tree = W.tree_path(tree_name, results_root, multi_llm_root)
-        variants = {"v1": Path(tree) / split / v1, "v2": Path(tree) / split / v2}
-        tables = {k: run_dirs_from_summary(p, split) if (p / "SUMMARY.md").exists() else {}
-                  for k, p in variants.items()}
+        cf_tree = tree
+        if tree_name in ("amazon_Movies_TV_gpt-5-mini", "amazon_Movies_TV_gpt-6-luna"):
+            cf_tree = W.tree_path(W.SOL_TREE, results_root, multi_llm_root)
+        tables = {}
         for comp, pat, vkey in COMPONENTS:
-            table = tables[vkey]
+            source = cf_tree if comp.startswith("CF (") or comp == "Popularity" else tree
+            variant = Path(source) / split / (v1 if vkey == "v1" else v2)
+            if variant not in tables:
+                summary = variant / "SUMMARY.md"
+                tables[variant] = run_dirs_from_summary(variant, split) if summary.exists() else {}
+            table = tables[variant]
             hits = [(k, r) for k, r in table.items() if re.match(pat, k) and r]
             if not hits:
-                print(f"[skip] {model:16s} {comp:22s} no {split} run in {variants[vkey].name}")
+                print(f"[skip] {model:16s} {comp:22s} no {split} run in {variant.name}")
                 continue
             label, run = hits[0]
-            preds = glob.glob(str(variants[vkey] / run / "*predictions*.csv"))
-            if len(preds) != 1:
-                print(f"[skip] {model:16s} {comp:22s} {run}: {len(preds)} predictions files")
+            preds = latest_predictions_csv(variant / run)
+            if preds is None:
+                print(f"[skip] {model:16s} {comp:22s} {run}: no matching predictions")
                 continue
-            pu = per_user(preds[0])
+            pu = per_user(str(preds))
             row = dict(model=model, component=comp, row_label=label, run=run, n_users=len(pu))
             for k, _, _ in METRICS:
                 x = pu[k].dropna().to_numpy()

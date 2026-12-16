@@ -31,6 +31,7 @@ if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
 from utils import plotting  # noqa: E402
+from llms_for_md.utils.user_wise_metrics import find_predictions_csv  # noqa: E402
 from main_paper_plots import (  # noqa: E402
     _apply_variant,
     _auto_suffix_variants,
@@ -211,10 +212,8 @@ def _find_default_cf_predictions(
         mk = (data.get("classifier_details", {}) or {}).get("model_kwargs", {}) or {}
         if dd.get("n_train_interactions") != cap or not _is_default_cf_hp(mk):
             continue
-        preds = sorted(glob.glob(str(Path(es).parent / "*_predictions.csv")))
-        if not preds:
-            return None
-        return pd.read_csv(preds[0], index_col=False)
+        preds = find_predictions_csv(Path(es))
+        return pd.read_csv(preds, index_col=False) if preds is not None else None
     return None
 
 

@@ -4,7 +4,7 @@ Resolves exactly the files ``multi_llm_winrate_figures.py`` reads (same selectio
 ``notebooks/plot_cf_scaling_curve.py``) and writes to the output directory:
 
   multi_llm_winrate_inputs.csv        one row per (figure, model, metric, role, n): the predictions CSV used, its
-                                      real path (symlinks resolved), size and md5
+                                      path relative to its results root, size and md5
   multi_llm_winrate_curves.csv        the plotted win-rates: figure, model, metric, n_train_interactions, win_rate,
                                       n_users
   multi_llm_winrate_cf_sweeps.csv.gz  one row per CF eval_stats in every CF tree used (validation + test): config,
@@ -107,12 +107,23 @@ def collect(entries: dict) -> tuple[pd.DataFrame, pd.DataFrame, set[str]]:
     return pd.DataFrame(rows), pd.DataFrame(curves), cf_trees
 
 
-def annotate(inputs: pd.DataFrame) -> pd.DataFrame:
+def relative_path(path: Path, roots: tuple[Path, ...]) -> str:
+    """Keep local parent directories out of exported filenames."""
+    for root in roots:
+        if path.is_relative_to(root):
+            return str(path.relative_to(root))
+    return str(Path(*path.parts[-2:]))
+
+
+def annotate(inputs: pd.DataFrame, roots: tuple[Path, ...]) -> pd.DataFrame:
     info = {}
     for p in inputs.path.unique():
         real = Path(p).resolve()
-        info[p] = dict(real_path=str(real), size_bytes=real.stat().st_size, md5=md5(real))
-    return inputs.join(pd.DataFrame.from_dict(info, orient="index"), on="path")
+        info[p] = dict(real_path=relative_path(real, roots), size_bytes=real.stat().st_size, md5=md5(real))
+    result = inputs.join(pd.DataFrame.from_dict(info, orient="index"), on="path")
+    result["path"] = result.path.map(lambda p: relative_path(Path(p).absolute(), roots))
+    result["tree"] = result.tree.map(lambda p: Path(p).name)
+    return result
 
 
 def cf_sweeps(cf_trees: set[str]) -> pd.DataFrame:
@@ -134,7 +145,8 @@ def cf_sweeps(cf_trees: set[str]) -> pd.DataFrame:
                 dd = data.get("data_details", {})
                 mk = data.get("classifier_details", {}).get("model_kwargs", {})
                 row = dict(tree=Path(tree).name, split=split, run=str(es.parent.relative_to(Path(tree, split))),
-                           real_dir=str(real.parent), actual_n=P._resolve_actual_n(dd, AXIS), pool=P._compute_pool(dd),
+                           real_dir=relative_path(real.parent, (Path(tree).resolve().parent,)),
+                           actual_n=P._resolve_actual_n(dd, AXIS), pool=P._compute_pool(dd),
                            fingerprint=P._fingerprint(mk), model_kwargs=json.dumps(mk, sort_keys=True))
                 for m in METRICS:
                     row[m] = load_aggregate_metric(es, data, m, write_cache=False)
@@ -153,7 +165,7 @@ def main() -> None:
     out_dir = args.out_dir or multi_llm_root / "multi_llm"
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs, curves, cf_trees = collect(figure_entries(results_root, multi_llm_root))
-    inputs = annotate(inputs)
+    inputs = annotate(inputs, (results_root.resolve(), multi_llm_root.resolve()))
     inputs.to_csv(out_dir / "multi_llm_winrate_inputs.csv", index=False)
     curves.to_csv(out_dir / "multi_llm_winrate_curves.csv", index=False)
     uniq = inputs.drop_duplicates("real_path")

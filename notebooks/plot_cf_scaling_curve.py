@@ -1,16 +1,9 @@
 #!/usr/bin/env python
-"""CF `n_train_users` scaling-curve line plots.
+"""Plot collaborative filtering performance against training size.
 
-For each dataset, plot the best CF model's user_wise_auc as a function of
-the **actual** number of training users used. The x-value for each run is
-`min(configured_n_train_users, pool)` — so a configured cap of 3M on a pool
-of 1.2M shows up at x=1.2M, not x=3M. Full-train (no cap) runs are
-included automatically and contribute a point at x=pool. Configured caps
-that clamp to the same actual N (e.g., 300K, 1M, 3M on a pool of 277K)
-collapse into one point, with the best-by-val config chosen across them.
-
-Missing (dataset, N) target-split cells fall back to the val-best config's
-val AUC (marked with hollow markers and dashed connecting segments).
+Select configurations by validation score at each size. If a configuration
+was run more than once, use the latest run in each split. A missing test
+result falls back to the validation score and is marked on the plot.
 
 Outputs:
   - Per-dataset: imgs/<dataset>/<split>/cf_scaling_curve.<split>.{png,pdf}
@@ -38,6 +31,8 @@ from matplotlib.ticker import FuncFormatter, LogLocator  # noqa: E402
 from llms_for_md.utils.user_wise_metrics import (  # noqa: E402
     SUPPORTED_METRICS,
     compute_per_user_metric_from_csv,
+    find_predictions_csv,
+    latest_predictions_csv,
     load_aggregate_metric,
     metric_display_label,
     metric_filename_slug,
@@ -70,7 +65,7 @@ LLM_TEST_MODEL = "azure/gpt-5"
 LLM_VAL_MODEL = "azure/gpt-5-mini"
 
 # Config fingerprint for val→target matching. Matches
-# scripts/summarize_best_results.py:33 (CF_MODEL_KWARGS_KEYS), with the
+# scripts/results/summarize_best_results.py (CF_MODEL_KWARGS_KEYS), with the
 # data-side `label_prevalence` appended (it's typically None in
 # model_kwargs, but kept for symmetry across configs).
 FINGERPRINT_KEYS = ("factors", "iterations", "regularization", "alpha",
@@ -91,7 +86,7 @@ INTERACTIONS_TOLERANCE_REL = 0.02
 
 # Select CF configurations by validation score at each training size.
 # The paper uses --selection-metric user_wise_ndcg_at_10.
-_SELECTION_METRIC = "user_wise_auc"
+_SELECTION_METRIC = "user_wise_ndcg_at_10"
 
 
 def configure_layout(*, results_root: Path | None = None,
@@ -229,10 +224,7 @@ def _resolve_actual_n(dd: dict, axis: str) -> int | None:
       and 3,000,022) share a bucket. When `actual` is far below the
       configured cap (pool exhausted), `actual` is kept as-is so the
       point lands at the true train size. Excludes runs that don't have
-      `n_train_interactions_actual` recorded (the old users-axis
-      ablation runs and full-train runs that pre-date the interactions-
-      cap pipeline). This keeps the two axes consulting independent sets
-      of CF runs."""
+      `n_train_interactions_actual` recorded."""
     if axis == "users":
         if dd.get("n_train_interactions") is not None:
             return None
@@ -254,13 +246,28 @@ def _resolve_actual_n(dd: dict, axis: str) -> int | None:
     raise ValueError(f"unknown axis: {axis!r}")
 
 
+def _run_order(data, path):
+    """Match the result summarizer's timestamp and modification-time order."""
+    return data.get("results_file_prefix") or "", path.stat().st_mtime, str(path.resolve())
+
+
+def _latest_cf_rows(rows):
+    """Keep one run per training size and configuration, independent of scores."""
+    latest = {}
+    for row in rows:
+        key = (row["actual_n"], row["fingerprint"])
+        if key not in latest or row["run_order"] > latest[key]["run_order"]:
+            latest[key] = row
+    return latest
+
+
 def _load_split(dataset: str, split: str, metric: str,
                 axis: str = "users") -> list[dict]:
     """Return one row per CF eval_stats.json under results/<dataset>/<split>.
 
     Filtering and `actual_n` binning depend on `axis`:
       - `axis="users"`: include only runs without an `n_train_interactions`
-        cap (i.e. the users-axis ablation + full-train runs). `actual_n` =
+        cap. `actual_n` =
         min(configured_n_train_users, pool) or pool for full-train.
       - `axis="interactions"`: include only runs that record
         `n_train_interactions_actual`. `actual_n` = that field directly.
@@ -325,6 +332,7 @@ def _load_split(dataset: str, split: str, metric: str,
             "select": float(select),
             "report": float(report),
             "fingerprint": _fingerprint(model_kwargs),
+            "run_order": _run_order(data, es_path),
         })
     return rows
 
@@ -348,16 +356,11 @@ def _load_full_train_cf_metric(dataset: str, split: str,
 
 
 def _load_llm_test_auc(dataset: str, metric: str) -> float | None:
-    """Return the ``LLM_TEST_MODEL`` (default gpt-5) LLM test value of
-    *metric* for a dataset, or None
-    if unavailable. Ranks candidate runs by ``_SELECTION_METRIC`` and
-    reports the chosen run's *metric* value. In practice the project ships
-    one LLM run per dataset,
-    so the ranking is effectively over one element."""
+    """Return the latest matching test run's value for the requested metric."""
     split_dir = RESULTS_ROOT / dataset / "test"
     if not split_dir.is_dir():
         return None
-    best_select: float | None = None
+    newest = None
     best_report: float | None = None
     seen_paths: set[str] = set()
     # Some datasets' LLM runs only exist via cross-dataset symlinks under
@@ -380,12 +383,9 @@ def _load_llm_test_auc(dataset: str, metric: str) -> float | None:
         report = load_aggregate_metric(fp, data, metric)
         if report is None:
             continue
-        select = (report if _SELECTION_METRIC == metric
-                  else load_aggregate_metric(fp, data, _SELECTION_METRIC))
-        if select is None:
-            continue
-        if best_select is None or select > best_select:
-            best_select = select
+        order = _run_order(data, fp)
+        if newest is None or order > newest:
+            newest = order
             best_report = report
     return best_report
 
@@ -393,30 +393,21 @@ def _load_llm_test_auc(dataset: str, metric: str) -> float | None:
 def _best_by_val(dataset: str, metric: str, target_split: str,
                  axis: str = "users") -> dict[int, tuple[float, bool]]:
     """{actual_n: (report_value, is_fallback)}. `actual_n` is in the units
-    of `axis`: training users (users-axis ablation) or training interactions
-    (interactions-axis ablation). Configured caps ≥ the pool of that axis
+    of `axis`: training users or interactions. Configured caps ≥ the pool of that axis
     collapse to the same actual_n, and the best-by-val is chosen across
     all their configs. See `_resolve_actual_n` for the filtering rules
     that separate the two ablation result sets.
 
-    Selection (val-best) uses ``_SELECTION_METRIC`` (default
-    ``user_wise_auc``); the emitted value is the matched target row's
-    ``metric`` (the plot's reporting metric). When ``_SELECTION_METRIC ==
-    metric`` the two collapse and this is identical to the pre-split
-    behavior."""
+    Select by validation NDCG@10 by default and report the requested metric
+    for the corresponding run on the target split."""
     val_rows = _load_split(dataset, "validation", metric, axis=axis)
     target_rows = (val_rows if target_split == "validation"
                    else _load_split(dataset, target_split, metric, axis=axis))
 
-    target_lookup: dict[tuple[int, tuple], float] = {}
-    for r in target_rows:
-        key = (r["actual_n"], r["fingerprint"])
-        prev = target_lookup.get(key)
-        if prev is None or r["report"] > prev:
-            target_lookup[key] = r["report"]
+    target_lookup = _latest_cf_rows(target_rows)
 
     best_per_n: dict[int, dict] = {}
-    for r in val_rows:
+    for r in _latest_cf_rows(val_rows).values():
         n = r["actual_n"]
         cur = best_per_n.get(n)
         if cur is None or r["select"] > cur["select"]:
@@ -426,7 +417,7 @@ def _best_by_val(dataset: str, metric: str, target_split: str,
     for n, r in best_per_n.items():
         key = (n, r["fingerprint"])
         if key in target_lookup:
-            out[n] = (target_lookup[key], False)
+            out[n] = (target_lookup[key]["report"], False)
         else:
             # Fallback: val-best config's val report-metric (marked as
             # fallback). Less biased than max-over-completed-at-N, which
@@ -1624,14 +1615,14 @@ def _load_cf_runs_full(dataset: str, split: str, metric: str,
             continue
         model_kwargs = data.get("classifier_details", {}).get(
             "model_kwargs", {})
-        preds = list(es_path.parent.glob("*_predictions.csv"))
         rows.append({
             "actual_n": actual_n,
             "pool": pool,
             "select": float(select),
             "report": float(report),
             "fingerprint": _fingerprint(model_kwargs),
-            "predictions_path": preds[0] if preds else None,
+            "run_order": _run_order(data, es_path),
+            "predictions_path": find_predictions_csv(es_path),
         })
     return rows
 
@@ -1642,21 +1633,16 @@ def _best_cf_paths_per_n(dataset: str, metric: str, target_split: str,
     path of the val-best config's target-split run. Skips entries where
     the target-split run is missing (fallback case — invalid for per-user
     win-rate) or the predictions CSV is absent. Selection of val-best uses
-    ``_SELECTION_METRIC`` (default ``user_wise_auc``)."""
+    ``_SELECTION_METRIC`` (default ``user_wise_ndcg_at_10``)."""
     val_rows = _load_cf_runs_full(dataset, "validation", metric, axis=axis)
     target_rows = (val_rows if target_split == "validation"
                    else _load_cf_runs_full(dataset, target_split, metric,
                                            axis=axis))
 
-    target_lookup: dict = {}
-    for r in target_rows:
-        key = (r["actual_n"], r["fingerprint"])
-        prev = target_lookup.get(key)
-        if prev is None or r["report"] > prev["report"]:
-            target_lookup[key] = r
+    target_lookup = _latest_cf_rows(target_rows)
 
     best_per_n: dict[int, dict] = {}
-    for r in val_rows:
+    for r in _latest_cf_rows(val_rows).values():
         n = r["actual_n"]
         cur = best_per_n.get(n)
         if cur is None or r["select"] > cur["select"]:
@@ -1678,7 +1664,7 @@ def _best_cf_paths_per_n(dataset: str, metric: str, target_split: str,
 def _baseline_predictions_csv(dataset: str, split: str, *,
                               model_match: str, model_value: str,
                               metric: str) -> Path | None:
-    """Find the best-AUC predictions CSV for a baseline model in `dataset`
+    """Find the latest predictions CSV for a baseline model in `dataset`
     on `split`. `model_match` is the classifier_details field to filter on:
     `"model_name"` (LLMs) or `"class_name"` (PopularityClassifier).
     Returns None if no matching run exists or its predictions CSV is
@@ -1686,7 +1672,7 @@ def _baseline_predictions_csv(dataset: str, split: str, *,
     target_dir = RESULTS_ROOT / dataset / split
     if not target_dir.is_dir():
         return None
-    runs: list[tuple[float, Path]] = []
+    runs: list[tuple[tuple, Path]] = []
     seen: set[str] = set()
     for fp_str in _glob.glob(str(target_dir / "**" / "*eval_stats.json"),
                              recursive=True):
@@ -1703,13 +1689,13 @@ def _baseline_predictions_csv(dataset: str, split: str, *,
         cd = data.get("classifier_details", {})
         if cd.get(model_match) != model_value:
             continue
-        auc = load_aggregate_metric(es, data, metric)
-        if auc is None:
+        value = load_aggregate_metric(es, data, metric)
+        if value is None:
             continue
-        preds = list(es.parent.glob("*_predictions.csv"))
+        preds = find_predictions_csv(es)
         if not preds:
             continue
-        runs.append((float(auc), preds[0]))
+        runs.append((_run_order(data, es), preds))
     if not runs:
         return None
     return max(runs, key=lambda x: x[0])[1]
@@ -2325,8 +2311,7 @@ def run_winrate_grid(split: str, datasets: list[tuple[str, str]],
 
     Output basename: `cf_winrate_grid_x-<mode>` (no per-metric slug — the
     grid spans the fixed `_WINRATE_GRID_METRICS` set), with a `_sel-<slug>`
-    suffix when `_SELECTION_METRIC` differs from the standalone default
-    `user_wise_auc` so non-default-selection renders coexist on disk."""
+    suffix for non-AUC selection to keep the metric variants separate."""
     cache: dict = {}
     print(f"\n=== win-rate-grid  split={split} ===")
     sel = ("" if _SELECTION_METRIC == "user_wise_auc"
@@ -2381,7 +2366,7 @@ MULTI_MODEL_COLORS = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e",
 def _multi_model_baseline_csv(tree: str, split: str, spec: str,
                               metric: str) -> Path | None:
     """Predictions CSV of the baseline an entry is compared against.
-    `spec` is either an LLM `model_name` (best run of that model on the
+    `spec` is either an LLM `model_name` (latest run of that model on the
     split, as in the paper's win-rate plots) or `run:<dir>` naming one run
     directory (absolute, or relative to `<tree>/<split>/`) — used for
     val-selected models such as the categorical MLP, whose run must come
@@ -2392,8 +2377,7 @@ def _multi_model_baseline_csv(tree: str, split: str, spec: str,
         run = Path(spec[len("run:"):])
         if not run.is_absolute():
             run = RESULTS_ROOT / tree / split / run
-        preds = sorted(run.glob("*_predictions.csv"))
-        return preds[0] if preds else None
+        return latest_predictions_csv(run)
     return _baseline_predictions_csv(tree, split, model_match="model_name",
                                      model_value=spec, metric=metric)
 
@@ -3496,13 +3480,10 @@ def main() -> None:
                          "user_wise_ndcg_at_10 and user_wise_mrr are "
                          "computed once from the predictions CSV and "
                          "cached in a sidecar JSON next to eval_stats.")
-    ap.add_argument("--selection-metric", default="user_wise_auc",
+    ap.add_argument("--selection-metric", default="user_wise_ndcg_at_10",
                     choices=list(SUPPORTED_METRICS),
                     help="Metric used to pick the val-best CF config per "
-                         "actual_n (and to rank gpt-5 LLM runs, though "
-                         "there is typically one LLM run per dataset). "
-                         "Default: user_wise_auc. The paper selects on "
-                         "user_wise_ndcg_at_10 regardless of the metric plotted.")
+                         "actual_n. Default: user_wise_ndcg_at_10.")
     ap.add_argument("--splits", nargs="+",
                     default=["validation", "test"],
                     choices=["validation", "test"],

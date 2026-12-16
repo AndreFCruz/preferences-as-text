@@ -261,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .taglist .tg{background:var(--cp);color:var(--ink);padding:1px 2px;border-bottom:2px solid var(--c);white-space:nowrap}
 .taglist .pu{color:var(--ink3)}
 
-/* round 5: link line, summary, smaller Fig. 1 */
+/* link line, summary, smaller Fig. 1 */
 .toplinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-family:var(--sans);font-size:.9rem}
 .toplinks a{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
 .toplinks a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
@@ -275,7 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .fig1-wide{max-width:82%;margin:0 auto}
 @media (max-width:1040px){ .masthead .gutter-empty{display:none} }
 
-/* round 6: example-user showcase */
+/* example-user showcase */
 .sc-note{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--ink2);max-width:52rem;margin:10px 0 0}
 .sc-panel .field{margin-bottom:2px}
 .sc-ds{font-family:var(--sans);font-size:.86rem;font-weight:600;margin:12px 0 4px;line-height:1.35}
@@ -360,7 +360,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   .profile-scroll{max-height:none;overflow:visible;border-bottom:0}
 }
 
-/* round 6: page tabs and benchmark page */
+/* page tabs and benchmark page */
 .masthead{padding-bottom:14px}
 .pagetabs{border-bottom:1px solid var(--rule)}
 .pt-inner{display:flex;gap:28px;margin-left:calc(var(--gut) + var(--gap))}
@@ -426,7 +426,7 @@ pre.nb-out{background:transparent;border:0;border-left:2px solid var(--rule);bor
 :root[data-theme="dark"] .theme-toggle .to-light{display:inline-flex}
 @media (max-width:820px){ .theme-toggle{top:6px;right:10px} .js .masthead h1{padding-right:30px} }
 
-/* round 8: the paper's figures drawn from data (js/paperfigs.js, css/paperfigs.css). The chrome (font, ink,
+/* the paper's figures drawn from data (js/paperfigs.js, css/paperfigs.css). The chrome (font, ink,
    grid, frame, background) follows the site's palette and its light/dark toggle; the data colours stay the paper's. */
 :root{--pf-font:var(--sans);--fig-bg:#ffffff;--fig-grid:#dedbd3;--fig-frame:#cdc9be}
 :root[data-theme="dark"]{--fig-bg:#191a1a;--fig-grid:#333433;--fig-frame:#4a4b49}
@@ -455,7 +455,7 @@ details.mf>.fig{margin:2px 0 20px}
   .mf-ref{width:4.6rem}
 }
 
-/* ===== round 11: one visual system. Cool neutral ground, lighter panels for sub-components, navy ink, the
+/* one visual system. Cool neutral ground, lighter panels for sub-components, navy ink, the
    paper's three representation colours as accents, IBM Plex Sans throughout, 3 px corners, one dark navy band
    (Models). Later rules override the older ones above. ===== */
 :root{

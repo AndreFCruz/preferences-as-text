@@ -221,10 +221,47 @@ def selected_models_dirname(base: str = DEFAULT_SELECTED_MODELS_BASE,
 
 # ── Per-user computation ────────────────────────────────────────────────────
 
+def _paper_comparisons():
+    """Ascending bitonic merges for the paper's 50-item candidate lists."""
+    # Merge adjacent sorted blocks. Compare mirrored elements first, then
+    # compare pairs at decreasing distances. Missing lanes act as +infinity.
+    for width in (2, 4, 8, 16, 32, 64):
+        distance = width // 2
+        while distance:
+            mask = width - 1 if distance == width // 2 else distance
+            for i in range(50):
+                j = i ^ mask
+                if i < j < 50:
+                    yield i, j
+            distance //= 2
+
+
+_PAPER_COMPARISONS = tuple(_paper_comparisons())
+
+
+def paper_argsort(scores: np.ndarray) -> np.ndarray:
+    """Match the paper's NumPy 2.3.5 AVX2 tie order on every CPU.
+
+    The published metrics depend on the input order when scores tie. Use
+    the same compare-exchange sequence for tied 50-item lists, swapping
+    only strict inversions. Other sizes retain NumPy's usual behavior.
+    """
+    if scores.shape != (50,) or not np.isfinite(scores).all():
+        return np.argsort(scores)
+    values = scores.tolist()
+    if len(set(values)) == 50:
+        return np.argsort(scores)
+    order = list(range(50))
+    for i, j in _PAPER_COMPARISONS:
+        if values[order[i]] > values[order[j]]:
+            order[i], order[j] = order[j], order[i]
+    return np.asarray(order, dtype=np.intp)
+
+
 def _ndcg_at_k(labels: np.ndarray, scores: np.ndarray, k: int = 10) -> float:
     if labels.size == 0:
         return float("nan")
-    order = np.argsort(-scores)
+    order = paper_argsort(-scores)
     ranked = labels[order][:k]
     discounts = np.log2(np.arange(1, ranked.size + 1) + 1)
     dcg = float(np.sum((2 ** ranked - 1) / discounts))
@@ -237,7 +274,7 @@ def _precision_at_k(labels: np.ndarray, scores: np.ndarray,
                     k: int = 10) -> float:
     if labels.size == 0:
         return float("nan")
-    order = np.argsort(-scores)
+    order = paper_argsort(-scores)
     topk = labels[order][:k]
     return float(topk.sum()) / float(k)
 
@@ -249,7 +286,7 @@ def _recall_at_k(labels: np.ndarray, scores: np.ndarray,
     total_pos = float(labels.sum())
     if total_pos == 0.0:
         return float("nan")
-    order = np.argsort(-scores)
+    order = paper_argsort(-scores)
     topk = labels[order][:k]
     return float(topk.sum()) / total_pos
 
@@ -257,7 +294,7 @@ def _recall_at_k(labels: np.ndarray, scores: np.ndarray,
 def _reciprocal_rank(labels: np.ndarray, scores: np.ndarray) -> float:
     if labels.size == 0:
         return float("nan")
-    order = np.argsort(-scores)
+    order = paper_argsort(-scores)
     ranked = labels[order]
     hits = np.where(ranked == 1)[0]
     if hits.size == 0:
@@ -365,11 +402,11 @@ def _atomic_write_json(path: Path, payload: dict) -> None:
             pass
 
 
-def _find_predictions_csv(eval_stats_path: Path) -> Path | None:
+def find_predictions_csv(eval_stats_path: Path) -> Path | None:
     """Locate the predictions CSV that matches *eval_stats_path*.
 
     Convention: ``<prefix>_eval_stats.json`` ↔ ``<prefix>_predictions.csv``.
-    Falls back to the first ``*_predictions.csv`` in the same directory.
+    Allow a single unnamed alternative only when the directory is unambiguous.
     """
     name = eval_stats_path.name
     if name.endswith("_eval_stats.json"):
@@ -378,7 +415,21 @@ def _find_predictions_csv(eval_stats_path: Path) -> Path | None:
         if cand.exists():
             return cand
     matches = list(eval_stats_path.parent.glob("*_predictions.csv"))
-    return matches[0] if matches else None
+    if len(matches) == 1 and len(list(eval_stats_path.parent.glob("*eval_stats.json"))) <= 1:
+        return matches[0]
+    return None
+
+
+def latest_predictions_csv(directory: Path) -> Path | None:
+    """Return the predictions for the latest run in a selected model directory."""
+    files = sorted(directory.glob("*eval_stats.json"))
+    if files:
+        return find_predictions_csv(files[-1])
+    matches = list(directory.glob("*_predictions.csv"))
+    return matches[0] if len(matches) == 1 else None
+
+
+RANKING_VERSION = 1
 
 
 def load_aggregate_metric(eval_stats_path: Path,
@@ -413,12 +464,14 @@ def load_aggregate_metric(eval_stats_path: Path,
     sidecar = sidecar_path_for(eval_stats_path)
     cached = _load_sidecar(sidecar)
     entry = cached.get(metric)
-    if isinstance(entry, dict) and "mean" in entry:
+    has_mean = isinstance(entry, dict) and "mean" in entry
+    if has_mean and entry.get("ranking_version") == RANKING_VERSION:
         return float(entry["mean"])
 
-    csv = _find_predictions_csv(eval_stats_path)
+    csv = find_predictions_csv(eval_stats_path)
     if csv is None:
-        return None
+        # The paper archive intentionally stores only means for most sweep runs.
+        return float(entry["mean"]) if has_mean else None
     try:
         series = compute_per_user_metric_from_csv(csv, metric)
     except (ValueError, OSError):
@@ -426,7 +479,7 @@ def load_aggregate_metric(eval_stats_path: Path,
     mean = float(series.mean()) if len(series) else None
     if mean is None or not np.isfinite(mean):
         return None
-    if write_cache:
-        cached[metric] = {"mean": mean}
+    if write_cache and not has_mean:
+        cached[metric] = {"mean": mean, "ranking_version": RANKING_VERSION}
         _atomic_write_json(sidecar, cached)
     return mean

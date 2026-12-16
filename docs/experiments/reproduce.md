@@ -43,8 +43,10 @@ Open `out-tables/tables/results_tables.pdf`.
 
 ## Checks
 
-- The script compares both LaTeX tables with the references, including all 432 scores, model labels and significance marks.
+- The script compares both LaTeX tables with the references, including all 432 scores, model labels and significance marks. The 50-item rankings use a portable implementation of the original NumPy 2.3.5 AVX2 tie order. Keep the archived row order.
 - It reports a match or difference for each plot PDF after ignoring creation times.
 - Missing outputs or table differences cause a nonzero exit.
+
+For tied MRR and recall scores, the tables reverse an ascending sort. The win-rate plots sort negated scores. These conventions preserve the published results.
 
 Use the [reference versions](../../requirements/paper.txt) and preserve the archive's file order and symbolic links. On Linux, verify the extracted files with `(cd paper && sha256sum --quiet -c paper-results.sha256)`.

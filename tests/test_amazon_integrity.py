@@ -660,3 +660,13 @@ class TestPairsSidecar:
         base = ["--dataset-type", "amazon", "--db-path", "x", "--train-user-profiles-path", "p", "--output-path", "o"]
         assert parser.parse_args(base).overwrite is False
         assert parser.parse_args(base + ["--overwrite"]).overwrite is True
+
+
+    def test_repeated_eval_parameters(self):
+        import generate_train_tabular_pairs as gen
+
+        args = gen._setup_arg_parser().parse_args([
+            "--dataset-type", "amazon", "--db-path", "db", "--train-user-profiles-path", "p",
+            "--output-path", "o", "--eval-params", "a=3", "--eval-params", "b=False", "c=0.25",
+        ])
+        assert gen._parse_eval_params(args.eval_param_pairs) == {"a": 3, "b": False, "c": 0.25}

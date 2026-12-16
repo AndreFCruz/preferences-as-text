@@ -101,7 +101,7 @@ pcsc._glob = _CachedGlobProxy()
 _JSON_PROXY = _CachedJsonProxy()
 pcsc.json = _JSON_PROXY
 # load_aggregate_metric → _load_sidecar also calls ``json.load(fh)``
-# (`llms_for_md/utils/user_wise_metrics.py:349`) for every NDCG@10 / MRR
+# (`llms_for_md/utils/user_wise_metrics.py`) for every NDCG@10 / MRR
 # / R@10 lookup, so the per-file sidecar would otherwise be re-parsed
 # 10× across our (reporting × selection) grid. Share the same cache.
 from llms_for_md.utils import user_wise_metrics as _uwm  # noqa: E402
@@ -178,7 +178,7 @@ def _compute_family_combo(reporting_metric: str, selection_metric: str
     Reuses the plotting module's `_curve_xy`, `_aggregate_curve`, and
     `_interpolate_intersection` verbatim — same call chain as
     `_draw_hero_family_foreground` + `_draw_hero_avg_crossing_star`
-    (notebooks/plot_cf_scaling_curve.py:1104, 1170)."""
+    (notebooks/plot_cf_scaling_curve.py)."""
     pcsc._SELECTION_METRIC = selection_metric
     import numpy as np
     rows: list[dict] = []

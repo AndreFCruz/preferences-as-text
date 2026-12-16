@@ -7,6 +7,7 @@
     "job_gpu_memory_gb": 120,
     "job_gpu_cuda_capability": "9.0",
     "job_disk_gb": 300,
+    "dataset": "amazon",
     "model_name": "Qwen/Qwen3-Embedding-8B",
     "validation_user_profiles_path": "${LLMS_FOR_MD_DATA_DIR}/amazon/user_profiles/user_profiles_amazon_digital_music_azure_gpt_5_mini_validation_93cc9537.json",
     "test_user_profiles_path": "${LLMS_FOR_MD_DATA_DIR}/amazon/user_profiles/user_profiles_amazon_digital_music_azure_gpt_5_test_93cc9537.json",

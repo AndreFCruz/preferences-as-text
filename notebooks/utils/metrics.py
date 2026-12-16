@@ -1,5 +1,7 @@
 import numpy as np
 from sklearn import metrics
+
+from llms_for_md.utils.user_wise_metrics import paper_argsort
 # flake8: noqa: E731, C901
 
 
@@ -64,7 +66,7 @@ def precision_at_k(df, k=10):
     labels = df['label'].to_numpy()
 
     # Get indices of top k scores
-    top_k_indices = np.argsort(scores)[-k:]
+    top_k_indices = paper_argsort(scores)[-k:]
 
     # Proportion of top k items that are relevant
     return labels[top_k_indices].mean()
@@ -90,7 +92,7 @@ def recall_at_k(df, k=10):
     labels = df['label'].to_numpy()
 
     # Get indices of top k scores
-    top_k_indices = np.argsort(scores)[-k:]
+    top_k_indices = paper_argsort(scores)[-k:]
 
     # Proportion of relevant items that are retrieved in the top k
     total_relevant_items = labels.sum()
@@ -186,7 +188,7 @@ def mean_reciprocal_rank_np(y_true, y_pred):
     float
         Mean Reciprocal Rank score.
     """
-    sorted_indices = np.argsort(y_pred)[::-1]
+    sorted_indices = paper_argsort(y_pred)[::-1]
     relevant_ranks = np.where(y_true[sorted_indices] == 1)[0]
     if relevant_ranks.size == 0:
         return 0.0
@@ -213,7 +215,7 @@ def ndcg_at_k(df, k=10):
     labels = df['label'].to_numpy()
 
     # Sort indices by predicted score in descending order
-    order = np.argsort(-scores)
+    order = paper_argsort(-scores)
     ranked_labels = labels[order][:k]
 
     # Calculate Discounted Cumulative Gain (DCG)

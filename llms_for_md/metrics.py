@@ -4,6 +4,8 @@
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
+from llms_for_md.utils.user_wise_metrics import paper_argsort
+
 
 def compute_metrics(
     y_true: np.ndarray,
@@ -42,7 +44,7 @@ def compute_metrics(
     precision_at_k_value = None
     if precision_at_k is not None:
         # Indices of k samples with highest predicted probability
-        top_k_scores_indices = np.argsort(y_pred_binary)[-precision_at_k:]
+        top_k_scores_indices = paper_argsort(y_pred_binary)[-precision_at_k:]
 
         # Compute precision at k
         precision_at_k_value = np.mean(y_true_binary[top_k_scores_indices])

@@ -17,6 +17,7 @@ import seaborn as sns
 
 from . import palettes
 from .metrics import get_metric_fn
+from llms_for_md.utils.user_wise_metrics import find_predictions_csv
 from .commons import sanitize_name
 
 DEFAULT_RESULTS_ROOT = Path(__file__).parent.parent.parent / "results"
@@ -616,8 +617,9 @@ def find_and_parse_result_files(
             result_dict = json.load(f)
 
         try:
-            preds_path = _find_single_file(file_path.parent, predictions_pattern)
-            result_dict["predictions_path"] = str(preds_path)
+            preds_path = (find_predictions_csv(file_path) if predictions_pattern == "*_predictions.csv"
+                          else _find_single_file(file_path.parent, predictions_pattern))
+            result_dict["predictions_path"] = str(preds_path) if preds_path is not None else None
         except FileNotFoundError:
             result_dict["predictions_path"] = None
         result_dict["eval_stats_path"] = str(file_path)

@@ -14,7 +14,7 @@ export LLMS_FOR_MD_DATA_DIR="$PWD/data"
 export LLMS_FOR_MD_RESULTS_DIR="$PWD/results"
 ```
 
-Build the [databases](data.md) in the first directory. The other two hold generated inputs and model outputs. For alternative paths and provider credentials, see [site.example.env](../site.example.env). The job launcher also reads `.env`. Keep credentials out of Git.
+Build the [databases](data.md) in the first directory. The other two hold generated inputs and model outputs. For alternative paths and provider credentials, see [site.example.env](../site.example.env). The job launcher also reads `.env`. Keep credentials out of Git. Treat local results as private. They can include filesystem paths, profiles and model requests.
 
 ## Preview a job
 

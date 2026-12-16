@@ -21,7 +21,19 @@ Repeat [steps 1 to 4](../pipeline.md#job-order) for Movies & TV. Start with `scr
 
 ## Summaries
 
-Run these commands after [model selection](../pipeline.md#selection). They read the full result trees and their selection summaries.
+Run [model selection](../pipeline.md#selection) for each tree. For the 10M comparison, also select the 10M configuration in each tree with a CF sweep. Run this from the repository root with `ds` set to the tree name.
+
+```bash
+variant=all-selected-models
+if [ "$ds" = amazon_Movies_TV_gpt-5 ]; then variant=all-selected-models-cf-full-train; fi
+python scripts/results/summarize_best_results.py \
+    --results-dir "$LLMS_FOR_MD_RESULTS_DIR/$ds" \
+    --selection-metric user_wise_ndcg_at_10 --update-symlinks \
+    --symlinks-dir "$variant" \
+    --config-filter "CollaborativeFilteringClassifier:n_train_interactions=10000000"
+```
+
+Generate the summaries from these selections. GPT-5 mini and GPT-6 Luna use the shared CF and popularity results from the GPT-6.1-sol tree.
 
 ```bash
 python scripts/analysis/multi_llm_winrate_figures.py llm

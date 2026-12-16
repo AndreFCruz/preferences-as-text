@@ -3580,9 +3580,7 @@ def run_combined_plots(
                 variant=variant,
             )
 
-        # NDCG@10 all-ensembles barplots (paper fig:results_ensembles), in
-        # one layout per paper venue. Both share data, panels, y-limits and
-        # abbreviated legend labels; only the layout differs.
+        # Both Figure 5 layouts use the same data, axes and labels.
         _ndcg_ensembles_kwargs = dict(
             datasets=datasets,
             dataset_labels=dataset_labels,

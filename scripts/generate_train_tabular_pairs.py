@@ -20,7 +20,7 @@ Usage
 -----
     python scripts/generate_train_tabular_pairs.py \
         --dataset-type goodreads \
-        --db-path CLUSTER \
+        --db-path "$LLMS_FOR_MD_DB_DIR/goodreads/goodreads.db" \
         --interactions-table reviews_and_interactions_mystery_thriller_crime \
         --books-table books_mystery_thriller_crime \
         --train-user-profiles-path results/train_profiles/train_user_profiles.json \
@@ -102,7 +102,7 @@ def _setup_arg_parser() -> ArgumentParser:
     # Training data config
     parser.add_argument(
         "--train-user-profiles-path", type=Path, required=True,
-        help="Path to train_user_profiles.json from generate_train_user_profiles.py",
+        help="Path to the generated user profiles for training",
     )
     parser.add_argument(
         "--output-path", type=Path, required=True,
@@ -128,7 +128,7 @@ def _setup_arg_parser() -> ArgumentParser:
     parser.add_argument("--n-test-users", type=int, default=None)
     parser.add_argument("--n-validation-users", type=int, default=None)
     parser.add_argument(
-        "--eval-param", "--eval-params", type=lambda s: s.split("=", 1), nargs="*", default=[],
+        "--eval-param", "--eval-params", type=lambda s: s.split("=", 1), nargs="+", action="extend", default=[],
         dest="eval_param_pairs",
         help="Eval params as KEY=VALUE (repeatable)",
     )

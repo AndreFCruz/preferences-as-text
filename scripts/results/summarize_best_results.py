@@ -7,14 +7,10 @@ eval_points), groups results by model type, selects the best hyperparameter
 configuration on validation data, and outputs a markdown (or CSV) table with
 validation and test performance.
 
-Candidate sets: a run that scored several candidate sets (``--extra-eval-points-path``) holds one eval_stats per
-set; only the set given by ``--candidate-set`` (default ``P``, the paper's: every eval_stats without
-``data_details.candidate_set``) is read, so the stats of different sets never merge.
-
 Usage:
-    python scripts/summarize_best_results.py --results-dir results/goodreads_mystery-thriller-crime_gpt-5/
-    python scripts/summarize_best_results.py --results-dir results/amazon_Toys_Games_gpt-5/ --show-config
-    python scripts/summarize_best_results.py --results-dir results/amazon_Toys_Games_gpt-5/ --sort-by test
+    python scripts/results/summarize_best_results.py --results-dir results/goodreads_mystery-thriller-crime_gpt-5/
+    python scripts/results/summarize_best_results.py --results-dir results/amazon_Toys_Games_gpt-5/ --show-config
+    python scripts/results/summarize_best_results.py --results-dir results/amazon_Toys_Games_gpt-5/ --sort-by test
 """
 
 import argparse
@@ -34,6 +30,7 @@ from tqdm import tqdm
 
 from llms_for_md.utils.user_wise_metrics import (
     SUPPORTED_METRICS,
+    find_predictions_csv,
     load_aggregate_metric,
     selected_models_dirname,
 )
@@ -134,19 +131,10 @@ def discover_results(results_dir, verbose=False):
 def _find_predictions_csv(eval_stats_path):
     """Return the ``*_predictions.csv`` of an eval_stats file, or None.
 
-    ``<prefix>_eval_stats.json`` pairs with ``<prefix>_predictions.csv`` (a
-    run dir that scores several candidate sets holds one pair per set, e.g.
-    ``..._cset-E_eval_stats.json``); otherwise the first ``*_predictions.csv``
-    of the directory (the behaviour for run dirs with a single pair).
+    Match by filename prefix before looking for a single CSV in the same folder.
     """
-    eval_stats_path = Path(eval_stats_path)
-    name = eval_stats_path.name
-    if name.endswith("_eval_stats.json"):
-        own = eval_stats_path.with_name(name[: -len("_eval_stats.json")] + "_predictions.csv")
-        if own.exists():
-            return str(own)
-    candidates = list(eval_stats_path.parent.glob("*_predictions.csv"))
-    return str(candidates[0]) if candidates else None
+    path = find_predictions_csv(Path(eval_stats_path))
+    return str(path) if path is not None else None
 
 
 # ── Candidate sets ───────────────────────────────────────────────────────────
@@ -160,7 +148,7 @@ def get_candidate_set(result):
 
 
 def filter_candidate_set(all_results, candidate_set, verbose=False):
-    """Keep only the results of one candidate set (P and E stats of one run are never mixed).
+    """Keep only the results of one candidate set.
 
     Results without ``data_details.candidate_set`` are the paper's set ``P``,
     so on trees without other sets the default (``P``) keeps everything.
@@ -181,19 +169,16 @@ _SEL_STAMP_RE = re.compile(r"_sel-[A-Za-z0-9._-]+$")
 
 
 def _candidate_set_arg(value):
-    """argparse type of ``--candidate-set``: an alphanumeric label (``P``, ``E``, ...)."""
+    """argparse type of ``--candidate-set``: an alphanumeric label."""
     if not re.fullmatch(r"[A-Za-z0-9]+", value):
-        raise argparse.ArgumentTypeError("must be alphanumeric (e.g. P, E)")
+        raise argparse.ArgumentTypeError("must be alphanumeric")
     return value
 
 
 def candidate_set_dirname(base, candidate_set):
     """Stamp ``_cset-<set>`` onto a symlinks-dir base name (before any ``_sel-<slug>``).
 
-    ``P`` leaves the name unchanged, so the paper's selection dirs keep their
-    names; another set gets its own sibling dir (e.g.
-    ``all-selected-models_cset-E_sel-ndcg-at-10``) and never overwrites the P
-    selection. Idempotent.
+    The paper's default keeps the original directory name.
     """
     if candidate_set == PAPER_CANDIDATE_SET:
         return base
@@ -1745,8 +1730,8 @@ def main():
     )
     parser.add_argument(
         "--metric", "--selection-metric", type=str, dest="metric",
-        default="user_wise_auc", choices=SUPPORTED_METRICS,
-        help="Metric for best-config selection (default: user_wise_auc). "
+        default="user_wise_ndcg_at_10", choices=SUPPORTED_METRICS,
+        help="Metric for best-config selection (default: user_wise_ndcg_at_10). "
              "Only user-wise metrics are accepted: user_wise_auc, "
              "user_wise_mrr, user_wise_ndcg_at_10. The chosen metric is "
              "stamped onto --symlinks-dir as `_sel-<slug>`.",
@@ -1810,13 +1795,7 @@ def main():
     )
     parser.add_argument(
         "--candidate-set", type=_candidate_set_arg, default=PAPER_CANDIDATE_SET,
-        help="Candidate set to summarize: P (default: the paper's candidates; "
-             "every eval_stats without data_details.candidate_set) or a "
-             "C2 set such as E (data_details.candidate_set, the *_cset-E_* "
-             "files of a run that scored several sets). Only that set's "
-             "eval_stats are read, so the stats of different sets of one "
-             "run are never merged; for a set other than P, --symlinks-dir "
-             "gains a _cset-<set> stamp (before _sel-<slug>).",
+        help="Only summarize results for this candidate set (default: P).",
     )
     args = parser.parse_args()
 
