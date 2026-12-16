@@ -1,0 +1,210 @@
+/* paperfigs.css: chrome for PaperFigs (lib/paperfigs.js). Hosts tune the --pf-* variables;
+   --pf-radius (unset by default) squares the chips and tabs: unset, chips stay round (999px) and tabs 4px. */
+@font-face { font-family: "PF DejaVu Sans"; font-weight: 400; font-display: swap;
+  src: local("DejaVu Sans"), local("DejaVuSans"), url("fonts/DejaVuSans-subset.woff") format("woff"); }
+@font-face { font-family: "PF DejaVu Sans"; font-weight: 700; font-display: swap;
+  src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold"), url("fonts/DejaVuSans-Bold-subset.woff") format("woff"); }
+
+.pf {
+  --pf-ink: #262626;      /* matplotlib/seaborn text .15 */
+  --pf-mute: #6b6b6b;
+  --pf-grid: #cccccc;     /* seaborn whitegrid grid .8 */
+  --pf-frame: #cccccc;    /* seaborn whitegrid spines .8 */
+  --pf-bg: #ffffff;
+  --pf-accent: #1764ab;
+  --pf-chip-bg: transparent;
+  --pf-chip-on: #262626;
+  --pf-chip-on-ink: #ffffff;
+  position: relative; display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; contain: inline-size;
+  color: var(--pf-ink); background: var(--pf-bg);
+  font-family: var(--pf-font, "PF DejaVu Sans", "DejaVu Sans", Verdana, sans-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+.pf.pf-dark, .pf-dark .pf {
+  --pf-ink: #e6e6e6; --pf-mute: #a3a3a3; --pf-grid: #4a4d52; --pf-frame: #5a5d63; --pf-bg: #16181c;
+  --pf-accent: #6aaed6; --pf-chip-on: #e6e6e6; --pf-chip-on-ink: #16181c;
+}
+.pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+.pf-stage { position: relative; width: 100%; overflow: hidden; }
+.pf-stage > svg { display: block; overflow: visible; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.pf-stage:focus { outline: none; }
+.pf-stage:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; border-radius: 4px; }
+.pf svg text { font-family: inherit; }
+.pf-ink { fill: var(--pf-ink); }
+.pf-mute { fill: var(--pf-mute); }
+.pf-frame { fill: none; stroke: var(--pf-frame); }
+.pf-bgfill { fill: var(--pf-bg); }
+
+/* toolbar, chips, tabs */
+.pf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; font-size: 13px; line-height: 1.2; }
+.pf-bar:empty { display: none; }
+.pf-bar .pf-sp { flex: 1 1 auto; }
+.pf-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pf-group-lab { font-size: 12px; color: var(--pf-mute); margin-right: 2px; }
+.pf-chips { position: absolute; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pf button.pf-chip, .pf button.pf-tab, .pf button.pf-replay {
+  font: inherit; font-size: 12px; line-height: 1; color: var(--pf-ink); background: var(--pf-chip-bg);
+  border: 1px solid var(--pf-frame); border-radius: var(--pf-radius, 999px); padding: 4px 9px 4px 7px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 24px; white-space: nowrap;
+}
+.pf button.pf-tab { border-radius: var(--pf-radius, 4px); }
+.pf button.pf-chip:hover, .pf button.pf-tab:hover, .pf button.pf-replay:hover { border-color: var(--pf-mute); }
+.pf button[aria-pressed="true"] { background: color-mix(in srgb, var(--pf-ink) 9%, var(--pf-bg)); border-color: var(--pf-ink); font-weight: 700; }
+.pf button:focus { outline: none; }
+.pf button:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
+.pf-sw { display: inline-block; width: 14px; height: 0; border-top: 3px solid currentColor; border-radius: 2px; }
+.pf-sw.pf-sw-box { height: 10px; border: 1px solid rgba(0,0,0,.45); border-radius: 2px; }
+.pf button.pf-replay { padding: 3px 8px; color: var(--pf-mute); font-size: 11.5px; min-height: 22px; border-color: transparent; }
+.pf button.pf-replay svg { width: 12px; height: 12px; }
+
+/* footer: caption + data link */
+.pf-foot { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--pf-mute); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pf-foot figcaption, .pf-foot .pf-cap { flex: 1 1 260px; margin: 0; }
+.pf-foot a.pf-data { color: var(--pf-accent); white-space: nowrap; font-size: 12px; }
+.pf-foot .pf-badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #b3261e; color: #fff; margin-right: 6px; }
+
+/* table (table1) */
+.pf-tablewrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pf-table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 0 auto; color: var(--pf-ink); }
+.pf-table th, .pf-table td { padding: 3px 7px; text-align: center; white-space: nowrap; }
+.pf-table thead th { font-weight: 700; }
+.pf-table .pf-rule-top { border-top: 1.5px solid var(--pf-ink); }
+.pf-table .pf-rule-mid { border-top: 1px solid var(--pf-ink); }
+.pf-table .pf-rule-bot { border-bottom: 1.5px solid var(--pf-ink); }
+.pf-table .pf-cmid { border-bottom: .75px solid var(--pf-ink); }
+.pf-table td.pf-l, .pf-table th.pf-l { text-align: left; }
+.pf-table td.pf-b { font-weight: 700; }
+.pf-table td.pf-u { text-decoration: underline; text-underline-offset: 2px; }
+.pf-table tbody tr:hover td { background: color-mix(in srgb, var(--pf-accent) 8%, transparent); }
+.pf-table td.pf-hl { background: color-mix(in srgb, var(--pf-accent) 14%, transparent); }
+
+/* tooltip (one per page, appended to body) */
+.pf-tip {
+  position: fixed; z-index: 2147483000; pointer-events: none; max-width: min(300px, calc(100vw - 16px));
+  background: rgba(255,255,255,.97); color: #262626; border: 1px solid #cccccc; border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.14); padding: 7px 9px; font: 12px/1.4 var(--pf-font, "PF DejaVu Sans", "DejaVu Sans", Verdana, sans-serif);
+  opacity: 0; transition: opacity .12s; left: 0; top: 0;
+}
+.pf-tip.pf-on { opacity: 1; }
+.pf-tip.pf-dark { background: rgba(28,30,35,.97); color: #e6e6e6; border-color: #4a4d52; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+.pf-tip b { font-weight: 700; }
+.pf-tip .pf-th { font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+.pf-tip .pf-th i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.pf-tip table { border-collapse: collapse; }
+.pf-tip td { padding: 0 8px 0 0; vertical-align: top; }
+.pf-tip td:first-child { color: #6b6b6b; white-space: nowrap; }
+.pf-tip.pf-dark td:first-child { color: #a3a3a3; }
+.pf-tip .pf-note { margin-top: 3px; font-size: 11px; color: #6b6b6b; }
+.pf-tip.pf-dark .pf-note { color: #a3a3a3; }
+
+.pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .pf-tip { transition: none; } }
+.pf-table th.pf-l[rowspan] { white-space: normal; width: 9em; }
+.pf-table td.pf-l:first-child { white-space: normal; min-width: 6em; }
+@media (max-width: 560px) {
+  .pf-table { font-size: 11.5px; }
+  .pf-table th, .pf-table td { padding: 2px 4px; }
+  .pf-table th.pf-l[rowspan] { width: 7em; }
+}
+
+/* touch: every control at least 44 px tall (WCAG target size), spacing in proportion; desktop stays compact */
+@media (pointer: coarse) {
+  .pf-bar { gap: 8px 12px; margin-bottom: 10px; }
+  .pf-group, .pf-chips { gap: 8px; }
+  .pf button.pf-chip, .pf button.pf-tab, .pf button.pf-replay { min-height: 44px; padding: 8px 14px 8px 12px; font-size: 13px; gap: 7px; }
+  .pf button.pf-replay { padding: 8px 12px; border-color: var(--pf-frame); }
+  .pf button.pf-replay svg { width: 14px; height: 14px; }
+  .pf-foot { gap: 8px 12px; align-items: center; }
+  .pf-foot a.pf-data { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 13px; }
+}
+
+/* fig2 (diagram) */
+.pf-fig2 .pf2-w { transition: opacity .18s ease; }
+.pf-fig2 .pf2-dim { opacity: .14; }
+.pf-fig2 .pf2-hit { fill: transparent; stroke: none; pointer-events: none; outline: none; }
+.pf-fig2 .pf2-hit:focus-visible { stroke: var(--pf-accent); stroke-width: 3; }
+.pf-tip .pf-tip1 { max-width: 280px; }
+@media (prefers-reduced-motion: reduce) { .pf-fig2 .pf2-w { transition: none; } }
+.pf button.pf-replay[hidden] { display: none; }
+
+/* Fig. 2 text: Arimo (SIL OFL 1.1, lib/fonts/OFL-Arimo.txt), metric-compatible with Arial; each run is also pinned by textLength */
+@font-face { font-family: "PF Arimo"; font-weight: 400; font-style: normal; font-display: swap; src: local("Arimo"), url("fonts/arimo-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PF Arimo"; font-weight: 700; font-style: normal; font-display: swap; src: local("Arimo Bold"), local("Arimo-Bold"), url("fonts/arimo-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PF Arimo"; font-weight: 400; font-style: italic; font-display: swap; src: local("Arimo Italic"), local("Arimo-Italic"), url("fonts/arimo-Italic.woff2") format("woff2"); }
+.pf.pf-fig2 svg text { font-family: "PF Arimo", Arimo, Arial, Helvetica, sans-serif; font-kerning: normal; white-space: pre; }
+
+/* quiet controls (text only): tabs, toggles and Replay have no box and no fill; active = ink + thin underline */
+.pf .pf-bar { gap: 2px 14px; margin-bottom: 4px; }
+.pf .pf-group { gap: 0 12px; }
+.pf .pf-group-lab { display: none; }                 /* the group keeps its aria-label */
+.pf button.pf-tab, .pf button.pf-replay {
+  border: 0; background: none; border-radius: 0; box-shadow: none; min-height: 0; padding: 4px 0;
+  font-size: 12.5px; font-weight: 400; line-height: 1.2; color: var(--pf-mute); gap: 4px;
+}
+.pf button.pf-tab:hover, .pf button.pf-replay:hover { color: var(--pf-ink); border: 0; background: none; }
+.pf button.pf-tab[aria-pressed="true"] {
+  color: var(--pf-ink); background: none; border: 0; font-weight: 400;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+.pf button.pf-replay svg { width: 11px; height: 11px; }
+.pf button.pf-tab:focus:not(:focus-visible), .pf button.pf-replay:focus:not(:focus-visible) { outline: none; }
+.pf .pf-uihint { margin-left: auto; font-size: 11px; color: var(--pf-mute); opacity: .85; white-space: nowrap; }
+@media (pointer: coarse) {
+  .pf button.pf-tab, .pf button.pf-replay { min-height: 44px; padding: 0 2px; font-size: 13px; border: 0; }
+  .pf .pf-bar { margin-bottom: 0; }
+}
+
+/* fig1mini (hero): transparent on the host panel; the whole chart links to Fig. 1 */
+.pf.pf-fig1mini { background: transparent; }
+.pf.pf-fig1mini .pf-foot { display: none; }
+.pf.pf-fig1mini { display: flex; flex-direction: column; }
+/* metric tabs: one quiet centred row under the chart */
+.pf.pf-fig1mini .pf-bar { order: 9; margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--pf-frame); justify-content: center; }
+.pf.pf-fig1mini .pf-group { gap: 0 16px; justify-content: center; flex-wrap: nowrap; }
+.pf.pf-fig1mini .pf-group-lab, .pf.pf-fig1mini .pf-uihint { display: none; }
+.pf.pf-fig1mini button.pf-tab { font-size: 11px; padding: 2px 0; }
+@media (pointer: coarse) { .pf.pf-fig1mini button.pf-tab { font-size: 12px; } }
+.pf.pf-fig1mini .pf-stage { overflow: visible; }
+
+/* ladder: the key line (actual marks), quiet; hover/focus highlights a model in every row */
+.pf .pf-ladkey { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--pf-mute); }
+.pf .pf-lk { display: inline-flex; align-items: center; gap: 6px; cursor: default; padding: 3px 0; border-bottom: 1.5px solid transparent; color: var(--pf-ink); }
+.pf .pf-lk span { color: var(--pf-mute); }
+.pf .pf-lk.pf-on span, .pf .pf-lk:hover span { color: var(--pf-ink); }
+.pf .pf-lk[aria-pressed="true"] { border-bottom-color: currentColor; }
+.pf .pf-lk:focus { outline: none; }
+.pf .pf-lk:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
+.pf.pf-ladder svg [data-m] { transition: opacity .15s ease; }
+/* phones: rows stay ~6 px apart; each entry's tap area (44 px tall) overlaps the gap instead of spacing the rows */
+.pf .pf-ladkey { row-gap: 6px; }
+.pf .pf-lk { position: relative; }
+@media (pointer: coarse) { .pf .pf-lk::after { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; bottom: -12px; } }
+@media (prefers-reduced-motion: reduce) { .pf.pf-ladder svg [data-m] { transition: none; } }
+
+/* fig2 on the page's own ground (data-ground="none"): no panel fill, border or padding of its own */
+.pfmount > .pf.pf-ground-none, .pf.pf-ground-none { background: transparent; border: 0; padding-left: 0; padding-right: 0; box-shadow: none; }
+/* on a dark ground (navy band, dark mode) the chrome text turns light; the diagonal label that crosses the gap between
+   two lanes gets a light halo so its words stay on a light backing */
+.pf.pf-ground-dark { --pf-ink: #e8e8e3; --pf-mute: #aab4c0; --pf-accent: #7fd0cb; }
+.pf.pf-ground-dark .pf2-root text[transform*="rotate(12"] { paint-order: stroke; stroke: #f7efe6; stroke-width: 6px; stroke-linejoin: round; }
+
+/* fig1mini's host note ([data-pf-note="ensemble"], see README): it holds its space from the start and fades in
+   when the text + tags line starts to sweep in (class is-on); without JavaScript it simply shows */
+.pf-note { transition: opacity .5s ease; }
+.pf-note:not(.is-on) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .pf-note { transition: none; } }
+
+.pf-tip .pf-lad-score { margin-top: 5px; font-variant-numeric: tabular-nums; }
+.pf-tip .pf-lad-score b { font-size: 14px; }
+.pf-tip .pf-lad-ci { margin-left: 9px; opacity: .7; white-space: nowrap; }
+
+/* Native buttons occupy the paper legend's two columns inside the first panel. */
+.pf-win-key { position:absolute; display:grid; grid-template-rows:repeat(2,1.52em); grid-auto-flow:column; justify-content:space-evenly; }
+.pf .pf-win-key button { display:flex; gap:.3em; align-items:center; padding:0 .12em; font:inherit; line-height:1; color:var(--pf-ink); background:none; border:none; cursor:pointer; }
+.pf .pf-win-key button:is(:hover,[aria-pressed=true]) { text-decoration:underline; text-underline-offset:.2em; }
+.pf .pf-win-key button[aria-pressed=true] { background:none; font-weight:500; }
+.pf-win-key span { width:1em; color:var(--pf-mute); }
+.pf-win-key .domain { border-top:.2em solid currentColor; }
+.pf-win-key .datasets { border-top:1px solid currentColor; }
+.pf-win-key .crossovers { font-size:1.1em; }
+.pf:is(.pf-fig4,.pf-fig4tt) .pf-uihint { white-space:normal; }

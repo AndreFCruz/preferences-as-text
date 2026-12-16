@@ -1,0 +1,6397 @@
+{
+ "id": "fig1",
+ "paper_ref": "Fig. 1",
+ "title": "Interactions-based CF needs around 1M training interactions to match a zero-shot text model",
+ "caption": "Interactions-based preference model needs around 1M training interactions to match an off-the-shelf Text-based model given a user's past reviews and item descriptions. Test-set recommendation quality (NDCG@10) of matrix factorization collaborative filtering (CF) as training data grows, on Amazon and Goodreads (3 datasets each). Dashed line: Text-based zero-shot GPT-5 using user reviews. Thicker lines show (model, domain) averages, thin lines show per-dataset results. Crossover (★) at 0.8–10M on Amazon and 0.3–1M on Goodreads. Each point: best of 154 CF hyperparameter tuning trials by validation NDCG@10 (8,316 total).",
+ "x": {
+  "label": "Train user-item interactions (log-scale)",
+  "scale": "log10"
+ },
+ "default_metric": "ndcg10",
+ "legend": [
+  "Interactions (mean)",
+  "Interactions (per-dataset)",
+  "Text (mean)",
+  "Text (per-dataset)",
+  "Crossover"
+ ],
+ "metrics": {
+  "ndcg10": {
+   "label": "NDCG@10",
+   "y_label": "Test NDCG@10",
+   "panels": [
+    {
+     "domain": "Amazon",
+     "color": "#084a91",
+     "xlim": [
+      700,
+      15000000
+     ],
+     "ylim": [
+      0.18,
+      0.8375
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M",
+      "10M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+     ],
+     "ytick_labels": [
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.2014
+       ],
+       [
+        1146,
+        0.2028
+       ],
+       [
+        1314,
+        0.2043
+       ],
+       [
+        1506,
+        0.2057
+       ],
+       [
+        1726,
+        0.2072
+       ],
+       [
+        1979,
+        0.2086
+       ],
+       [
+        2268,
+        0.2101
+       ],
+       [
+        2600,
+        0.2115
+       ],
+       [
+        2980,
+        0.213
+       ],
+       [
+        3415,
+        0.2154
+       ],
+       [
+        3915,
+        0.2179
+       ],
+       [
+        4487,
+        0.2204
+       ],
+       [
+        5144,
+        0.2228
+       ],
+       [
+        5896,
+        0.2253
+       ],
+       [
+        6758,
+        0.2278
+       ],
+       [
+        7746,
+        0.2303
+       ],
+       [
+        8879,
+        0.2327
+       ],
+       [
+        10177,
+        0.2353
+       ],
+       [
+        11666,
+        0.2386
+       ],
+       [
+        13371,
+        0.242
+       ],
+       [
+        15327,
+        0.2453
+       ],
+       [
+        17568,
+        0.2486
+       ],
+       [
+        20137,
+        0.252
+       ],
+       [
+        23082,
+        0.2553
+       ],
+       [
+        26457,
+        0.2586
+       ],
+       [
+        30326,
+        0.2622
+       ],
+       [
+        34761,
+        0.2692
+       ],
+       [
+        39844,
+        0.2762
+       ],
+       [
+        45670,
+        0.2832
+       ],
+       [
+        52349,
+        0.2901
+       ],
+       [
+        60004,
+        0.2971
+       ],
+       [
+        68778,
+        0.3041
+       ],
+       [
+        78836,
+        0.3111
+       ],
+       [
+        90364,
+        0.318
+       ],
+       [
+        103578,
+        0.3258
+       ],
+       [
+        118725,
+        0.3359
+       ],
+       [
+        136086,
+        0.3459
+       ],
+       [
+        155986,
+        0.356
+       ],
+       [
+        178796,
+        0.3661
+       ],
+       [
+        204942,
+        0.3761
+       ],
+       [
+        234911,
+        0.3862
+       ],
+       [
+        269263,
+        0.3963
+       ],
+       [
+        308637,
+        0.407
+       ],
+       [
+        353770,
+        0.4204
+       ],
+       [
+        405503,
+        0.4337
+       ],
+       [
+        464800,
+        0.447
+       ],
+       [
+        532769,
+        0.4604
+       ],
+       [
+        610677,
+        0.4737
+       ],
+       [
+        699978,
+        0.487
+       ],
+       [
+        802337,
+        0.5004
+       ],
+       [
+        919664,
+        0.5137
+       ],
+       [
+        1054149,
+        0.5258
+       ],
+       [
+        1208299,
+        0.5359
+       ],
+       [
+        1384991,
+        0.546
+       ],
+       [
+        1587522,
+        0.5561
+       ],
+       [
+        1819668,
+        0.5662
+       ],
+       [
+        2085762,
+        0.5763
+       ],
+       [
+        2390768,
+        0.5864
+       ],
+       [
+        2740375,
+        0.5965
+       ],
+       [
+        3141106,
+        0.6063
+       ]
+      ],
+      "text": {
+       "y": 0.6211,
+       "lo": 0.6129,
+       "hi": 0.6295,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 3870535,
+       "y": 0.6211,
+       "kind": "extrapolated",
+       "extrap_from": [
+        3141106,
+        0.6063
+       ]
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 178796,
+       "y": 0.3661,
+       "angle_deg_in_paper": 26.7,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.64
+      }
+     },
+     "datasets": [
+      {
+       "key": "amazon_digital_music",
+       "label": "Digital Music",
+       "short": "AZ Music",
+       "color": "#6aaed6",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.1958,
+         "lo": 0.1878,
+         "hi": 0.2042,
+         "n_users": 985,
+         "train_users": 348,
+         "train_interactions_actual": 1000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2033,
+         "lo": 0.1946,
+         "hi": 0.2119,
+         "n_users": 985,
+         "train_users": 1122,
+         "train_interactions_actual": 3001,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2151,
+         "lo": 0.2062,
+         "hi": 0.2241,
+         "n_users": 985,
+         "train_users": 4139,
+         "train_interactions_actual": 10005,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.233,
+         "lo": 0.2236,
+         "hi": 0.2416,
+         "n_users": 985,
+         "train_users": 12913,
+         "train_interactions_actual": 30003,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.2941,
+         "lo": 0.2821,
+         "hi": 0.3066,
+         "n_users": 985,
+         "train_users": 43253,
+         "train_interactions_actual": 100219,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.3677,
+         "lo": 0.3547,
+         "hi": 0.3819,
+         "n_users": 985,
+         "train_users": 129867,
+         "train_interactions_actual": 300041,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4985,
+         "lo": 0.4858,
+         "hi": 0.5121,
+         "n_users": 985,
+         "train_users": 431716,
+         "train_interactions_actual": 1000003,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.5994,
+         "lo": 0.5868,
+         "hi": 0.6118,
+         "n_users": 985,
+         "train_users": 1289950,
+         "train_interactions_actual": 3000012,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 3141106,
+         "y": 0.6036,
+         "lo": 0.5904,
+         "hi": 0.6169,
+         "n_users": 985,
+         "train_users": 1350477,
+         "train_interactions_actual": 3141106,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7131,
+        "lo": 0.7014,
+        "hi": 0.7243,
+        "n_users": 985,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 10510181,
+        "y": 0.7131,
+        "kind": "extrapolated",
+        "extrap_from": [
+         3141106,
+         0.6036
+        ]
+       }
+      },
+      {
+       "key": "amazon_movies_tv",
+       "label": "Movies & TV",
+       "short": "AZ Movies&TV",
+       "color": "#4a98c9",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2035,
+         "lo": 0.1951,
+         "hi": 0.2114,
+         "n_users": 990,
+         "train_users": 428,
+         "train_interactions_actual": 1002,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2214,
+         "lo": 0.2121,
+         "hi": 0.2297,
+         "n_users": 990,
+         "train_users": 1363,
+         "train_interactions_actual": 3004,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2586,
+         "lo": 0.2488,
+         "hi": 0.2688,
+         "n_users": 990,
+         "train_users": 4268,
+         "train_interactions_actual": 10032,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.303,
+         "lo": 0.2918,
+         "hi": 0.3138,
+         "n_users": 990,
+         "train_users": 12151,
+         "train_interactions_actual": 30097,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.3935,
+         "lo": 0.3815,
+         "hi": 0.4048,
+         "n_users": 990,
+         "train_users": 40922,
+         "train_interactions_actual": 100006,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4948,
+         "lo": 0.4815,
+         "hi": 0.5068,
+         "n_users": 990,
+         "train_users": 124310,
+         "train_interactions_actual": 300012,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.6061,
+         "lo": 0.5947,
+         "hi": 0.6169,
+         "n_users": 990,
+         "train_users": 417670,
+         "train_interactions_actual": 1000000,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.6699,
+         "lo": 0.6599,
+         "hi": 0.6798,
+         "n_users": 990,
+         "train_users": 1257533,
+         "train_interactions_actual": 3000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 5082421,
+         "y": 0.698,
+         "lo": 0.6881,
+         "hi": 0.7075,
+         "n_users": 990,
+         "train_users": 2129218,
+         "train_interactions_actual": 5082421,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.5838,
+        "lo": 0.5702,
+        "hi": 0.597,
+        "n_users": 990,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 785914,
+        "y": 0.5838,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "amazon_toys_games",
+       "label": "Toys & Games",
+       "short": "AZ Toys&Games",
+       "color": "#2e7ebc",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2049,
+         "lo": 0.1972,
+         "hi": 0.2134,
+         "n_users": 995,
+         "train_users": 534,
+         "train_interactions_actual": 1022,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2145,
+         "lo": 0.2062,
+         "hi": 0.2232,
+         "n_users": 995,
+         "train_users": 1592,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.231,
+         "lo": 0.2214,
+         "hi": 0.2404,
+         "n_users": 995,
+         "train_users": 5319,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.249,
+         "lo": 0.239,
+         "hi": 0.2595,
+         "n_users": 995,
+         "train_users": 16070,
+         "train_interactions_actual": 30000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.2821,
+         "lo": 0.2716,
+         "hi": 0.2924,
+         "n_users": 995,
+         "train_users": 53607,
+         "train_interactions_actual": 100001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.3503,
+         "lo": 0.3385,
+         "hi": 0.3623,
+         "n_users": 995,
+         "train_users": 162267,
+         "train_interactions_actual": 300008,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4612,
+         "lo": 0.4481,
+         "hi": 0.475,
+         "n_users": 995,
+         "train_users": 542299,
+         "train_interactions_actual": 1000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.5404,
+         "lo": 0.5279,
+         "hi": 0.5539,
+         "n_users": 995,
+         "train_users": 1630430,
+         "train_interactions_actual": 3000000,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 10000000,
+         "y": 0.6047,
+         "lo": 0.5926,
+         "hi": 0.6183,
+         "n_users": 995,
+         "train_users": 5438431,
+         "train_interactions_actual": 10000002,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.5665,
+        "lo": 0.5519,
+        "hi": 0.5819,
+        "n_users": 995,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 4892922,
+        "y": 0.5665,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    },
+    {
+     "domain": "Goodreads",
+     "color": "#9e3303",
+     "xlim": [
+      700,
+      6824835
+     ],
+     "ylim": [
+      0.18,
+      0.6273
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+     ],
+     "ytick_labels": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.2482
+       ],
+       [
+        1139,
+        0.251
+       ],
+       [
+        1297,
+        0.2537
+       ],
+       [
+        1477,
+        0.2564
+       ],
+       [
+        1683,
+        0.2592
+       ],
+       [
+        1917,
+        0.2619
+       ],
+       [
+        2183,
+        0.2646
+       ],
+       [
+        2486,
+        0.2674
+       ],
+       [
+        2832,
+        0.2701
+       ],
+       [
+        3225,
+        0.273
+       ],
+       [
+        3673,
+        0.2762
+       ],
+       [
+        4183,
+        0.2793
+       ],
+       [
+        4765,
+        0.2824
+       ],
+       [
+        5427,
+        0.2855
+       ],
+       [
+        6181,
+        0.2886
+       ],
+       [
+        7039,
+        0.2917
+       ],
+       [
+        8018,
+        0.2948
+       ],
+       [
+        9132,
+        0.2979
+       ],
+       [
+        10400,
+        0.3018
+       ],
+       [
+        11845,
+        0.3074
+       ],
+       [
+        13491,
+        0.313
+       ],
+       [
+        15366,
+        0.3186
+       ],
+       [
+        17501,
+        0.3242
+       ],
+       [
+        19933,
+        0.3298
+       ],
+       [
+        22702,
+        0.3354
+       ],
+       [
+        25856,
+        0.341
+       ],
+       [
+        29449,
+        0.3466
+       ],
+       [
+        33541,
+        0.3528
+       ],
+       [
+        38201,
+        0.3591
+       ],
+       [
+        43509,
+        0.3654
+       ],
+       [
+        49554,
+        0.3717
+       ],
+       [
+        56440,
+        0.378
+       ],
+       [
+        64282,
+        0.3843
+       ],
+       [
+        73213,
+        0.3906
+       ],
+       [
+        83386,
+        0.3968
+       ],
+       [
+        94972,
+        0.4031
+       ],
+       [
+        108168,
+        0.4097
+       ],
+       [
+        123197,
+        0.4164
+       ],
+       [
+        140315,
+        0.4231
+       ],
+       [
+        159811,
+        0.4298
+       ],
+       [
+        182016,
+        0.4365
+       ],
+       [
+        207306,
+        0.4433
+       ],
+       [
+        236111,
+        0.45
+       ],
+       [
+        268917,
+        0.4567
+       ],
+       [
+        306282,
+        0.4632
+       ],
+       [
+        348838,
+        0.4687
+       ],
+       [
+        397307,
+        0.4742
+       ],
+       [
+        452511,
+        0.4797
+       ],
+       [
+        515385,
+        0.4852
+       ],
+       [
+        586996,
+        0.4907
+       ],
+       [
+        668556,
+        0.4962
+       ],
+       [
+        761448,
+        0.5017
+       ],
+       [
+        867248,
+        0.5072
+       ],
+       [
+        987747,
+        0.5126
+       ],
+       [
+        1124990,
+        0.5172
+       ],
+       [
+        1281302,
+        0.5216
+       ],
+       [
+        1459332,
+        0.526
+       ],
+       [
+        1662099,
+        0.5304
+       ],
+       [
+        1893040,
+        0.5348
+       ],
+       [
+        2156068,
+        0.5392
+       ]
+      ],
+      "text": {
+       "y": 0.4801,
+       "lo": 0.4728,
+       "hi": 0.4867,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 457181,
+       "y": 0.4801,
+       "kind": "interpolated"
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 49554,
+       "y": 0.3717,
+       "angle_deg_in_paper": 24.1,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.5
+      }
+     },
+     "datasets": [
+      {
+       "key": "goodreads_mystery_thriller_crime",
+       "label": "Mystery, Thriller & Crime",
+       "short": "GR Thriller",
+       "color": "#fd8c3b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2407,
+         "lo": 0.2316,
+         "hi": 0.2511,
+         "n_users": 999,
+         "train_users": 157,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2541,
+         "lo": 0.2426,
+         "hi": 0.2652,
+         "n_users": 999,
+         "train_users": 418,
+         "train_interactions_actual": 3007,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2898,
+         "lo": 0.2773,
+         "hi": 0.3012,
+         "n_users": 999,
+         "train_users": 1298,
+         "train_interactions_actual": 10002,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.3456,
+         "lo": 0.3327,
+         "hi": 0.359,
+         "n_users": 999,
+         "train_users": 3628,
+         "train_interactions_actual": 30006,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.4112,
+         "lo": 0.3968,
+         "hi": 0.4251,
+         "n_users": 999,
+         "train_users": 12478,
+         "train_interactions_actual": 100032,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4746,
+         "lo": 0.4609,
+         "hi": 0.4883,
+         "n_users": 999,
+         "train_users": 38194,
+         "train_interactions_actual": 300099,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.5363,
+         "lo": 0.5219,
+         "hi": 0.55,
+         "n_users": 999,
+         "train_users": 126716,
+         "train_interactions_actual": 1000020,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2156068,
+         "y": 0.5643,
+         "lo": 0.551,
+         "hi": 0.577,
+         "n_users": 999,
+         "train_users": 272022,
+         "train_interactions_actual": 2156068,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.479,
+        "lo": 0.4645,
+        "hi": 0.4923,
+        "n_users": 999,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 326761,
+        "y": 0.479,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_fantasy_paranormal",
+       "label": "Fantasy & Paranormal",
+       "short": "GR Fantasy",
+       "color": "#f3701b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.284,
+         "lo": 0.2725,
+         "hi": 0.2959,
+         "n_users": 997,
+         "train_users": 110,
+         "train_interactions_actual": 1025,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.3209,
+         "lo": 0.308,
+         "hi": 0.3339,
+         "n_users": 997,
+         "train_users": 223,
+         "train_interactions_actual": 3017,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.359,
+         "lo": 0.3453,
+         "hi": 0.3733,
+         "n_users": 997,
+         "train_users": 730,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.4028,
+         "lo": 0.3878,
+         "hi": 0.4171,
+         "n_users": 997,
+         "train_users": 2220,
+         "train_interactions_actual": 30018,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.447,
+         "lo": 0.4326,
+         "hi": 0.461,
+         "n_users": 997,
+         "train_users": 7357,
+         "train_interactions_actual": 100096,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4935,
+         "lo": 0.4795,
+         "hi": 0.5064,
+         "n_users": 997,
+         "train_users": 21812,
+         "train_interactions_actual": 300001,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.5375,
+         "lo": 0.5245,
+         "hi": 0.5509,
+         "n_users": 997,
+         "train_users": 74153,
+         "train_interactions_actual": 1000005,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.5688,
+         "lo": 0.5555,
+         "hi": 0.5811,
+         "n_users": 997,
+         "train_users": 221814,
+         "train_interactions_actual": 3000063,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 4549890,
+         "y": 0.5773,
+         "lo": 0.5646,
+         "hi": 0.5899,
+         "n_users": 997,
+         "train_users": 337690,
+         "train_interactions_actual": 4549890,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.4973,
+        "lo": 0.4849,
+        "hi": 0.5087,
+        "n_users": 997,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 333205,
+        "y": 0.4973,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_history_biography",
+       "label": "History & Biography",
+       "short": "GR History",
+       "color": "#e25508",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.22,
+         "lo": 0.2112,
+         "hi": 0.229,
+         "n_users": 986,
+         "train_users": 129,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40000.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.239,
+         "lo": 0.2297,
+         "hi": 0.2483,
+         "n_users": 986,
+         "train_users": 374,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2515,
+         "lo": 0.2408,
+         "hi": 0.2624,
+         "n_users": 986,
+         "train_users": 1255,
+         "train_interactions_actual": 10116,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.2938,
+         "lo": 0.2819,
+         "hi": 0.3059,
+         "n_users": 986,
+         "train_users": 3973,
+         "train_interactions_actual": 30004,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.3588,
+         "lo": 0.3471,
+         "hi": 0.3712,
+         "n_users": 986,
+         "train_users": 13021,
+         "train_interactions_actual": 100375,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4188,
+         "lo": 0.4069,
+         "hi": 0.4313,
+         "n_users": 986,
+         "train_users": 38438,
+         "train_interactions_actual": 300004,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4657,
+         "lo": 0.4536,
+         "hi": 0.4783,
+         "n_users": 986,
+         "train_users": 129606,
+         "train_interactions_actual": 1000026,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2474933,
+         "y": 0.4989,
+         "lo": 0.4858,
+         "hi": 0.512,
+         "n_users": 986,
+         "train_users": 321608,
+         "train_interactions_actual": 2474933,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.464,
+        "lo": 0.4512,
+        "hi": 0.4767,
+        "n_users": 986,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 958038,
+        "y": 0.464,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    }
+   ],
+   "figsize_in": [
+    15.3,
+    3.15
+   ]
+  },
+  "mrr": {
+   "label": "MRR",
+   "y_label": "Test Mean Reciprocal Rank",
+   "panels": [
+    {
+     "domain": "Amazon",
+     "color": "#084a91",
+     "xlim": [
+      700,
+      15000000
+     ],
+     "ylim": [
+      0.3861,
+      0.9739
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M",
+      "10M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.4,
+      0.6,
+      0.8
+     ],
+     "ytick_labels": [
+      "0.4",
+      "0.6",
+      "0.8"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.4111
+       ],
+       [
+        1146,
+        0.4146
+       ],
+       [
+        1314,
+        0.4181
+       ],
+       [
+        1506,
+        0.4216
+       ],
+       [
+        1726,
+        0.4251
+       ],
+       [
+        1979,
+        0.4286
+       ],
+       [
+        2268,
+        0.4321
+       ],
+       [
+        2600,
+        0.4356
+       ],
+       [
+        2980,
+        0.4391
+       ],
+       [
+        3415,
+        0.443
+       ],
+       [
+        3915,
+        0.4471
+       ],
+       [
+        4487,
+        0.4511
+       ],
+       [
+        5144,
+        0.4551
+       ],
+       [
+        5896,
+        0.4591
+       ],
+       [
+        6758,
+        0.4631
+       ],
+       [
+        7746,
+        0.4671
+       ],
+       [
+        8879,
+        0.4712
+       ],
+       [
+        10177,
+        0.4754
+       ],
+       [
+        11666,
+        0.4809
+       ],
+       [
+        13371,
+        0.4863
+       ],
+       [
+        15327,
+        0.4918
+       ],
+       [
+        17568,
+        0.4973
+       ],
+       [
+        20137,
+        0.5028
+       ],
+       [
+        23082,
+        0.5083
+       ],
+       [
+        26457,
+        0.5138
+       ],
+       [
+        30326,
+        0.5194
+       ],
+       [
+        34761,
+        0.5257
+       ],
+       [
+        39844,
+        0.532
+       ],
+       [
+        45670,
+        0.5384
+       ],
+       [
+        52349,
+        0.5447
+       ],
+       [
+        60004,
+        0.551
+       ],
+       [
+        68778,
+        0.5573
+       ],
+       [
+        78836,
+        0.5637
+       ],
+       [
+        90364,
+        0.57
+       ],
+       [
+        103578,
+        0.5775
+       ],
+       [
+        118725,
+        0.5883
+       ],
+       [
+        136086,
+        0.5991
+       ],
+       [
+        155986,
+        0.6099
+       ],
+       [
+        178796,
+        0.6207
+       ],
+       [
+        204942,
+        0.6315
+       ],
+       [
+        234911,
+        0.6423
+       ],
+       [
+        269263,
+        0.6531
+       ],
+       [
+        308637,
+        0.6646
+       ],
+       [
+        353770,
+        0.679
+       ],
+       [
+        405503,
+        0.6933
+       ],
+       [
+        464800,
+        0.7077
+       ],
+       [
+        532769,
+        0.7221
+       ],
+       [
+        610677,
+        0.7365
+       ],
+       [
+        699978,
+        0.7508
+       ],
+       [
+        802337,
+        0.7652
+       ],
+       [
+        919664,
+        0.7796
+       ],
+       [
+        1054149,
+        0.7914
+       ],
+       [
+        1208299,
+        0.7992
+       ],
+       [
+        1384991,
+        0.8071
+       ],
+       [
+        1587522,
+        0.8149
+       ],
+       [
+        1819668,
+        0.8227
+       ],
+       [
+        2085762,
+        0.8306
+       ],
+       [
+        2390768,
+        0.8384
+       ],
+       [
+        2740375,
+        0.8462
+       ],
+       [
+        3141106,
+        0.8512
+       ]
+      ],
+      "text": {
+       "y": 0.8594,
+       "lo": 0.8498,
+       "hi": 0.8693,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 3929683,
+       "y": 0.8594,
+       "kind": "extrapolated",
+       "extrap_from": [
+        3141106,
+        0.8512
+       ]
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 178796,
+       "y": 0.6207,
+       "angle_deg_in_paper": 31.1,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.64
+      }
+     },
+     "datasets": [
+      {
+       "key": "amazon_digital_music",
+       "label": "Digital Music",
+       "short": "AZ Music",
+       "color": "#6aaed6",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.4061,
+         "lo": 0.3854,
+         "hi": 0.4266,
+         "n_users": 985,
+         "train_users": 348,
+         "train_interactions_actual": 1000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.4264,
+         "lo": 0.4052,
+         "hi": 0.4463,
+         "n_users": 985,
+         "train_users": 1122,
+         "train_interactions_actual": 3001,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.4419,
+         "lo": 0.4205,
+         "hi": 0.462,
+         "n_users": 985,
+         "train_users": 4139,
+         "train_interactions_actual": 10005,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.4798,
+         "lo": 0.4586,
+         "hi": 0.5009,
+         "n_users": 985,
+         "train_users": 12913,
+         "train_interactions_actual": 30003,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.5493,
+         "lo": 0.5271,
+         "hi": 0.5735,
+         "n_users": 985,
+         "train_users": 43253,
+         "train_interactions_actual": 100219,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6201,
+         "lo": 0.5981,
+         "hi": 0.6431,
+         "n_users": 985,
+         "train_users": 129867,
+         "train_interactions_actual": 300041,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7615,
+         "lo": 0.7425,
+         "hi": 0.7808,
+         "n_users": 985,
+         "train_users": 431716,
+         "train_interactions_actual": 1000003,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.8475,
+         "lo": 0.8327,
+         "hi": 0.8643,
+         "n_users": 985,
+         "train_users": 1289950,
+         "train_interactions_actual": 3000012,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 3141106,
+         "y": 0.8431,
+         "lo": 0.827,
+         "hi": 0.8603,
+         "n_users": 985,
+         "train_users": 1350477,
+         "train_interactions_actual": 3141106,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.9201,
+        "lo": 0.9076,
+        "hi": 0.9333,
+        "n_users": 985,
+        "model": "GPT-5"
+       },
+       "crossover": null
+      },
+      {
+       "key": "amazon_movies_tv",
+       "label": "Movies & TV",
+       "short": "AZ Movies&TV",
+       "color": "#4a98c9",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.4079,
+         "lo": 0.385,
+         "hi": 0.4286,
+         "n_users": 990,
+         "train_users": 428,
+         "train_interactions_actual": 1002,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.4497,
+         "lo": 0.427,
+         "hi": 0.4705,
+         "n_users": 990,
+         "train_users": 1363,
+         "train_interactions_actual": 3004,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5128,
+         "lo": 0.491,
+         "hi": 0.5358,
+         "n_users": 990,
+         "train_users": 4268,
+         "train_interactions_actual": 10032,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.582,
+         "lo": 0.5585,
+         "hi": 0.6059,
+         "n_users": 990,
+         "train_users": 12151,
+         "train_interactions_actual": 30097,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6486,
+         "lo": 0.6282,
+         "hi": 0.6697,
+         "n_users": 990,
+         "train_users": 40922,
+         "train_interactions_actual": 100006,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.751,
+         "lo": 0.7324,
+         "hi": 0.7694,
+         "n_users": 990,
+         "train_users": 124310,
+         "train_interactions_actual": 300012,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.8576,
+         "lo": 0.8425,
+         "hi": 0.8741,
+         "n_users": 990,
+         "train_users": 417670,
+         "train_interactions_actual": 1000000,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.9001,
+         "lo": 0.8867,
+         "hi": 0.9137,
+         "n_users": 990,
+         "train_users": 1257533,
+         "train_interactions_actual": 3000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 5082421,
+         "y": 0.9239,
+         "lo": 0.9115,
+         "hi": 0.9349,
+         "n_users": 990,
+         "train_users": 2129218,
+         "train_interactions_actual": 5082421,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.8337,
+        "lo": 0.8156,
+        "hi": 0.851,
+        "n_users": 990,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 763916,
+        "y": 0.8337,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "amazon_toys_games",
+       "label": "Toys & Games",
+       "short": "AZ Toys&Games",
+       "color": "#2e7ebc",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.4194,
+         "lo": 0.3997,
+         "hi": 0.4395,
+         "n_users": 995,
+         "train_users": 534,
+         "train_interactions_actual": 1022,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.4417,
+         "lo": 0.4217,
+         "hi": 0.4637,
+         "n_users": 995,
+         "train_users": 1592,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.4692,
+         "lo": 0.4481,
+         "hi": 0.492,
+         "n_users": 995,
+         "train_users": 5319,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.4948,
+         "lo": 0.4709,
+         "hi": 0.5181,
+         "n_users": 995,
+         "train_users": 16070,
+         "train_interactions_actual": 30000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.5263,
+         "lo": 0.5041,
+         "hi": 0.5484,
+         "n_users": 995,
+         "train_users": 53607,
+         "train_interactions_actual": 100001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6138,
+         "lo": 0.5931,
+         "hi": 0.6364,
+         "n_users": 995,
+         "train_users": 162267,
+         "train_interactions_actual": 300008,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.746,
+         "lo": 0.7258,
+         "hi": 0.7671,
+         "n_users": 995,
+         "train_users": 542299,
+         "train_interactions_actual": 1000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.8067,
+         "lo": 0.7886,
+         "hi": 0.8259,
+         "n_users": 995,
+         "train_users": 1630430,
+         "train_interactions_actual": 3000000,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 10000000,
+         "y": 0.8526,
+         "lo": 0.8364,
+         "hi": 0.8676,
+         "n_users": 995,
+         "train_users": 5438431,
+         "train_interactions_actual": 10000002,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.8245,
+        "lo": 0.8056,
+        "hi": 0.8427,
+        "n_users": 995,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 4781263,
+        "y": 0.8245,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    },
+    {
+     "domain": "Goodreads",
+     "color": "#9e3303",
+     "xlim": [
+      700,
+      6824835
+     ],
+     "ylim": [
+      0.418,
+      0.8849
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.5,
+      0.6,
+      0.7,
+      0.8
+     ],
+     "ytick_labels": [
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.4774
+       ],
+       [
+        1139,
+        0.4815
+       ],
+       [
+        1297,
+        0.4856
+       ],
+       [
+        1477,
+        0.4896
+       ],
+       [
+        1683,
+        0.4937
+       ],
+       [
+        1917,
+        0.4978
+       ],
+       [
+        2183,
+        0.5018
+       ],
+       [
+        2486,
+        0.5059
+       ],
+       [
+        2832,
+        0.51
+       ],
+       [
+        3225,
+        0.5143
+       ],
+       [
+        3673,
+        0.5187
+       ],
+       [
+        4183,
+        0.5232
+       ],
+       [
+        4765,
+        0.5277
+       ],
+       [
+        5427,
+        0.5321
+       ],
+       [
+        6181,
+        0.5366
+       ],
+       [
+        7039,
+        0.541
+       ],
+       [
+        8018,
+        0.5455
+       ],
+       [
+        9132,
+        0.55
+       ],
+       [
+        10400,
+        0.5547
+       ],
+       [
+        11845,
+        0.5601
+       ],
+       [
+        13491,
+        0.5654
+       ],
+       [
+        15366,
+        0.5708
+       ],
+       [
+        17501,
+        0.5762
+       ],
+       [
+        19933,
+        0.5815
+       ],
+       [
+        22702,
+        0.5869
+       ],
+       [
+        25856,
+        0.5923
+       ],
+       [
+        29449,
+        0.5976
+       ],
+       [
+        33541,
+        0.6055
+       ],
+       [
+        38201,
+        0.6138
+       ],
+       [
+        43509,
+        0.6221
+       ],
+       [
+        49554,
+        0.6305
+       ],
+       [
+        56440,
+        0.6388
+       ],
+       [
+        64282,
+        0.6471
+       ],
+       [
+        73213,
+        0.6554
+       ],
+       [
+        83386,
+        0.6637
+       ],
+       [
+        94972,
+        0.6721
+       ],
+       [
+        108168,
+        0.6782
+       ],
+       [
+        123197,
+        0.683
+       ],
+       [
+        140315,
+        0.6878
+       ],
+       [
+        159811,
+        0.6926
+       ],
+       [
+        182016,
+        0.6974
+       ],
+       [
+        207306,
+        0.7022
+       ],
+       [
+        236111,
+        0.707
+       ],
+       [
+        268917,
+        0.7118
+       ],
+       [
+        306282,
+        0.7169
+       ],
+       [
+        348838,
+        0.7236
+       ],
+       [
+        397307,
+        0.7304
+       ],
+       [
+        452511,
+        0.7371
+       ],
+       [
+        515385,
+        0.7439
+       ],
+       [
+        586996,
+        0.7507
+       ],
+       [
+        668556,
+        0.7574
+       ],
+       [
+        761448,
+        0.7642
+       ],
+       [
+        867248,
+        0.7709
+       ],
+       [
+        987747,
+        0.7777
+       ],
+       [
+        1124990,
+        0.7801
+       ],
+       [
+        1281302,
+        0.782
+       ],
+       [
+        1459332,
+        0.784
+       ],
+       [
+        1662099,
+        0.7859
+       ],
+       [
+        1893040,
+        0.7878
+       ],
+       [
+        2156068,
+        0.7898
+       ]
+      ],
+      "text": {
+       "y": 0.7568,
+       "lo": 0.7447,
+       "hi": 0.7681,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 660084,
+       "y": 0.7568,
+       "kind": "interpolated"
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 49554,
+       "y": 0.6305,
+       "angle_deg_in_paper": 29.5,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.5
+      }
+     },
+     "datasets": [
+      {
+       "key": "goodreads_mystery_thriller_crime",
+       "label": "Mystery, Thriller & Crime",
+       "short": "GR Thriller",
+       "color": "#fd8c3b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.4662,
+         "lo": 0.4459,
+         "hi": 0.4873,
+         "n_users": 999,
+         "train_users": 157,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.4782,
+         "lo": 0.4566,
+         "hi": 0.4996,
+         "n_users": 999,
+         "train_users": 418,
+         "train_interactions_actual": 3007,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5446,
+         "lo": 0.5223,
+         "hi": 0.5682,
+         "n_users": 999,
+         "train_users": 1298,
+         "train_interactions_actual": 10002,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.6016,
+         "lo": 0.5787,
+         "hi": 0.6237,
+         "n_users": 999,
+         "train_users": 3628,
+         "train_interactions_actual": 30006,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6795,
+         "lo": 0.6571,
+         "hi": 0.7018,
+         "n_users": 999,
+         "train_users": 12478,
+         "train_interactions_actual": 100032,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.7309,
+         "lo": 0.7102,
+         "hi": 0.7527,
+         "n_users": 999,
+         "train_users": 38194,
+         "train_interactions_actual": 300099,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7962,
+         "lo": 0.776,
+         "hi": 0.8149,
+         "n_users": 999,
+         "train_users": 126716,
+         "train_interactions_actual": 1000020,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2156068,
+         "y": 0.7918,
+         "lo": 0.7736,
+         "hi": 0.8103,
+         "n_users": 999,
+         "train_users": 272022,
+         "train_interactions_actual": 2156068,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7631,
+        "lo": 0.7432,
+        "hi": 0.7834,
+        "n_users": 999,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 543731,
+        "y": 0.7631,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_fantasy_paranormal",
+       "label": "Fantasy & Paranormal",
+       "short": "GR Fantasy",
+       "color": "#f3701b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5281,
+         "lo": 0.5053,
+         "hi": 0.5512,
+         "n_users": 997,
+         "train_users": 110,
+         "train_interactions_actual": 1025,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.572,
+         "lo": 0.5502,
+         "hi": 0.5938,
+         "n_users": 997,
+         "train_users": 223,
+         "train_interactions_actual": 3017,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.6279,
+         "lo": 0.6047,
+         "hi": 0.6505,
+         "n_users": 997,
+         "train_users": 730,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.6785,
+         "lo": 0.6556,
+         "hi": 0.7001,
+         "n_users": 997,
+         "train_users": 2220,
+         "train_interactions_actual": 30018,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.7337,
+         "lo": 0.7117,
+         "hi": 0.7546,
+         "n_users": 997,
+         "train_users": 7357,
+         "train_interactions_actual": 100096,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.7638,
+         "lo": 0.7433,
+         "hi": 0.7826,
+         "n_users": 997,
+         "train_users": 21812,
+         "train_interactions_actual": 300001,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.8143,
+         "lo": 0.7947,
+         "hi": 0.8315,
+         "n_users": 997,
+         "train_users": 74153,
+         "train_interactions_actual": 1000005,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.8349,
+         "lo": 0.8165,
+         "hi": 0.8515,
+         "n_users": 997,
+         "train_users": 221814,
+         "train_interactions_actual": 3000063,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 4549890,
+         "y": 0.8259,
+         "lo": 0.8079,
+         "hi": 0.8433,
+         "n_users": 997,
+         "train_users": 337690,
+         "train_interactions_actual": 4549890,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7794,
+        "lo": 0.7586,
+        "hi": 0.798,
+        "n_users": 997,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 435858,
+        "y": 0.7794,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_history_biography",
+       "label": "History & Biography",
+       "short": "GR History",
+       "color": "#e25508",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.438,
+         "lo": 0.4176,
+         "hi": 0.4594,
+         "n_users": 986,
+         "train_users": 129,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40000.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.4852,
+         "lo": 0.4629,
+         "hi": 0.5088,
+         "n_users": 986,
+         "train_users": 374,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.4867,
+         "lo": 0.4652,
+         "hi": 0.5082,
+         "n_users": 986,
+         "train_users": 1255,
+         "train_interactions_actual": 10116,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.515,
+         "lo": 0.4922,
+         "hi": 0.5385,
+         "n_users": 986,
+         "train_users": 3973,
+         "train_interactions_actual": 30004,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6128,
+         "lo": 0.5888,
+         "hi": 0.6366,
+         "n_users": 986,
+         "train_users": 13021,
+         "train_interactions_actual": 100375,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6527,
+         "lo": 0.6325,
+         "hi": 0.6744,
+         "n_users": 986,
+         "train_users": 38438,
+         "train_interactions_actual": 300004,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7246,
+         "lo": 0.7044,
+         "hi": 0.7443,
+         "n_users": 986,
+         "train_users": 129606,
+         "train_interactions_actual": 1000026,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2474933,
+         "y": 0.7532,
+         "lo": 0.7336,
+         "hi": 0.7728,
+         "n_users": 986,
+         "train_users": 321608,
+         "train_interactions_actual": 2474933,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7277,
+        "lo": 0.7082,
+        "hi": 0.7486,
+        "n_users": 986,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 1103358,
+        "y": 0.7277,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    }
+   ],
+   "figsize_in": [
+    15.3,
+    3.15
+   ]
+  },
+  "recall10": {
+   "label": "Recall@10",
+   "y_label": "Test Recall@10",
+   "panels": [
+    {
+     "domain": "Amazon",
+     "color": "#084a91",
+     "xlim": [
+      700,
+      15000000
+     ],
+     "ylim": [
+      0.1748,
+      0.7913
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M",
+      "10M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.2,
+      0.4,
+      0.6
+     ],
+     "ytick_labels": [
+      "0.2",
+      "0.4",
+      "0.6"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.2009
+       ],
+       [
+        1146,
+        0.2017
+       ],
+       [
+        1314,
+        0.2025
+       ],
+       [
+        1506,
+        0.2032
+       ],
+       [
+        1726,
+        0.204
+       ],
+       [
+        1979,
+        0.2048
+       ],
+       [
+        2268,
+        0.2056
+       ],
+       [
+        2600,
+        0.2064
+       ],
+       [
+        2980,
+        0.2072
+       ],
+       [
+        3415,
+        0.209
+       ],
+       [
+        3915,
+        0.2108
+       ],
+       [
+        4487,
+        0.2127
+       ],
+       [
+        5144,
+        0.2145
+       ],
+       [
+        5896,
+        0.2163
+       ],
+       [
+        6758,
+        0.2182
+       ],
+       [
+        7746,
+        0.22
+       ],
+       [
+        8879,
+        0.2218
+       ],
+       [
+        10177,
+        0.2238
+       ],
+       [
+        11666,
+        0.2264
+       ],
+       [
+        13371,
+        0.229
+       ],
+       [
+        15327,
+        0.2316
+       ],
+       [
+        17568,
+        0.2343
+       ],
+       [
+        20137,
+        0.2369
+       ],
+       [
+        23082,
+        0.2395
+       ],
+       [
+        26457,
+        0.2421
+       ],
+       [
+        30326,
+        0.245
+       ],
+       [
+        34761,
+        0.2516
+       ],
+       [
+        39844,
+        0.2582
+       ],
+       [
+        45670,
+        0.2648
+       ],
+       [
+        52349,
+        0.2713
+       ],
+       [
+        60004,
+        0.2779
+       ],
+       [
+        68778,
+        0.2845
+       ],
+       [
+        78836,
+        0.291
+       ],
+       [
+        90364,
+        0.2976
+       ],
+       [
+        103578,
+        0.3048
+       ],
+       [
+        118725,
+        0.3137
+       ],
+       [
+        136086,
+        0.3227
+       ],
+       [
+        155986,
+        0.3316
+       ],
+       [
+        178796,
+        0.3406
+       ],
+       [
+        204942,
+        0.3495
+       ],
+       [
+        234911,
+        0.3584
+       ],
+       [
+        269263,
+        0.3674
+       ],
+       [
+        308637,
+        0.3769
+       ],
+       [
+        353770,
+        0.3886
+       ],
+       [
+        405503,
+        0.4003
+       ],
+       [
+        464800,
+        0.412
+       ],
+       [
+        532769,
+        0.4237
+       ],
+       [
+        610677,
+        0.4354
+       ],
+       [
+        699978,
+        0.4471
+       ],
+       [
+        802337,
+        0.4588
+       ],
+       [
+        919664,
+        0.4705
+       ],
+       [
+        1054149,
+        0.4813
+       ],
+       [
+        1208299,
+        0.4906
+       ],
+       [
+        1384991,
+        0.4999
+       ],
+       [
+        1587522,
+        0.5093
+       ],
+       [
+        1819668,
+        0.5186
+       ],
+       [
+        2085762,
+        0.528
+       ],
+       [
+        2390768,
+        0.5373
+       ],
+       [
+        2740375,
+        0.5466
+       ],
+       [
+        3141106,
+        0.5562
+       ]
+      ],
+      "text": {
+       "y": 0.5751,
+       "lo": 0.5674,
+       "hi": 0.5826,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 4110033,
+       "y": 0.5751,
+       "kind": "extrapolated",
+       "extrap_from": [
+        3141106,
+        0.5562
+       ]
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 178796,
+       "y": 0.3406,
+       "angle_deg_in_paper": 25.5,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.64
+      }
+     },
+     "datasets": [
+      {
+       "key": "amazon_digital_music",
+       "label": "Digital Music",
+       "short": "AZ Music",
+       "color": "#6aaed6",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.1948,
+         "lo": 0.1875,
+         "hi": 0.202,
+         "n_users": 985,
+         "train_users": 348,
+         "train_interactions_actual": 1000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.1985,
+         "lo": 0.1913,
+         "hi": 0.2058,
+         "n_users": 985,
+         "train_users": 1122,
+         "train_interactions_actual": 3001,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2073,
+         "lo": 0.1996,
+         "hi": 0.2145,
+         "n_users": 985,
+         "train_users": 4139,
+         "train_interactions_actual": 10005,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.2191,
+         "lo": 0.2111,
+         "hi": 0.2259,
+         "n_users": 985,
+         "train_users": 12913,
+         "train_interactions_actual": 30003,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.2712,
+         "lo": 0.2611,
+         "hi": 0.2814,
+         "n_users": 985,
+         "train_users": 43253,
+         "train_interactions_actual": 100219,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.3373,
+         "lo": 0.3262,
+         "hi": 0.3486,
+         "n_users": 985,
+         "train_users": 129867,
+         "train_interactions_actual": 300041,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4538,
+         "lo": 0.4416,
+         "hi": 0.4674,
+         "n_users": 985,
+         "train_users": 431716,
+         "train_interactions_actual": 1000003,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.5487,
+         "lo": 0.5362,
+         "hi": 0.5601,
+         "n_users": 985,
+         "train_users": 1289950,
+         "train_interactions_actual": 3000012,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 3141106,
+         "y": 0.5544,
+         "lo": 0.5419,
+         "hi": 0.5667,
+         "n_users": 985,
+         "train_users": 1350477,
+         "train_interactions_actual": 3141106,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.6641,
+        "lo": 0.6523,
+        "hi": 0.6754,
+        "n_users": 985,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 7621689,
+        "y": 0.6641,
+        "kind": "extrapolated",
+        "extrap_from": [
+         3141106,
+         0.5544
+        ]
+       }
+      },
+      {
+       "key": "amazon_movies_tv",
+       "label": "Movies & TV",
+       "short": "AZ Movies&TV",
+       "color": "#4a98c9",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2045,
+         "lo": 0.1977,
+         "hi": 0.2112,
+         "n_users": 990,
+         "train_users": 428,
+         "train_interactions_actual": 1002,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2146,
+         "lo": 0.2071,
+         "hi": 0.2218,
+         "n_users": 990,
+         "train_users": 1363,
+         "train_interactions_actual": 3004,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2427,
+         "lo": 0.2341,
+         "hi": 0.2509,
+         "n_users": 990,
+         "train_users": 4268,
+         "train_interactions_actual": 10032,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.2796,
+         "lo": 0.2706,
+         "hi": 0.2888,
+         "n_users": 990,
+         "train_users": 12151,
+         "train_interactions_actual": 30097,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.3683,
+         "lo": 0.3575,
+         "hi": 0.3783,
+         "n_users": 990,
+         "train_users": 40922,
+         "train_interactions_actual": 100006,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4588,
+         "lo": 0.4477,
+         "hi": 0.4693,
+         "n_users": 990,
+         "train_users": 124310,
+         "train_interactions_actual": 300012,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.5602,
+         "lo": 0.5496,
+         "hi": 0.5702,
+         "n_users": 990,
+         "train_users": 417670,
+         "train_interactions_actual": 1000000,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.6177,
+         "lo": 0.6083,
+         "hi": 0.6276,
+         "n_users": 990,
+         "train_users": 1257533,
+         "train_interactions_actual": 3000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 5082421,
+         "y": 0.6412,
+         "lo": 0.6314,
+         "hi": 0.651,
+         "n_users": 990,
+         "train_users": 2129218,
+         "train_interactions_actual": 5082421,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.5394,
+        "lo": 0.5269,
+        "hi": 0.5515,
+        "n_users": 990,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 781117,
+        "y": 0.5394,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "amazon_toys_games",
+       "label": "Toys & Games",
+       "short": "AZ Toys&Games",
+       "color": "#2e7ebc",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2032,
+         "lo": 0.1962,
+         "hi": 0.2106,
+         "n_users": 995,
+         "train_users": 534,
+         "train_interactions_actual": 1022,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2086,
+         "lo": 0.2014,
+         "hi": 0.2159,
+         "n_users": 995,
+         "train_users": 1592,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2203,
+         "lo": 0.2125,
+         "hi": 0.2286,
+         "n_users": 995,
+         "train_users": 5319,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.2349,
+         "lo": 0.2264,
+         "hi": 0.2441,
+         "n_users": 995,
+         "train_users": 16070,
+         "train_interactions_actual": 30000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.268,
+         "lo": 0.2585,
+         "hi": 0.2774,
+         "n_users": 995,
+         "train_users": 53607,
+         "train_interactions_actual": 100001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.3273,
+         "lo": 0.3165,
+         "hi": 0.3373,
+         "n_users": 995,
+         "train_users": 162267,
+         "train_interactions_actual": 300008,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.419,
+         "lo": 0.4071,
+         "hi": 0.4306,
+         "n_users": 995,
+         "train_users": 542299,
+         "train_interactions_actual": 1000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.4921,
+         "lo": 0.4809,
+         "hi": 0.5044,
+         "n_users": 995,
+         "train_users": 1630430,
+         "train_interactions_actual": 3000000,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 10000000,
+         "y": 0.5549,
+         "lo": 0.5433,
+         "hi": 0.5678,
+         "n_users": 995,
+         "train_users": 5438431,
+         "train_interactions_actual": 10000002,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.5217,
+        "lo": 0.5079,
+        "hi": 0.536,
+        "n_users": 995,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 5295659,
+        "y": 0.5217,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    },
+    {
+     "domain": "Goodreads",
+     "color": "#9e3303",
+     "xlim": [
+      700,
+      6824835
+     ],
+     "ylim": [
+      0.1748,
+      0.5828
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+     ],
+     "ytick_labels": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.2381
+       ],
+       [
+        1139,
+        0.2403
+       ],
+       [
+        1297,
+        0.2424
+       ],
+       [
+        1477,
+        0.2445
+       ],
+       [
+        1683,
+        0.2466
+       ],
+       [
+        1917,
+        0.2487
+       ],
+       [
+        2183,
+        0.2508
+       ],
+       [
+        2486,
+        0.2529
+       ],
+       [
+        2832,
+        0.255
+       ],
+       [
+        3225,
+        0.2573
+       ],
+       [
+        3673,
+        0.2597
+       ],
+       [
+        4183,
+        0.2621
+       ],
+       [
+        4765,
+        0.2645
+       ],
+       [
+        5427,
+        0.2668
+       ],
+       [
+        6181,
+        0.2692
+       ],
+       [
+        7039,
+        0.2716
+       ],
+       [
+        8018,
+        0.274
+       ],
+       [
+        9132,
+        0.2764
+       ],
+       [
+        10400,
+        0.2796
+       ],
+       [
+        11845,
+        0.2848
+       ],
+       [
+        13491,
+        0.29
+       ],
+       [
+        15366,
+        0.2951
+       ],
+       [
+        17501,
+        0.3003
+       ],
+       [
+        19933,
+        0.3055
+       ],
+       [
+        22702,
+        0.3106
+       ],
+       [
+        25856,
+        0.3158
+       ],
+       [
+        29449,
+        0.3209
+       ],
+       [
+        33541,
+        0.3263
+       ],
+       [
+        38201,
+        0.3318
+       ],
+       [
+        43509,
+        0.3372
+       ],
+       [
+        49554,
+        0.3426
+       ],
+       [
+        56440,
+        0.348
+       ],
+       [
+        64282,
+        0.3534
+       ],
+       [
+        73213,
+        0.3588
+       ],
+       [
+        83386,
+        0.3643
+       ],
+       [
+        94972,
+        0.3697
+       ],
+       [
+        108168,
+        0.3759
+       ],
+       [
+        123197,
+        0.3826
+       ],
+       [
+        140315,
+        0.3893
+       ],
+       [
+        159811,
+        0.396
+       ],
+       [
+        182016,
+        0.4027
+       ],
+       [
+        207306,
+        0.4094
+       ],
+       [
+        236111,
+        0.4161
+       ],
+       [
+        268917,
+        0.4228
+       ],
+       [
+        306282,
+        0.4291
+       ],
+       [
+        348838,
+        0.4336
+       ],
+       [
+        397307,
+        0.4382
+       ],
+       [
+        452511,
+        0.4427
+       ],
+       [
+        515385,
+        0.4472
+       ],
+       [
+        586996,
+        0.4518
+       ],
+       [
+        668556,
+        0.4563
+       ],
+       [
+        761448,
+        0.4608
+       ],
+       [
+        867248,
+        0.4654
+       ],
+       [
+        987747,
+        0.4699
+       ],
+       [
+        1124990,
+        0.4749
+       ],
+       [
+        1281302,
+        0.48
+       ],
+       [
+        1459332,
+        0.485
+       ],
+       [
+        1662099,
+        0.4901
+       ],
+       [
+        1893040,
+        0.4951
+       ],
+       [
+        2156068,
+        0.5002
+       ]
+      ],
+      "text": {
+       "y": 0.4397,
+       "lo": 0.4329,
+       "hi": 0.4458,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 415123,
+       "y": 0.4397,
+       "kind": "interpolated"
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 49554,
+       "y": 0.3426,
+       "angle_deg_in_paper": 22.9,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.5
+      }
+     },
+     "datasets": [
+      {
+       "key": "goodreads_mystery_thriller_crime",
+       "label": "Mystery, Thriller & Crime",
+       "short": "GR Thriller",
+       "color": "#fd8c3b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2314,
+         "lo": 0.2235,
+         "hi": 0.24,
+         "n_users": 999,
+         "train_users": 157,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2418,
+         "lo": 0.2323,
+         "hi": 0.2514,
+         "n_users": 999,
+         "train_users": 418,
+         "train_interactions_actual": 3007,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2667,
+         "lo": 0.2558,
+         "hi": 0.2767,
+         "n_users": 999,
+         "train_users": 1298,
+         "train_interactions_actual": 10002,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.3176,
+         "lo": 0.3063,
+         "hi": 0.329,
+         "n_users": 999,
+         "train_users": 3628,
+         "train_interactions_actual": 30006,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.3739,
+         "lo": 0.3613,
+         "hi": 0.3866,
+         "n_users": 999,
+         "train_users": 12478,
+         "train_interactions_actual": 100032,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.4365,
+         "lo": 0.4241,
+         "hi": 0.4488,
+         "n_users": 999,
+         "train_users": 38194,
+         "train_interactions_actual": 300099,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4893,
+         "lo": 0.4767,
+         "hi": 0.5017,
+         "n_users": 999,
+         "train_users": 126716,
+         "train_interactions_actual": 1000020,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2156068,
+         "y": 0.5294,
+         "lo": 0.5169,
+         "hi": 0.5411,
+         "n_users": 999,
+         "train_users": 272022,
+         "train_interactions_actual": 2156068,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.4348,
+        "lo": 0.4227,
+        "hi": 0.4464,
+        "n_users": 999,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 291182,
+        "y": 0.4348,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_fantasy_paranormal",
+       "label": "Fantasy & Paranormal",
+       "short": "GR Fantasy",
+       "color": "#f3701b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2677,
+         "lo": 0.2581,
+         "hi": 0.2778,
+         "n_users": 997,
+         "train_users": 110,
+         "train_interactions_actual": 1025,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.2991,
+         "lo": 0.2874,
+         "hi": 0.31,
+         "n_users": 997,
+         "train_users": 223,
+         "train_interactions_actual": 3017,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.3283,
+         "lo": 0.3163,
+         "hi": 0.3403,
+         "n_users": 997,
+         "train_users": 730,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.3661,
+         "lo": 0.3535,
+         "hi": 0.3789,
+         "n_users": 997,
+         "train_users": 2220,
+         "train_interactions_actual": 30018,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.4044,
+         "lo": 0.3909,
+         "hi": 0.4163,
+         "n_users": 997,
+         "train_users": 7357,
+         "train_interactions_actual": 100096,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.451,
+         "lo": 0.4384,
+         "hi": 0.4638,
+         "n_users": 997,
+         "train_users": 21812,
+         "train_interactions_actual": 300001,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4894,
+         "lo": 0.4776,
+         "hi": 0.5014,
+         "n_users": 997,
+         "train_users": 74153,
+         "train_interactions_actual": 1000005,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.5204,
+         "lo": 0.5085,
+         "hi": 0.5325,
+         "n_users": 997,
+         "train_users": 221814,
+         "train_interactions_actual": 3000063,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 4549890,
+         "y": 0.5328,
+         "lo": 0.5214,
+         "hi": 0.5447,
+         "n_users": 997,
+         "train_users": 337690,
+         "train_interactions_actual": 4549890,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.4552,
+        "lo": 0.4445,
+        "hi": 0.4653,
+        "n_users": 997,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 342342,
+        "y": 0.4552,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_history_biography",
+       "label": "History & Biography",
+       "short": "GR History",
+       "color": "#e25508",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.2153,
+         "lo": 0.2078,
+         "hi": 0.2234,
+         "n_users": 986,
+         "train_users": 129,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40000.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.227,
+         "lo": 0.2189,
+         "hi": 0.2352,
+         "n_users": 986,
+         "train_users": 374,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.2392,
+         "lo": 0.2294,
+         "hi": 0.2487,
+         "n_users": 986,
+         "train_users": 1255,
+         "train_interactions_actual": 10116,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.2813,
+         "lo": 0.271,
+         "hi": 0.2917,
+         "n_users": 986,
+         "train_users": 3973,
+         "train_interactions_actual": 30004,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.3372,
+         "lo": 0.3272,
+         "hi": 0.3479,
+         "n_users": 986,
+         "train_users": 13021,
+         "train_interactions_actual": 100375,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.3977,
+         "lo": 0.3866,
+         "hi": 0.408,
+         "n_users": 986,
+         "train_users": 38438,
+         "train_interactions_actual": 300004,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.4324,
+         "lo": 0.4214,
+         "hi": 0.4436,
+         "n_users": 986,
+         "train_users": 129606,
+         "train_interactions_actual": 1000026,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2474933,
+         "y": 0.465,
+         "lo": 0.4529,
+         "hi": 0.4761,
+         "n_users": 986,
+         "train_users": 321608,
+         "train_interactions_actual": 2474933,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.4291,
+        "lo": 0.4181,
+        "hi": 0.4408,
+        "n_users": 986,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 893461,
+        "y": 0.4291,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    }
+   ],
+   "figsize_in": [
+    15.3,
+    3.15
+   ]
+  },
+  "auc": {
+   "label": "ROC AUC",
+   "y_label": "Test ROC AUC",
+   "panels": [
+    {
+     "domain": "Amazon",
+     "color": "#084a91",
+     "xlim": [
+      700,
+      15000000
+     ],
+     "ylim": [
+      0.4798,
+      0.9496
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M",
+      "10M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ytick_labels": [
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.5006
+       ],
+       [
+        1146,
+        0.5009
+       ],
+       [
+        1314,
+        0.5011
+       ],
+       [
+        1506,
+        0.5014
+       ],
+       [
+        1726,
+        0.5017
+       ],
+       [
+        1979,
+        0.502
+       ],
+       [
+        2268,
+        0.5023
+       ],
+       [
+        2600,
+        0.5025
+       ],
+       [
+        2980,
+        0.5028
+       ],
+       [
+        3415,
+        0.5037
+       ],
+       [
+        3915,
+        0.5047
+       ],
+       [
+        4487,
+        0.5056
+       ],
+       [
+        5144,
+        0.5065
+       ],
+       [
+        5896,
+        0.5075
+       ],
+       [
+        6758,
+        0.5084
+       ],
+       [
+        7746,
+        0.5093
+       ],
+       [
+        8879,
+        0.5103
+       ],
+       [
+        10177,
+        0.5112
+       ],
+       [
+        11666,
+        0.5123
+       ],
+       [
+        13371,
+        0.5135
+       ],
+       [
+        15327,
+        0.5146
+       ],
+       [
+        17568,
+        0.5157
+       ],
+       [
+        20137,
+        0.5169
+       ],
+       [
+        23082,
+        0.518
+       ],
+       [
+        26457,
+        0.5191
+       ],
+       [
+        30326,
+        0.5206
+       ],
+       [
+        34761,
+        0.5263
+       ],
+       [
+        39844,
+        0.532
+       ],
+       [
+        45670,
+        0.5377
+       ],
+       [
+        52349,
+        0.5435
+       ],
+       [
+        60004,
+        0.5492
+       ],
+       [
+        68778,
+        0.5549
+       ],
+       [
+        78836,
+        0.5606
+       ],
+       [
+        90364,
+        0.5663
+       ],
+       [
+        103578,
+        0.5726
+       ],
+       [
+        118725,
+        0.5809
+       ],
+       [
+        136086,
+        0.5891
+       ],
+       [
+        155986,
+        0.5973
+       ],
+       [
+        178796,
+        0.6055
+       ],
+       [
+        204942,
+        0.6137
+       ],
+       [
+        234911,
+        0.622
+       ],
+       [
+        269263,
+        0.6302
+       ],
+       [
+        308637,
+        0.6387
+       ],
+       [
+        353770,
+        0.6487
+       ],
+       [
+        405503,
+        0.6586
+       ],
+       [
+        464800,
+        0.6685
+       ],
+       [
+        532769,
+        0.6784
+       ],
+       [
+        610677,
+        0.6883
+       ],
+       [
+        699978,
+        0.6982
+       ],
+       [
+        802337,
+        0.7081
+       ],
+       [
+        919664,
+        0.718
+       ],
+       [
+        1054149,
+        0.7267
+       ],
+       [
+        1208299,
+        0.7334
+       ],
+       [
+        1384991,
+        0.7401
+       ],
+       [
+        1587522,
+        0.7468
+       ],
+       [
+        1819668,
+        0.7535
+       ],
+       [
+        2085762,
+        0.7603
+       ],
+       [
+        2390768,
+        0.767
+       ],
+       [
+        2740375,
+        0.7737
+       ],
+       [
+        3141106,
+        0.7808
+       ]
+      ],
+      "text": {
+       "y": 0.817,
+       "lo": 0.8124,
+       "hi": 0.8214,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 6309225,
+       "y": 0.817,
+       "kind": "extrapolated",
+       "extrap_from": [
+        3141106,
+        0.7808
+       ]
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 178796,
+       "y": 0.6055,
+       "angle_deg_in_paper": 29.9,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.64
+      }
+     },
+     "datasets": [
+      {
+       "key": "amazon_digital_music",
+       "label": "Digital Music",
+       "short": "AZ Music",
+       "color": "#6aaed6",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.4998,
+         "lo": 0.4995,
+         "hi": 0.5001,
+         "n_users": 985,
+         "train_users": 348,
+         "train_interactions_actual": 1000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.502,
+         "lo": 0.5009,
+         "hi": 0.5033,
+         "n_users": 985,
+         "train_users": 1122,
+         "train_interactions_actual": 3001,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5064,
+         "lo": 0.5038,
+         "hi": 0.509,
+         "n_users": 985,
+         "train_users": 4139,
+         "train_interactions_actual": 10005,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.5108,
+         "lo": 0.5072,
+         "hi": 0.5147,
+         "n_users": 985,
+         "train_users": 12913,
+         "train_interactions_actual": 30003,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.5546,
+         "lo": 0.5491,
+         "hi": 0.5608,
+         "n_users": 985,
+         "train_users": 43253,
+         "train_interactions_actual": 100219,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6119,
+         "lo": 0.6043,
+         "hi": 0.6197,
+         "n_users": 985,
+         "train_users": 129867,
+         "train_interactions_actual": 300041,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7088,
+         "lo": 0.7008,
+         "hi": 0.7176,
+         "n_users": 985,
+         "train_users": 431716,
+         "train_interactions_actual": 1000003,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.7781,
+         "lo": 0.7701,
+         "hi": 0.7861,
+         "n_users": 985,
+         "train_users": 1289950,
+         "train_interactions_actual": 3000012,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        },
+        {
+         "x": 3141106,
+         "y": 0.7838,
+         "lo": 0.7759,
+         "hi": 0.7919,
+         "n_users": 985,
+         "train_users": 1350477,
+         "train_interactions_actual": 3141106,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.8799,
+        "lo": 0.8736,
+        "hi": 0.8856,
+        "n_users": 985,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 6775174,
+        "y": 0.8799,
+        "kind": "extrapolated",
+        "extrap_from": [
+         3141106,
+         0.7838
+        ]
+       }
+      },
+      {
+       "key": "amazon_movies_tv",
+       "label": "Movies & TV",
+       "short": "AZ Movies&TV",
+       "color": "#4a98c9",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5015,
+         "lo": 0.5007,
+         "hi": 0.5024,
+         "n_users": 990,
+         "train_users": 428,
+         "train_interactions_actual": 1002,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.5056,
+         "lo": 0.5038,
+         "hi": 0.5071,
+         "n_users": 990,
+         "train_users": 1363,
+         "train_interactions_actual": 3004,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5242,
+         "lo": 0.5204,
+         "hi": 0.5284,
+         "n_users": 990,
+         "train_users": 4268,
+         "train_interactions_actual": 10032,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.5349,
+         "lo": 0.5287,
+         "hi": 0.5405,
+         "n_users": 990,
+         "train_users": 12151,
+         "train_interactions_actual": 30097,
+         "config": {
+          "factors": 500,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6106,
+         "lo": 0.6031,
+         "hi": 0.6176,
+         "n_users": 990,
+         "train_users": 40922,
+         "train_interactions_actual": 100006,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6931,
+         "lo": 0.6846,
+         "hi": 0.7012,
+         "n_users": 990,
+         "train_users": 124310,
+         "train_interactions_actual": 300012,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7855,
+         "lo": 0.7778,
+         "hi": 0.7932,
+         "n_users": 990,
+         "train_users": 417670,
+         "train_interactions_actual": 1000000,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.8274,
+         "lo": 0.8206,
+         "hi": 0.8342,
+         "n_users": 990,
+         "train_users": 1257533,
+         "train_interactions_actual": 3000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 5082421,
+         "y": 0.8298,
+         "lo": 0.8228,
+         "hi": 0.8365,
+         "n_users": 990,
+         "train_users": 2129218,
+         "train_interactions_actual": 5082421,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.8003,
+        "lo": 0.7919,
+        "hi": 0.8079,
+        "n_users": 990,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 1475136,
+        "y": 0.8003,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "amazon_toys_games",
+       "label": "Toys & Games",
+       "short": "AZ Toys&Games",
+       "color": "#2e7ebc",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5004,
+         "lo": 0.4998,
+         "hi": 0.5011,
+         "n_users": 995,
+         "train_users": 534,
+         "train_interactions_actual": 1022,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.5009,
+         "lo": 0.5002,
+         "hi": 0.5016,
+         "n_users": 995,
+         "train_users": 1592,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5026,
+         "lo": 0.5009,
+         "hi": 0.5043,
+         "n_users": 995,
+         "train_users": 5319,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 0.4
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.5148,
+         "lo": 0.5103,
+         "hi": 0.5192,
+         "n_users": 995,
+         "train_users": 16070,
+         "train_interactions_actual": 30000,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.5464,
+         "lo": 0.5396,
+         "hi": 0.5521,
+         "n_users": 995,
+         "train_users": 53607,
+         "train_interactions_actual": 100001,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.605,
+         "lo": 0.5971,
+         "hi": 0.6127,
+         "n_users": 995,
+         "train_users": 162267,
+         "train_interactions_actual": 300008,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.6781,
+         "lo": 0.6696,
+         "hi": 0.6871,
+         "n_users": 995,
+         "train_users": 542299,
+         "train_interactions_actual": 1000001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.7289,
+         "lo": 0.7205,
+         "hi": 0.7385,
+         "n_users": 995,
+         "train_users": 1630430,
+         "train_interactions_actual": 3000000,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 1000.0
+         }
+        },
+        {
+         "x": 10000000,
+         "y": 0.7806,
+         "lo": 0.7723,
+         "hi": 0.7894,
+         "n_users": 995,
+         "train_users": 5438431,
+         "train_interactions_actual": 10000002,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 4000.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7708,
+        "lo": 0.7621,
+        "hi": 0.7803,
+        "n_users": 995,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 7964958,
+        "y": 0.7708,
+        "kind": "interpolated"
+       }
+      }
+     ]
+    },
+    {
+     "domain": "Goodreads",
+     "color": "#9e3303",
+     "xlim": [
+      700,
+      6824835
+     ],
+     "ylim": [
+      0.4798,
+      0.8335
+     ],
+     "xticks": [
+      1000,
+      10000,
+      100000,
+      1000000
+     ],
+     "xtick_labels": [
+      "1.0K",
+      "10K",
+      "100K",
+      "1.0M"
+     ],
+     "bold_tick": 1000000,
+     "yticks": [
+      0.5,
+      0.6,
+      0.7,
+      0.8
+     ],
+     "ytick_labels": [
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8"
+     ],
+     "minor_xticks": [
+      700,
+      800,
+      900,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000
+     ],
+     "mean": {
+      "cf": [
+       [
+        1000,
+        0.5248
+       ],
+       [
+        1139,
+        0.5271
+       ],
+       [
+        1297,
+        0.5293
+       ],
+       [
+        1477,
+        0.5316
+       ],
+       [
+        1683,
+        0.5339
+       ],
+       [
+        1917,
+        0.5361
+       ],
+       [
+        2183,
+        0.5384
+       ],
+       [
+        2486,
+        0.5406
+       ],
+       [
+        2832,
+        0.5429
+       ],
+       [
+        3225,
+        0.5456
+       ],
+       [
+        3673,
+        0.5486
+       ],
+       [
+        4183,
+        0.5516
+       ],
+       [
+        4765,
+        0.5546
+       ],
+       [
+        5427,
+        0.5576
+       ],
+       [
+        6181,
+        0.5607
+       ],
+       [
+        7039,
+        0.5637
+       ],
+       [
+        8018,
+        0.5667
+       ],
+       [
+        9132,
+        0.5697
+       ],
+       [
+        10400,
+        0.5733
+       ],
+       [
+        11845,
+        0.5781
+       ],
+       [
+        13491,
+        0.583
+       ],
+       [
+        15366,
+        0.5878
+       ],
+       [
+        17501,
+        0.5927
+       ],
+       [
+        19933,
+        0.5975
+       ],
+       [
+        22702,
+        0.6024
+       ],
+       [
+        25856,
+        0.6072
+       ],
+       [
+        29449,
+        0.6121
+       ],
+       [
+        33541,
+        0.6168
+       ],
+       [
+        38201,
+        0.6215
+       ],
+       [
+        43509,
+        0.6263
+       ],
+       [
+        49554,
+        0.631
+       ],
+       [
+        56440,
+        0.6357
+       ],
+       [
+        64282,
+        0.6404
+       ],
+       [
+        73213,
+        0.6452
+       ],
+       [
+        83386,
+        0.6499
+       ],
+       [
+        94972,
+        0.6546
+       ],
+       [
+        108168,
+        0.66
+       ],
+       [
+        123197,
+        0.6659
+       ],
+       [
+        140315,
+        0.6717
+       ],
+       [
+        159811,
+        0.6776
+       ],
+       [
+        182016,
+        0.6835
+       ],
+       [
+        207306,
+        0.6893
+       ],
+       [
+        236111,
+        0.6952
+       ],
+       [
+        268917,
+        0.7011
+       ],
+       [
+        306282,
+        0.7064
+       ],
+       [
+        348838,
+        0.7087
+       ],
+       [
+        397307,
+        0.7111
+       ],
+       [
+        452511,
+        0.7134
+       ],
+       [
+        515385,
+        0.7158
+       ],
+       [
+        586996,
+        0.7181
+       ],
+       [
+        668556,
+        0.7205
+       ],
+       [
+        761448,
+        0.7228
+       ],
+       [
+        867248,
+        0.7252
+       ],
+       [
+        987747,
+        0.7275
+       ],
+       [
+        1124990,
+        0.7323
+       ],
+       [
+        1281302,
+        0.7374
+       ],
+       [
+        1459332,
+        0.7424
+       ],
+       [
+        1662099,
+        0.7474
+       ],
+       [
+        1893040,
+        0.7525
+       ],
+       [
+        2156068,
+        0.7575
+       ]
+      ],
+      "text": {
+       "y": 0.7337,
+       "lo": 0.7288,
+       "hi": 0.7384,
+       "label": "Text (zero-shot LLM)"
+      },
+      "crossover": {
+       "x": 1164431,
+       "y": 0.7337,
+       "kind": "interpolated"
+      },
+      "curve_label": {
+       "text": "Interactions (CF)",
+       "x": 49554,
+       "y": 0.631,
+       "angle_deg_in_paper": 23.0,
+       "offset_pt": 9.0,
+       "frac_of_logx_span": 0.5
+      }
+     },
+     "datasets": [
+      {
+       "key": "goodreads_mystery_thriller_crime",
+       "label": "Mystery, Thriller & Crime",
+       "short": "GR Thriller",
+       "color": "#fd8c3b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5207,
+         "lo": 0.5162,
+         "hi": 0.5255,
+         "n_users": 999,
+         "train_users": 157,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.5362,
+         "lo": 0.53,
+         "hi": 0.5425,
+         "n_users": 999,
+         "train_users": 418,
+         "train_interactions_actual": 3007,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.562,
+         "lo": 0.5547,
+         "hi": 0.5692,
+         "n_users": 999,
+         "train_users": 1298,
+         "train_interactions_actual": 10002,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.6125,
+         "lo": 0.6042,
+         "hi": 0.6204,
+         "n_users": 999,
+         "train_users": 3628,
+         "train_interactions_actual": 30006,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6596,
+         "lo": 0.6513,
+         "hi": 0.6682,
+         "n_users": 999,
+         "train_users": 12478,
+         "train_interactions_actual": 100032,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.7084,
+         "lo": 0.6999,
+         "hi": 0.7171,
+         "n_users": 999,
+         "train_users": 38194,
+         "train_interactions_actual": 300099,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7346,
+         "lo": 0.7257,
+         "hi": 0.7429,
+         "n_users": 999,
+         "train_users": 126716,
+         "train_interactions_actual": 1000020,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2156068,
+         "y": 0.7835,
+         "lo": 0.7754,
+         "hi": 0.791,
+         "n_users": 999,
+         "train_users": 272022,
+         "train_interactions_actual": 2156068,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7202,
+        "lo": 0.7117,
+        "hi": 0.7289,
+        "n_users": 999,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 515505,
+        "y": 0.7202,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_fantasy_paranormal",
+       "label": "Fantasy & Paranormal",
+       "short": "GR Fantasy",
+       "color": "#f3701b",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5453,
+         "lo": 0.5396,
+         "hi": 0.5514,
+         "n_users": 997,
+         "train_users": 110,
+         "train_interactions_actual": 1025,
+         "config": {
+          "factors": 10,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.5786,
+         "lo": 0.5704,
+         "hi": 0.5859,
+         "n_users": 997,
+         "train_users": 223,
+         "train_interactions_actual": 3017,
+         "config": {
+          "factors": 25,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.6069,
+         "lo": 0.5989,
+         "hi": 0.6156,
+         "n_users": 997,
+         "train_users": 730,
+         "train_interactions_actual": 10001,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 10.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.6395,
+         "lo": 0.6308,
+         "hi": 0.6483,
+         "n_users": 997,
+         "train_users": 2220,
+         "train_interactions_actual": 30018,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.6789,
+         "lo": 0.6693,
+         "hi": 0.688,
+         "n_users": 997,
+         "train_users": 7357,
+         "train_interactions_actual": 100096,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.7264,
+         "lo": 0.7175,
+         "hi": 0.7357,
+         "n_users": 997,
+         "train_users": 21812,
+         "train_interactions_actual": 300001,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.7407,
+         "lo": 0.7328,
+         "hi": 0.7491,
+         "n_users": 997,
+         "train_users": 74153,
+         "train_interactions_actual": 1000005,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 3000000,
+         "y": 0.767,
+         "lo": 0.7584,
+         "hi": 0.775,
+         "n_users": 997,
+         "train_users": 221814,
+         "train_interactions_actual": 3000063,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 4549890,
+         "y": 0.7815,
+         "lo": 0.7736,
+         "hi": 0.7897,
+         "n_users": 997,
+         "train_users": 337690,
+         "train_interactions_actual": 4549890,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7465,
+        "lo": 0.7384,
+        "hi": 0.7534,
+        "n_users": 997,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 1275612,
+        "y": 0.7465,
+        "kind": "interpolated"
+       }
+      },
+      {
+       "key": "goodreads_history_biography",
+       "label": "History & Biography",
+       "short": "GR History",
+       "color": "#e25508",
+       "cf": [
+        {
+         "x": 1000,
+         "y": 0.5084,
+         "lo": 0.5047,
+         "hi": 0.5124,
+         "n_users": 986,
+         "train_users": 129,
+         "train_interactions_actual": 1003,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40000.0
+         }
+        },
+        {
+         "x": 3000,
+         "y": 0.5169,
+         "lo": 0.5118,
+         "hi": 0.5217,
+         "n_users": 986,
+         "train_users": 374,
+         "train_interactions_actual": 3000,
+         "config": {
+          "factors": 1000,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 10000,
+         "y": 0.5465,
+         "lo": 0.5396,
+         "hi": 0.553,
+         "n_users": 986,
+         "train_users": 1255,
+         "train_interactions_actual": 10116,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 30000,
+         "y": 0.5863,
+         "lo": 0.5784,
+         "hi": 0.5943,
+         "n_users": 986,
+         "train_users": 3973,
+         "train_interactions_actual": 30004,
+         "config": {
+          "factors": 50,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 40.0
+         }
+        },
+        {
+         "x": 100000,
+         "y": 0.631,
+         "lo": 0.6231,
+         "hi": 0.6396,
+         "n_users": 986,
+         "train_users": 13021,
+         "train_interactions_actual": 100375,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 300000,
+         "y": 0.6831,
+         "lo": 0.6751,
+         "hi": 0.6907,
+         "n_users": 986,
+         "train_users": 38438,
+         "train_interactions_actual": 300004,
+         "config": {
+          "factors": 100,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 400.0
+         }
+        },
+        {
+         "x": 1000000,
+         "y": 0.708,
+         "lo": 0.6996,
+         "hi": 0.7157,
+         "n_users": 986,
+         "train_users": 129606,
+         "train_interactions_actual": 1000026,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.01,
+          "alpha": 100.0
+         }
+        },
+        {
+         "x": 2474933,
+         "y": 0.734,
+         "lo": 0.7257,
+         "hi": 0.742,
+         "n_users": 986,
+         "train_users": 321608,
+         "train_interactions_actual": 2474933,
+         "config": {
+          "factors": 250,
+          "iterations": 100,
+          "regularization": 0.1,
+          "alpha": 100.0
+         }
+        }
+       ],
+       "text": {
+        "y": 0.7343,
+        "lo": 0.7267,
+        "hi": 0.7424,
+        "n_users": 986,
+        "model": "GPT-5"
+       },
+       "crossover": {
+        "x": 2499990,
+        "y": 0.7343,
+        "kind": "extrapolated",
+        "extrap_from": [
+         2474933,
+         0.734
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "figsize_in": [
+    15.3,
+    3.15
+   ]
+  }
+ },
+ "source": "Paper, Fig. 1"
+}

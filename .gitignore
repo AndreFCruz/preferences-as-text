@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Site configuration and secrets
+.env
+
+# Data, results and figures are not part of the repository (see docs/data.md)
+/data/
+/downloads/
+*.db
+/results/
+/paper/
+/out/
+/out-all/
+/out-tables/
+/out-main/
+/databases/
+/paper-*.tar.gz
+/imgs/
+wandb/
+
+# Editors and OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

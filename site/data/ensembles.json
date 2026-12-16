@@ -1,0 +1,143 @@
+{
+ "id": "ensembles",
+ "paper_ref": "Appendix, full results table (tab:results_full)",
+ "title": "Text and Text + Categorical: per-dataset test means for four metrics",
+ "caption": "Test-set user means of the zero-shot text model (Text, LLM) and the two-way ensemble of text and categorical tags drawn from text (Text + Categorical), as printed in the paper's full results table.",
+ "source": "Paper, appendix",
+ "ci_method": "none (table means)",
+ "notes": "Domain means average the three dataset scores printed in the full results table.",
+ "metrics": {
+  "ndcg10": "NDCG@10",
+  "mrr": "MRR",
+  "recall10": "Recall@10",
+  "auc": "ROC AUC"
+ },
+ "values": {
+  "text_categorical": {
+   "amazon_toys_games": {
+    "ndcg10": 0.618,
+    "mrr": 0.843,
+    "auc": 0.816,
+    "recall10": 0.577
+   },
+   "amazon_movies_tv": {
+    "ndcg10": 0.705,
+    "mrr": 0.921,
+    "auc": 0.882,
+    "recall10": 0.654
+   },
+   "amazon_digital_music": {
+    "ndcg10": 0.761,
+    "mrr": 0.942,
+    "auc": 0.914,
+    "recall10": 0.714
+   },
+   "goodreads_history_biography": {
+    "ndcg10": 0.544,
+    "mrr": 0.815,
+    "auc": 0.792,
+    "recall10": 0.502
+   },
+   "goodreads_fantasy_paranormal": {
+    "ndcg10": 0.567,
+    "mrr": 0.824,
+    "auc": 0.813,
+    "recall10": 0.525
+   },
+   "goodreads_mystery_thriller_crime": {
+    "ndcg10": 0.57,
+    "mrr": 0.821,
+    "auc": 0.796,
+    "recall10": 0.526
+   }
+  },
+  "text": {
+   "amazon_toys_games": {
+    "ndcg10": 0.567,
+    "mrr": 0.818,
+    "auc": 0.771,
+    "recall10": 0.522
+   },
+   "amazon_movies_tv": {
+    "ndcg10": 0.584,
+    "mrr": 0.822,
+    "auc": 0.8,
+    "recall10": 0.54
+   },
+   "amazon_digital_music": {
+    "ndcg10": 0.713,
+    "mrr": 0.922,
+    "auc": 0.88,
+    "recall10": 0.662
+   },
+   "goodreads_history_biography": {
+    "ndcg10": 0.464,
+    "mrr": 0.742,
+    "auc": 0.734,
+    "recall10": 0.433
+   },
+   "goodreads_fantasy_paranormal": {
+    "ndcg10": 0.497,
+    "mrr": 0.778,
+    "auc": 0.747,
+    "recall10": 0.455
+   },
+   "goodreads_mystery_thriller_crime": {
+    "ndcg10": 0.479,
+    "mrr": 0.763,
+    "auc": 0.72,
+    "recall10": 0.436
+   }
+  }
+ },
+ "domain_means": {
+  "text_categorical": {
+   "Amazon": {
+    "ndcg10": 0.6947,
+    "mrr": 0.902,
+    "auc": 0.8707,
+    "recall10": 0.6483
+   },
+   "Goodreads": {
+    "ndcg10": 0.5603,
+    "mrr": 0.82,
+    "auc": 0.8003,
+    "recall10": 0.5177
+   }
+  },
+  "text": {
+   "Amazon": {
+    "ndcg10": 0.6213,
+    "mrr": 0.854,
+    "auc": 0.817,
+    "recall10": 0.5747
+   },
+   "Goodreads": {
+    "ndcg10": 0.48,
+    "mrr": 0.761,
+    "auc": 0.7337,
+    "recall10": 0.4413
+   }
+  }
+ },
+ "excluded_metrics": [],
+ "excluded_note": "",
+ "below_text_tags": {
+  "ndcg10": {
+   "below": 5,
+   "total": 6
+  },
+  "mrr": {
+   "below": 3,
+   "total": 6
+  },
+  "recall10": {
+   "below": 4,
+   "total": 6
+  },
+  "auc": {
+   "below": 6,
+   "total": 6
+  }
+ }
+}

@@ -1,0 +1,86 @@
+# Data and databases
+
+The pipeline reads two databases under `$LLMS_FOR_MD_DB_DIR`. The datasets are not redistributed here.
+
+| File | Engine | Source |
+|---|---|---|
+| `amazon/amazon.db` | DuckDB | [Amazon Reviews 2023](https://amazon-reviews-2023.github.io) (Hou et al., 2024) |
+| `goodreads/goodreads.db` | SQLite | [Goodreads](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html) (Wan and McAuley, 2018; Wan et al., 2019) |
+
+For the [replication data on Zenodo](https://doi.org/10.5281/zenodo.25304576), use `paper-results.tar.gz` to [rebuild the tables and plots](experiments/reproduce.md) or `paper-inputs.tar.gz` to inspect the generated profiles, tags and evaluation data.
+
+Only fresh runs require the source databases.
+Run commands from the repository root and export `LLMS_FOR_MD_DB_DIR` in your shell first. Choose a local disk
+that supports database locking and has space for both the database and temporary files.
+
+## Amazon
+
+Download and decompress the **raw** review and metadata files from
+[Amazon Reviews 2023](https://amazon-reviews-2023.github.io/). The paper used nine source categories in one
+database. A product's `main_category` can differ from its source file. For example, most Digital Music
+products come from `CDs_and_Vinyl`.
+
+Place the nine pairs `<Category>.jsonl` and `meta_<Category>.jsonl` in `downloads/amazon/` and use a fresh
+database path. The importer appends every matched pair, including any extra categories in that directory.
+
+```text
+All_Beauty   Amazon_Fashion  Books          CDs_and_Vinyl  Digital_Music
+Kindle_Store Movies_and_TV   Toys_and_Games Video_Games
+```
+
+```bash
+python scripts/tools/ingest_amazon_data.py --data-dir downloads/amazon \
+    --db-path "${LLMS_FOR_MD_DB_DIR:?}/amazon/amazon.db"
+```
+
+The jobs filter `product.main_category` to Movies & TV (369,202 items), Toys & Games (715,483) or
+Digital Music (761,559). Reviews join products on `parent_asin`. Only verified purchases count.
+When a user reviews a product more than once, the pipeline keeps the latest review.
+
+## Goodreads
+
+The [Goodreads Book Graph authors](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html)
+specify academic use only and ask users to refrain from redistribution and commercial use.
+Download the nine files in [urls.txt](../llms_for_md/goodreads_data/urls.txt) to `downloads/goodreads/`.
+Keep the original `.json.gz` files or extract them as `.json` or `.jsonl`. Use a new database path.
+
+```bash
+python scripts/tools/ingest_goodreads_data.py --data-dir downloads/goodreads \
+    --db-path "${LLMS_FOR_MD_DB_DIR:?}/goodreads/goodreads.db"
+```
+
+For one genre, add e.g. `--genres history_biography`. You need only that genre's books and interactions
+plus the three shared files (authors, initial genres and deduplicated reviews).
+SQLite stages full review text in a temporary table. Allow several GB of temporary space.
+
+The importer keeps books with descriptions of at least 500 characters and interactions that have a positive
+rating, a read flag and more than 24 hours between start and completion. It joins full reviews on
+`review_id` and retains qualifying interactions even when a review is absent. The importer builds the four
+tables used for each genre directly. No additional SQL scripts are needed.
+
+Step 0 prints the database hash (a hash of the user, item and interaction IDs). Reference values:
+
+| Genre (`<genre>`) | Rows in `reviews_and_interactions_<genre>` | Rows in `books_<genre>` | `db_hash` |
+|---|---:|---:|---|
+| `fantasy_paranormal` | 4,675,458 | 188,933 | `a1633b9c` |
+| `history_biography` | 2,570,545 | 209,324 | `b3bb6745` |
+| `mystery_thriller_crime` | 2,463,592 | 156,212 | `157eaa07` |
+
+## Evaluation users
+
+Users with at least 5 reviews of 500 or more characters (the profile) and at least 10 further rated items (the
+held-out positives) are eligible. A seeded 1% of users forms the test set and another 1% the validation set;
+all other users are the training pool of collaborative filtering. `--n-test-users` and `--n-validation-users`
+cap the two sets; `--n-eval-users` evaluates a random sub-sample of a set. Other arguments: `--test-frac`,
+`--validation-frac`, `--seed`, `--eval-params eval_min_*`. The job files hold the arguments of each dataset.
+
+For Mystery, Thriller & Crime the 1% split holds 2,775 users on each side before subsampling.
+The other five datasets cap each split at 1,000. Content filtering can reduce the number of scored users.
+
+## Layout of `$LLMS_FOR_MD_DATA_DIR`
+
+```
+<amazon|goodreads>/user_profiles/   profiles and user tags (step 1), item tags and merged tag files (step 2)
+<amazon|goodreads>/eval_points/     the candidates of every evaluation user (step 1)
+<amazon|goodreads>/train_tabular/   training pairs of the categorical model (step 1.5)
+```

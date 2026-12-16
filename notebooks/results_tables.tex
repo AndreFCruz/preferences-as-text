@@ -1,0 +1,25 @@
+% Run pdflatex from the directory containing the two generated tabular files.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{booktabs,multirow,graphicx}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{document}
+{\Large\bfseries A Description is Worth a Million Clicks}\par
+\vspace{1.2em}
+{\large\bfseries Table 1. Base models}\par
+\smallskip
+\resizebox{\linewidth}{!}{\input{table_base_models_cf-variants.tex}}\par
+\vspace{1.8em}
+{\large\bfseries Appendix. Full results including ensembles}\par
+\smallskip
+\resizebox{\linewidth}{!}{\input{table_all_models_cf-variants.tex}}\par
+\vspace{1.2em}
+\small
+Scores are test averages across users. NDCG and recall use the top ten items.
+Bold marks the best score in each column. Underlining in the appendix marks the best base model
+when it is not already bold. Models tied under a paired Wilcoxon test ($p > 0.05$) share the mark.
+\end{document}

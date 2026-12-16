@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Description is Worth a Million Clicks</title>
+<meta name="description" content="A Description is Worth a Million Clicks and its benchmark for ranking items from interactions, tags and text.">
+<meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem("preferences-as-text:theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}document.documentElement.classList.add("js")</script>
+<meta property="og:title" content="A Description is Worth a Million Clicks">
+<meta property="og:description" content="A zero-shot LLM given item descriptions and a user's past reviews is competitive with collaborative filtering trained on around one million interactions.">
+<meta property="og:image" content="https://andrefcruz.github.io/preferences-as-text/img/og_fig1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/paperfigs.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* round 12 (this page): braid separators, section rail, reading-progress line */
+:root{--int-on:#5fbdb7;--cat-on:#f0b040;--txt-on:#e2726c;--rail-tick:rgba(20,32,45,.36);--rail-cur:var(--ink);--rail-ink:var(--ink2);--rail-chip:var(--panel);--rail-chip-line:var(--line)}
+:root[data-theme="dark"]{--int-on:var(--int);--cat-on:var(--cat);--txt-on:var(--txt);--rail-tick:rgba(230,232,234,.32)}
+.braid{position:relative;z-index:1;height:32px;margin:-16px 0;pointer-events:none}
+.braid svg{display:block;width:100%;height:100%;overflow:hidden;fill:none;stroke-width:2;stroke-linecap:round}
+.b-int{stroke:var(--int)}.b-cat{stroke:var(--cat)}.b-txt{stroke:var(--txt)}
+/* at an edge of the navy band the half that lies on navy is drawn in a lighter tint; below the band the braid is mirrored */
+.to-navy .b-int,.from-navy .b-int{stroke:url(#bg-int) var(--int)}.to-navy .b-cat,.from-navy .b-cat{stroke:url(#bg-cat) var(--cat)}.to-navy .b-txt,.from-navy .b-txt{stroke:url(#bg-txt) var(--txt)}
+.braid.from-navy svg{transform:scaleY(-1)}
+main>.braid+.band{border-top-color:transparent}
+@media (prefers-reduced-motion:no-preference){
+  .js .braid svg{clip-path:inset(0 100% 0 0)}
+  .js .braid.in svg{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.4,0,.2,1)}
+}
+.ks-fig .ks-link svg{width:.72em;height:.72em;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rail,.progress{display:none}
+@media (min-width:1240px){
+  /* the braids fade out before the window's edges, so the rail's ticks stay on clear ground */
+  .braid{-webkit-mask-image:linear-gradient(90deg,transparent 12px,#000 72px,#000 calc(100% - 72px),transparent calc(100% - 12px));mask-image:linear-gradient(90deg,transparent 12px,#000 72px,#000 calc(100% - 72px),transparent calc(100% - 12px))}
+  .rail{display:block;position:fixed;z-index:30;right:0;top:50%;transform:translateY(-50%)}
+  .rail a{position:relative;display:block;width:44px;height:24px;text-decoration:none}
+  .rail a::after{content:"";position:absolute;right:14px;top:11px;width:10px;height:2px;background:var(--rail-tick);transition:width .2s,background-color .2s}
+  .rail a span{position:absolute;right:44px;top:0;line-height:24px;white-space:nowrap;font-size:.72rem;letter-spacing:.01em;color:var(--rail-ink);opacity:0;transition:opacity .15s;pointer-events:none}
+  .rail a:hover span,.rail a:focus-visible span{opacity:1}
+  .rail a:hover::after,.rail a:focus-visible::after{width:14px;background:var(--rail-ink)}
+  .rail a[aria-current]::after{width:22px;background:var(--rail-cur)}
+  .rail a:focus-visible{outline:2px solid var(--link);outline-offset:-3px;border-radius:var(--r)}
+  .rail a.on-navy{--rail-tick:rgba(243,243,239,.42);--rail-cur:#f3f3ef;--rail-ink:#e8e8e3;--rail-chip:#213042;--rail-chip-line:#34465a}
+  .rail a.on-navy:focus-visible{outline-color:#7fd0cb}
+}
+/* laptops: the margin is too narrow for a section name, so the name gets a small panel of its own */
+@media (min-width:1240px) and (max-width:1399.98px){
+  .rail a span{right:42px;padding:0 8px;line-height:22px;background:var(--rail-chip);border:1px solid var(--rail-chip-line);border-radius:var(--r)}
+}
+@media (max-width:1239.98px){
+  .js .progress{display:block;position:fixed;z-index:40;left:0;top:0;width:100%;height:2px;pointer-events:none;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+  .js .progress.on-navy{background:#f3f3ef}
+}
+@media (prefers-reduced-motion:reduce){ .rail a::after,.rail a span{transition:none} }
+@media print{ .rail,.progress{display:none!important} .braid svg{clip-path:none!important} }
+.ks-fig .ks-tags{font-weight:600;color:var(--cat)}
+.ks-fig .ks-and{display:block}
+.ks-fig [data-pf-count],.ks-fig .ks-nb{white-space:nowrap}
+.ks-fig .ks-h{font-size:clamp(.79rem,3.54vw,.84rem)}
+@media(max-width:355px){.ks-fig .ks-and{display:inline}}
+:root[data-theme="dark"] .ks-fig .ks-h{--int:#67cccc;--txt:#cd8682;--cat:#ffbc48}
+.ks-fig .ks-cf{font-weight:600;color:var(--int)}
+.ks-fig .ks-llm{font-weight:600;color:var(--txt)}
+</style>
+</head>
+<body>
+<svg class="braid-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="bd-p" d="M19 8.6C28.1 5.6 37.2 3.8 46.3 4C55.4 4.2 64.6 6.3 73.7 9.5C82.8 12.7 91.9 17 101 20.5M109 23.4C118.1 26.4 127.2 28.2 136.3 28C145.4 27.8 154.6 25.7 163.7 22.5C172.8 19.3 181.9 15 191 11.5"/><g id="bd-q"><use href="#bd-p"/><use href="#bd-p" x="180"/><use href="#bd-p" x="360"/><use href="#bd-p" x="540"/></g><g id="bd-s"><use href="#bd-q"/><use href="#bd-q" x="720"/><use href="#bd-q" x="1440"/><use href="#bd-q" x="2160"/><use href="#bd-q" x="2880"/><use href="#bd-q" x="3600"/></g><linearGradient id="bg-int" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="32"><stop offset=".5" style="stop-color:var(--int)"/><stop offset=".5" style="stop-color:var(--int-on)"/></linearGradient><linearGradient id="bg-cat" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="32"><stop offset=".5" style="stop-color:var(--cat)"/><stop offset=".5" style="stop-color:var(--cat-on)"/></linearGradient><linearGradient id="bg-txt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="32"><stop offset=".5" style="stop-color:var(--txt)"/><stop offset=".5" style="stop-color:var(--txt-on)"/></linearGradient></defs></svg>
+
+<header class="topbar" id="top">
+ <div class="tb">
+  <a class="tb-name" href="index.html">A Description is Worth a Million Clicks</a>
+  <nav class="tb-anchors" aria-label="Sections"><a href="#summary">Summary</a><a href="#examples">Example users</a><a href="#model">Models</a><a href="#findings">Results</a><a href="#code">Code and data</a><a href="#cite">Citation</a></nav>
+  <nav class="tb-pages" aria-label="Site"><a href="index.html" aria-current="page">Paper</a><a href="benchmark.html">Benchmark</a><a href="notebooks.html">Notebooks</a></nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><span class="to-dark"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a7.9 7.9 0 1 0 10.2 10.2Z"/></svg></span><span class="to-light"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 7.9a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5"/></svg></span></button>
+ </div>
+</header>
+<header class="wrap masthead paper-title">
+  <div class="mh-main">
+    <h1>A Description is Worth a <em>Million Clicks</em></h1>
+    <p class="authors">
+      <span class="a"><a href="https://andrefcruz.github.io/" target="_blank" rel="noopener">André F. Cruz</a><sup>a,b</sup></span><span class="sep">/</span>
+      <span class="a"><a href="https://bjerre-nielsen.me/" target="_blank" rel="noopener">Andreas Bjerre-Nielsen</a><sup>c,d,e</sup></span><span class="sep">/</span>
+      <span class="a"><a href="https://www.cs.cornell.edu/home/kleinber/" target="_blank" rel="noopener">Jon Kleinberg</a><sup>f</sup></span><span class="sep">/</span>
+      <span class="a"><a href="https://aimechanisms.github.io/index.html" target="_blank" rel="noopener">Rediet Abebe</a><sup>a,b,g</sup></span>
+    </p>
+    <p class="affils"><sup>a</sup>Max Planck Institute for Intelligent Systems, Tübingen · <sup>b</sup>Tübingen AI Center · <sup>c</sup>University of Copenhagen · <sup>d</sup>CAISA · <sup>e</sup>Statistics Denmark · <sup>f</sup>Cornell University · <sup>g</sup>ELLIS Institute Tübingen</p>
+    <p class="toplinks">
+      <a href="https://ssrn.com/abstract=7733660" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M14 2.9H6.6A1.7 1.7 0 0 0 4.9 4.6v14.8a1.7 1.7 0 0 0 1.7 1.7h10.8a1.7 1.7 0 0 0 1.7-1.7V8L14 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M14 2.9V8h5.1"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.6 12.6h6.8M8.6 16.3h6.8"/></svg>Paper</a>
+      <a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+      <a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg>Hugging Face</a>
+    </p>
+  </div>
+</header>
+
+<main>
+<!-- ======================= 0. SUMMARY ======================= -->
+<section class="band summary" id="summary" aria-labelledby="h-sum">
+ <div class="wrap recap">
+  <div class="gutter">
+    <h2 class="band-label" id="h-sum">Summary</h2>
+    <p>Representations of human preferences have long been learned from fixed-form signals (ratings, likes, clicks), yet people express their preferences far more naturally in language. On six large-scale datasets from Amazon and Goodreads, we compare collaborative filtering, trained and heavily tuned on abundant interaction data, against a zero-shot LLM prompted with item descriptions and users' past reviews.</p>
+  </div>
+  <aside class="ks-panel ks-fig">
+    <p class="ks-h"><span class="ks-cf">CF</span> matches a <span class="ks-nb">zero-shot <span class="ks-llm">LLM</span></span> at <b>≈1M interactions</b>.
+      <span class="ks-and" data-pf-note="ensemble"><span class="ks-llm">Text</span> + <span class="ks-tags">tags from users’ text</span> wins on <span data-pf-count>5 of 6</span> datasets.</span></p>
+    <div class="ks-mount" data-paperfig="fig1mini" data-href="#findings"></div>
+    <a class="ks-link" href="#findings">Results<svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M6 1.5v8.4M2.6 6.6 6 10l3.4-3.4"/></svg></a>
+  </aside>
+  <ul>
+    <li><b>Text is competitive with abundant interaction data.</b> The zero-shot text model outperforms collaborative filtering until it reaches approximately one million training interactions (<a href="#fig4">Fig. 4</a>).</li>
+    <li><b>LLMs distill text into item characteristics</b> and users’ stated preferences over them; these categorical features match the average performance of the free-form text.</li>
+    <li><b>The representations are complementary.</b> Simple score-averaging ensembles achieve the strongest overall performance.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ======================= 1. SPECIMEN ======================= -->
+<div class="braid" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
+<section class="band first showcase" id="examples" aria-labelledby="h-ex">
+ <div class="wrap">
+  <div class="tri sc-top" style="--rows:1">
+    <div class="gutter">
+      <h2 class="band-label" id="h-ex">Example users</h2>
+    </div>
+    <div class="wide r1">
+      <p class="sc-note">GPT-5 mini wrote each profile and its tags from reviews. We chose examples where Text or Tags wins over ten picks.</p>
+    </div>
+  </div>
+  <!-- generated:showcase:begin -->
+  <div class="sc-choose">
+    <div class="sc-tabs" role="radiogroup" aria-label="Choose an example user">
+      <label id="tab-MOV"><input type="radio" name="showcase" value="MOV" checked><span>01</span><b><small>Amazon</small>Movies &amp; TV</b></label>
+      <label id="tab-MUS"><input type="radio" name="showcase" value="MUS"><span>02</span><b><small>Amazon</small>Digital Music</b></label>
+      <label id="tab-TOY"><input type="radio" name="showcase" value="TOY"><span>03</span><b><small>Amazon</small>Toys &amp; Games</b></label>
+      <label id="tab-MYS"><input type="radio" name="showcase" value="MYS"><span>04</span><b><small>Goodreads</small>Mystery, Thriller &amp; Crime</b></label>
+      <label id="tab-FAN"><input type="radio" name="showcase" value="FAN"><span>05</span><b><small>Goodreads</small>Fantasy &amp; Paranormal</b></label>
+      <label id="tab-HIS"><input type="radio" name="showcase" value="HIS"><span>06</span><b><small>Goodreads</small>History &amp; Biography</b></label>
+    </div>
+    <svg class="dream" viewBox="0 0 230 132" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="translate(49 83)">
+        <path class="shade" d="M-42 45q0-24 31-29h22q30 5 31 29Z"/>
+        <g class="ink">
+          <circle class="MOV" cx="-20" cy="-29" r="13"/>
+          <path class="HIS" d="M-28-4q-3-31 31-31 25 0 25 29l5 22q-9 7-20 1h-25q-13 6-22-1Z"/>
+          <path class="MUS" d="M-29 1q-11-18 2-23-1-13 11-13 8-13 20-5 14-6 19 6 13 3 10 16 11 8 1 19 8 14-5 17-5 12-19 2h-24q-20 10-19-7-8-7 4-12Z"/>
+          <path d="M-28-3q-6-27 16-31Q13-43 26-23q4 13-1 27l-6 9h-41Z"/>
+          <path class="FAN" d="M-26-18q-1-13 16-16l15-7-1 6q14-7 23-5 1 15-12 22Z"/>
+          <path class="TOY" d="M-28-7q-10-10 0-17-1-12 11-11 5-10 16-4 9-7 18 2 15-2 14 15 6 9-6 18Z"/>
+        </g>
+        <path class="paper" d="M-23-4q-9-5-6 5 1 6 8 6 4 15 22 16Q17 22 21 7q8-1 8-8 0-6-7-3v-9Q6-15 1-23q-4 11-24 11Z"/>
+        <path class="MYS ink" d="M-20 10q5 5 12 4 10-8 18 0 6 0 9-4-4 14-18 14t-21-14Z"/>
+        <path class="shine" d="M-22-20q5-7 14-8"/>
+        <path d="M-14-6q5-4 9-1M7-8q5-3 9 1M2 3l2 5H1M-24 35v10m49-10v10M-14 17q14 24 28 0" stroke-width="2"/>
+        <path class="HIS FAN" d="M-19-1h16v6q-8 8-16 0Zm23 0h16v6q-8 8-16 0ZM-3 1h7" stroke-width="2"/>
+        <g class="eyes ink"><circle cx="-9" cy="3" r="1.5"/><circle cx="12" cy="3" r="1.5"/></g>
+        <path class="smile" d="M-5 14q6 5 13-1"/>
+        <path class="MYS shine" d="M-5 15q6 5 13-1"/>
+        <g class="HIS MUS MOV paper"><circle cx="-24" cy="9" r="2"/><circle cx="24" cy="9" r="2"/></g>
+      </g>
+      <circle class="paper appear" cx="83" cy="65" r="2.5"/>
+      <circle class="paper appear" cx="90" cy="54" r="4.5"/>
+      <g class="cloud appear">
+        <path class="paper" d="M103 58Q86 43 104 27Q105 7 128 12Q148-3 166 10Q191 1 201 23Q226 26 221 52Q233 76 208 81Q198 103 172 95Q154 111 132 96Q100 105 102 82Q88 73 103 58Z"/>
+        <g transform="translate(159 54)">
+          <g class="scene appear">
+            <g class="MOV">
+              <path d="M-14-32 0-21 15-33M-25 23l-5 8m55-8 5 8"/>
+              <rect class="shade" x="-40" y="-22" width="80" height="46" rx="7"/>
+              <rect class="ink" x="-34" y="-16" width="55" height="34" rx="4"/>
+              <path class="burst paper" stroke="none" d="M-28-6l14 1-1-10 9 9 13-9-4 12 15 2L5 5l5 10-15-6-9 8 1-11-17 3 10-9Z"/>
+              <circle class="paper" cx="30" cy="-8" r="4"/><path d="M27 6h6m-6 6h6"/>
+            </g>
+            <g class="TOY">
+              <path class="shade" d="M-40-7-14-21 12-7v29l-26 13-26-13Z"/>
+              <path class="paper" d="M-40-7-14 7 12-7l-26-14Z"/><path d="M-14 7v28"/>
+              <path stroke-width="5.5" d="M-14-7h.1M-33 4h.1M-22 20h.1M-7 22h.1M-1 14h.1M5 6h.1"/>
+              <path class="paper" d="M19 23V10l8-6-9-7-6 3-10-7 12-13 1-9 9 6q17 4 15 33l4 4v9Z"/><path d="M19 15h22M19-14h.1"/>
+            </g>
+            <g class="MUS">
+              <circle class="ink" cx="-10" cy="2" r="31"/><circle class="paper" cx="-10" cy="2" r="11"/>
+              <path class="shine" d="M-34 2a24 24 0 0 1 24-24M-28 2a18 18 0 0 1 18-18M14 2a24 24 0 0 1-24 24"/>
+              <path d="M-10 2h.1M30 13v-41q1 7 12 11v9q-10-2-12-9"/>
+              <ellipse class="ink" cx="23" cy="15" rx="8" ry="5" transform="rotate(-25 23 15)"/>
+            </g>
+            <g class="FAN">
+              <path class="shade" d="M-24 30V-8h-7l14-23 13 23h-6v10H9v-10H3l13-23 13 23h-6v38Z"/>
+              <path class="paper" d="M-12 30V5h-3v-8h7v5h5v-5h6v5h5v-5h7v8h-3v25ZM-6 30V18a6 6 0 1 1 12 0v12Z"/>
+              <path d="M-17-3v6m33-6v6M-29 30h58M-4-22h8m-4-5v10M31 6h9m-4-5v10"/>
+            </g>
+            <g class="HIS">
+              <path class="shade" d="M-42 26v-44h84v44h-5V8a8 8 0 0 0-16 0v18h-3V8A8 8 0 0 0 2 8v18h-4V8a8 8 0 0 0-16 0v18h-3V8a8 8 0 0 0-16 0v18Z"/>
+              <path d="M-43-23h86v5h-86zM-45 26h90m-76 6h14m9 0h27M-36-6v-5m10 5v-5m10 5v-5m10 5v-5m11 5v-5m10 5v-5m10 5v-5m10 5v-5" stroke-width="3.5"/>
+            </g>
+            <g class="MYS">
+              <path class="ink" d="M-35 33l8-13-6-15 17 4V-13H15l1 20 15-2-5 14 10 14Z"/>
+              <path class="paper" d="M-16-9q-1 16 8 20v8L2 25l6-10V9q7-2 7-18Z"/>
+              <path class="shade" d="M-30-10l13-5 6-17 13 3 11-2 7 17 10 4-28 4Z"/>
+              <path d="M-17-15l37 1m-28 14h2M6 0h2M0 0l-2 5h4"/>
+              <path class="shine" d="M-16 33l-4-10h8l-15-13L-4 21l4 12m6 0 9-15 10-6"/>
+              <circle class="paper" cx="22" cy="9" r="13"/><path d="M14 7q2-6 7-6M31 19l10 14"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="sc-panel" id="panel-MOV" role="group" aria-labelledby="tab-MOV">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">11 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Quartet · Film · 1981" aria-label="a0281272, Quartet · Film · 1981"><code>a0281272</code><span class="st">Quartet</span></li>
+          <li tabindex="0" data-tip="Sleeping Beauty · Animated film · 1959" aria-label="a1492980, Sleeping Beauty · Animated film · 1959"><code>a1492980</code><span class="st">Sleeping Beauty</span></li>
+          <li tabindex="0" data-tip="The Burns and Allen Show · TV series · 1950–58" aria-label="a0488965, The Burns and Allen Show · TV series · 1950–58"><code>a0488965</code><span class="st">The Burns and Allen Show</span></li>
+          <li tabindex="0" data-tip="Finding Neverland · Film · 2004" aria-label="a1530739, Finding Neverland · Film · 2004"><code>a1530739</code><span class="st">Finding Neverland</span></li>
+          <li tabindex="0" data-tip="Mata Hari · Film · 1931" aria-label="a1294407, Mata Hari · Film · 1931"><code>a1294407</code><span class="st">Mata Hari</span></li>
+          <li tabindex="0" data-tip="The Kingfisher · TV drama · Rex Harrison &amp; Wendy Hiller" aria-label="a0397999, The Kingfisher · TV drama · Rex Harrison &amp; Wendy Hiller"><code>a0397999</code><span class="st">The Kingfisher</span></li>
+          <li tabindex="0" data-tip="The Turn of the Screw · TV film · 1999" aria-label="a0541136, The Turn of the Screw · TV film · 1999"><code>a0541136</code><span class="st">The Turn of the Screw</span></li>
+          <li tabindex="0" data-tip="The Mayor of Casterbridge · TV film · 2003" aria-label="a0980827, The Mayor of Casterbridge · TV film · 2003"><code>a0980827</code><span class="st">The Mayor of Casterbridge</span></li>
+          <li tabindex="0" data-tip="Arrowsmith · Film · 1931" aria-label="a0816489, Arrowsmith · Film · 1931"><code>a0816489</code><span class="st">Arrowsmith</span></li>
+          <li tabindex="0" data-tip="Princes in the Tower · TV drama · 2005" aria-label="a0615465, Princes in the Tower · TV drama · 2005"><code>a0615465</code><span class="st">Princes in the Tower</span></li>
+          <li tabindex="0" data-tip="The Many Loves of Dobie Gillis · TV series · 1959–63" aria-label="a0328826, The Many Loves of Dobie Gillis · TV series · 1959–63"><code>a0328826</code><span class="st">The Many Loves of Dobie Gillis</span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">11 tags</p>
+        <p class="taglist">[<span class="tg">'classic films'</span>, <span class="tg">'literary adaptations'</span>, <span class="tg">'period dramas'</span>, <span class="tg">'British television'</span>, <span class="tg">'vintage comedy'</span>, <span class="tg">'well-acted'</span>, <span class="tg">'literate writing'</span>, <span class="tg">'subtle direction'</span>, <span class="tg">'quality transfers'</span>, <span class="tg">'restored editions'</span>, <span class="tg">'character-driven'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">997 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I like classic films and literary adaptations—period dramas and quietly staged productions that trust a good script and actors to carry the story. I’m drawn to British television and vintage TV comedy when the writing is sharp and the pacing is right, and I appreciate smaller, character-driven movies that feel literate and well-directed rather than flashy.</p><p><mark class="dis">I dislike shoddy casting, wooden or self-conscious performances, and scripts that are clumsy or overly sentimental.</mark> Cheap production values, bad transfers or dubbing, and gimmicky direction or unnecessary special effects will make me dismiss a title quickly; I’m unforgiving when presentation and craft don’t match the material’s promise.</p><p>When I buy, I look for strong acting, crisp writing, and thoughtful direction first—restored or high-quality transfers are a big plus. I prefer intimate, well-made dramas and faithful adaptations over spectacle, and I’ll praise vintage shows that still feel fresh because of their craft and humor.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these titles did this user also buy?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="A Tale of Two Cities · Miniseries · 1989" data-ranks="4 3 8"><span class="label">A Tale of Two Cities</span></li>
+        <li data-tip="Dark Journey · Film · 1937" data-ranks="16 6 18"><span class="label">Dark Journey</span></li>
+        <li data-tip="Malice Aforethought · TV drama · 2005" data-ranks="6 7 16"><span class="label">Malice Aforethought</span></li>
+        <li data-tip="The Wedding Night · Film · 1935" data-ranks="5 9 15"><span class="label">The Wedding Night</span></li>
+        <li data-tip="To the Manor Born · Anniversary special · 2007" data-ranks="18 5 11"><span class="label">To the Manor Born</span></li>
+        <li data-tip="North and South · BBC miniseries · 2004" data-ranks="1 2 1"><span class="label">North and South</span></li>
+        <li data-tip="The Life &amp; Crimes of William Palmer · TV drama · 1998" data-ranks="9 10 17"><span class="label">The Life &amp; Crimes of William Palmer</span></li>
+        <li data-tip="Drums Along the Mohawk · Film · 1939" data-ranks="14 8 7"><span class="label">Drums Along the Mohawk</span></li>
+        <li data-tip="The Jack Benny Show · TV series · 1950–65" data-ranks="15 4 19"><span class="label">The Jack Benny Show</span></li>
+        <li data-tip="Being Julia · Film · 2004" data-ranks="8 13 9"><span class="label">Being Julia</span></li>
+        <li data-tip="Berkeley Square · TV series · 1998" data-ranks="17 1 2" hidden><span class="label">Berkeley Square</span></li>
+        <li data-tip="Good Day for a Hanging · Film · 1959" data-ranks="13 15 13" hidden><span class="label">Good Day for a Hanging</span></li>
+        <li data-tip="Paths of Glory · Film · 1957" data-ranks="2 16 3" hidden><span class="label">Paths of Glory</span></li>
+        <li data-tip="Monty Python’s The Meaning of Life · Film · 1983" data-ranks="19 12 14" hidden><span class="label">Monty Python’s The Meaning of Life</span></li>
+        <li data-tip="Ben Casey · TV series · 1961–66" data-ranks="10 14 20" hidden><span class="label">Ben Casey</span></li>
+        <li data-tip="Eleanor and Franklin · Double feature · 1976 &amp; 1977" data-ranks="7 11 5" hidden><span class="label">Eleanor and Franklin</span></li>
+        <li data-tip="Kate &amp; Leopold · Film · 2001" data-ranks="20 20 12" hidden><span class="label">Kate &amp; Leopold</span></li>
+        <li data-tip="A Bridge Too Far · Film · 1977" data-ranks="11 17 10" hidden><span class="label">A Bridge Too Far</span></li>
+        <li data-tip="October Sky · Film · 1999" data-ranks="12 18 4" hidden><span class="label">October Sky</span></li>
+        <li data-tip="Casablanca / The African Queen · Double feature · 1942 &amp; 1951" data-ranks="3 19 6" hidden><span class="label">Casablanca / The African Queen</span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+  <div class="sc-panel" id="panel-MUS" role="group" aria-labelledby="tab-MUS">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">10 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Low Level Owl 1 · Appleseed Cast" aria-label="a0698139, Low Level Owl 1 · Appleseed Cast"><code>a0698139</code><span class="st"><span class="album">Low Level Owl 1</span> · <span class="artist">Appleseed Cast</span></span></li>
+          <li tabindex="0" data-tip="Good News For People Who Love Bad News · Modest Mouse" aria-label="a0930798, Good News For People Who Love Bad News · Modest Mouse"><code>a0930798</code><span class="st"><span class="album">Good News For People Who Love…</span> · <span class="artist">Modest Mouse</span></span></li>
+          <li tabindex="0" data-tip="Down · Greyhound Soul" aria-label="a0255104, Down · Greyhound Soul"><code>a0255104</code><span class="st"><span class="album">Down</span> · <span class="artist">Greyhound Soul</span></span></li>
+          <li tabindex="0" data-tip="Dear Science · TV on the Radio" aria-label="a0728295, Dear Science · TV on the Radio"><code>a0728295</code><span class="st"><span class="album">Dear Science</span> · <span class="artist">TV on the Radio</span></span></li>
+          <li tabindex="0" data-tip="Together Through Life · Bob Dylan" aria-label="a0813608, Together Through Life · Bob Dylan"><code>a0813608</code><span class="st"><span class="album">Together Through Life</span> · <span class="artist">Bob Dylan</span></span></li>
+          <li tabindex="0" data-tip="No One&#x27;s First, And You&#x27;re Next · Modest Mouse" aria-label="a0178119, No One&#x27;s First, And You&#x27;re Next · Modest Mouse"><code>a0178119</code><span class="st"><span class="album">No One&#x27;s First, And You&#x27;re Ne…</span> · <span class="artist">Modest Mouse</span></span></li>
+          <li tabindex="0" data-tip="Emotion &amp; Commotion · Jeff Beck" aria-label="a1240035, Emotion &amp; Commotion · Jeff Beck"><code>a1240035</code><span class="st"><span class="album">Emotion &amp; Commotion</span> · <span class="artist">Jeff Beck</span></span></li>
+          <li tabindex="0" data-tip="Garden of Fainting · The Book of Knots" aria-label="a0717329, Garden of Fainting · The Book of Knots"><code>a0717329</code><span class="st"><span class="album">Garden of Fainting</span> · <span class="artist">The Book of Knots</span></span></li>
+          <li tabindex="0" data-tip="The Excitement Plan · Todd Snider" aria-label="a0800886, The Excitement Plan · Todd Snider"><code>a0800886</code><span class="st"><span class="album">The Excitement Plan</span> · <span class="artist">Todd Snider</span></span></li>
+          <li tabindex="0" data-tip="Benji · Sun Kil Moon" aria-label="a0592556, Benji · Sun Kil Moon"><code>a0592556</code><span class="st"><span class="album">Benji</span> · <span class="artist">Sun Kil Moon</span></span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">12 tags</p>
+        <p class="taglist">[<span class="tg">'indie rock'</span>, <span class="tg">'alternative rock'</span>, <span class="tg">'experimental music'</span>, <span class="tg">'singer-songwriter'</span>, <span class="tg">'Americana'</span>, <span class="tg">'folk'</span>, <span class="tg">'classic rock'</span>, <span class="tg">'guitar virtuoso'</span>, <span class="tg">'b-sides'</span>, <span class="tg">'original songwriting'</span>, <span class="tg">'noncommercial'</span>, <span class="tg">'lo-fi'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">1,081 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I like music that takes risks — inventive indie and alternative records, singer‑songwriter albums with strong lyrical identity, and the experimental/quirky stuff that stretches genre boundaries. Early, less commercial work by favorite artists usually gets my highest marks, and I’m the sort of listener who enjoys buried gems, B‑sides, and rarities that signal a band is still curious and creative rather than chasing hits.</p><p><mark class="dis">I don’t warm to polished, mainstream pivots, orchestral softening, or albums that sound like background café or elevator music.</mark> Formulaic prog flourishes, new‑age chimes, and self‑indulgent noodling or monologues frustrate me when they replace coherent songwriting; technical proficiency alone isn’t enough if a record lacks authenticity or melodic depth.</p><p>Great musicianship and distinctive vocals do matter to me, but only when they serve cohesive, original songs. I’ll reward records that return a band to form or that balance craft with risk, and I generally prefer albums that challenge me over ones designed for mass consumption or passive listening.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these albums did this user also buy?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="Forgiveness Rock Record · Broken Social Scene" data-ranks="6 3 17"><span class="label"><span class="album">Forgiveness Rock Record</span> · <span class="artist">Broken Social Scene</span></span></li>
+        <li data-tip="Low Level Owl 2 · Appleseed Cast" data-ranks="4 12 13"><span class="label"><span class="album">Low Level Owl 2</span> · <span class="artist">Appleseed Cast</span></span></li>
+        <li data-tip="Dude Incredible · Shellac" data-ranks="1 16 20"><span class="label"><span class="album">Dude Incredible</span> · <span class="artist">Shellac</span></span></li>
+        <li data-tip="Dig · Boz Scaggs" data-ranks="18 19 19"><span class="label"><span class="album">Dig</span> · <span class="artist">Boz Scaggs</span></span></li>
+        <li data-tip="All My Friends Are Funeral Singers · Califone" data-ranks="3 14 7"><span class="label"><span class="album">All My Friends Are Funeral Si…</span> · <span class="artist">Califone</span></span></li>
+        <li data-tip="High Life · Eno &amp; Hyde" data-ranks="9 5 5"><span class="label"><span class="album">High Life</span> · <span class="artist">Eno &amp; Hyde</span></span></li>
+        <li data-tip="Death Dreams · P.S. I Love You" data-ranks="7 1 16"><span class="label"><span class="album">Death Dreams</span> · <span class="artist">P.S. I Love You</span></span></li>
+        <li data-tip="In the Hollows · Nat Baldwin" data-ranks="13 6 14"><span class="label"><span class="album">In the Hollows</span> · <span class="artist">Nat Baldwin</span></span></li>
+        <li data-tip="No Line On The Horizon · U2" data-ranks="17 7 1"><span class="label"><span class="album">No Line On The Horizon</span> · <span class="artist">U2</span></span></li>
+        <li data-tip="8th Plague · Hybrid" data-ranks="19 18 10"><span class="label"><span class="album">8th Plague</span> · <span class="artist">Hybrid</span></span></li>
+        <li data-tip="Chase The Sun · Greg Holden" data-ranks="12 4 6" hidden><span class="label"><span class="album">Chase The Sun</span> · <span class="artist">Greg Holden</span></span></li>
+        <li data-tip="I Feel Like Playing · Ronnie Wood" data-ranks="14 2 8" hidden><span class="label"><span class="album">I Feel Like Playing</span> · <span class="artist">Ronnie Wood</span></span></li>
+        <li data-tip="Supernatural · Santana" data-ranks="16 13 3" hidden><span class="label"><span class="album">Supernatural</span> · <span class="artist">Santana</span></span></li>
+        <li data-tip="Chungas Revenge · Frank Zappa" data-ranks="8 9 15" hidden><span class="label"><span class="album">Chungas Revenge</span> · <span class="artist">Frank Zappa</span></span></li>
+        <li data-tip="Alone in the Universe · Jeff Lynne&#x27;s ELO" data-ranks="15 11 4" hidden><span class="label"><span class="album">Alone in the Universe</span> · <span class="artist">Jeff Lynne&#x27;s ELO</span></span></li>
+        <li data-tip="Silver · Will Downing" data-ranks="20 20 11" hidden><span class="label"><span class="album">Silver</span> · <span class="artist">Will Downing</span></span></li>
+        <li data-tip="Of All Things I Will Soon Grow Tired · Joyce Manor" data-ranks="2 17 9" hidden><span class="label"><span class="album">Of All Things I Will Soon Gro…</span> · <span class="artist">Joyce Manor</span></span></li>
+        <li data-tip="The Civil Wars · The Civil Wars" data-ranks="5 8 2" hidden><span class="label"><span class="album">The Civil Wars</span> · <span class="artist">The Civil Wars</span></span></li>
+        <li data-tip="Dust And Disquiet · Caspian" data-ranks="10 10 18" hidden><span class="label"><span class="album">Dust And Disquiet</span> · <span class="artist">Caspian</span></span></li>
+        <li data-tip="Chasing Sparks · Jeremy Kittel, Traditional, Hanneke Cassel, Kyle Sanna, Andrew Kratzat, Edgar Meyer, Bodek Janke, Cali McKasson, Tyler Duncan &amp; 6 more" data-ranks="11 15 12" hidden><span class="label"><span class="album">Chasing Sparks</span> · <span class="artist">Jeremy Kittel et al.</span></span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+  <div class="sc-panel" id="panel-TOY" role="group" aria-labelledby="tab-TOY">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">12 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Green Horse Hopper · AppleRound inflatable ride-on" aria-label="a0087928, Green Horse Hopper · AppleRound inflatable ride-on"><code>a0087928</code><span class="st">Green Horse Hopper</span></li>
+          <li tabindex="0" data-tip="Ticket to Ride · Train board game for 2–5 players" aria-label="a1337910, Ticket to Ride · Train board game for 2–5 players"><code>a1337910</code><span class="st">Ticket to Ride</span></li>
+          <li tabindex="0" data-tip="Animal Village Story Cards · eeBoo storytelling set, 36 cards" aria-label="a0170012, Animal Village Story Cards · eeBoo storytelling set, 36 cards"><code>a0170012</code><span class="st">Animal Village Story Cards</span></li>
+          <li tabindex="0" data-tip="Hoot Owl Hoot! · Cooperative matching game for 2–4" aria-label="a0756382, Hoot Owl Hoot! · Cooperative matching game for 2–4"><code>a0756382</code><span class="st">Hoot Owl Hoot!</span></li>
+          <li tabindex="0" data-tip="7 Wonders · Civilization board game" aria-label="a0754793, 7 Wonders · Civilization board game"><code>a0754793</code><span class="st">7 Wonders</span></li>
+          <li tabindex="0" data-tip="Bohnanza Gold · AMIGO card game" aria-label="a0988890, Bohnanza Gold · AMIGO card game"><code>a0988890</code><span class="st">Bohnanza Gold</span></li>
+          <li tabindex="0" data-tip="RoboRally · Robot racing board game" aria-label="a0648070, RoboRally · Robot racing board game"><code>a0648070</code><span class="st">RoboRally</span></li>
+          <li tabindex="0" data-tip="Crayola Dry-Erase Markers · 12 washable colors" aria-label="a1503906, Crayola Dry-Erase Markers · 12 washable colors"><code>a1503906</code><span class="st">Crayola Dry-Erase Markers</span></li>
+          <li tabindex="0" data-tip="Squishy Circuits · Electronics kit with conductive dough" aria-label="a0876940, Squishy Circuits · Electronics kit with conductive dough"><code>a0876940</code><span class="st">Squishy Circuits</span></li>
+          <li tabindex="0" data-tip="Battle Sheep · Blue Orange strategy game" aria-label="a1515741, Battle Sheep · Blue Orange strategy game"><code>a1515741</code><span class="st">Battle Sheep</span></li>
+          <li tabindex="0" data-tip="Catan · Base game for 3–4 players" aria-label="a0598732, Catan · Base game for 3–4 players"><code>a0598732</code><span class="st">Catan</span></li>
+          <li tabindex="0" data-tip="Mythical Heroes Miniatures · 93 role-playing figures" aria-label="a1115742, Mythical Heroes Miniatures · 93 role-playing figures"><code>a1115742</code><span class="st">Mythical Heroes Miniatures</span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">11 tags</p>
+        <p class="taglist">[<span class="tg">'board games'</span>, <span class="tg">'family games'</span>, <span class="tg">'strategy games'</span>, <span class="tg">'cooperative games'</span>, <span class="tg">'children&#x27;s toys'</span>, <span class="tg">'educational toys'</span>, <span class="tg">'STEM kits'</span>, <span class="tg">'miniatures'</span>, <span class="tg">'durable components'</span>, <span class="tg">'imaginative play'</span>, <span class="tg">'value-conscious'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">1,392 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I like board and family games that balance easy-to-learn rules with meaningful strategy and replayability — things my whole group (kids and adults) can enjoy. I gravitate toward titles that scale well for different player counts, reward planning over pure luck, and include cooperative options for younger players. I also buy a lot of kids’ toys that encourage imagination and storytelling, and I appreciate playthings that can grow with my children for a few years.</p><p>I expect solid, thoughtfully made components and I notice when manufacturers cut corners: flimsy cards, weak accessories (like a poor pump), or markers that hardly show up all annoy me. When the physical quality is good — heavy boards, nice wooden pieces, minis that take paint — I’m willing to pay a bit more or accept smaller publishers. I also like things that allow a bit of customization or tinkering (painting minis, tweaking rules, quick household fixes) to extend enjoyment.</p><p><mark class="dis">I don’t enjoy games that are 100% chance or toys with limited, short-lived value; overly long, steep learning curves for casual play sessions are a turnoff unless the group is committed.</mark> Safety and age-appropriateness matter for kid gear, and I get frustrated by kits that omit needed parts or promise more than they deliver. Overall I shop for durable, family-friendly, creative, and strategically engaging products that offer clear value.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these toys did this user also buy?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="Spin N Saucer · Radio Flyer ride-on" data-ranks="6 14 6"><span class="label">Spin N Saucer</span></li>
+        <li data-tip="Wooden Animal Magnets · Melissa &amp; Doug, 20 pieces" data-ranks="12 5 1"><span class="label">Wooden Animal Magnets</span></li>
+        <li data-tip="Foam Pattern Blocks · Lauri magnetic shapes" data-ranks="4 6 11"><span class="label">Foam Pattern Blocks</span></li>
+        <li data-tip="Chickapig · Buffalo Games farm board game" data-ranks="1 2 8"><span class="label">Chickapig</span></li>
+        <li data-tip="Snap Circuits Jr. · Electronics kit with over 100 projects" data-ranks="9 13 13"><span class="label">Snap Circuits Jr.</span></li>
+        <li data-tip="Jelly Bracelets · 50 silicone bracelets" data-ranks="16 19 17"><span class="label">Jelly Bracelets</span></li>
+        <li data-tip="Red Horse Hopper · Inflatable ride-on with pump" data-ranks="10 8 5"><span class="label">Red Horse Hopper</span></li>
+        <li data-tip="Hanabi · R&amp;R Games strategy game" data-ranks="5 1 2"><span class="label">Hanabi</span></li>
+        <li data-tip="Dragon Stampers · Tiny Mills, set of 24" data-ranks="17 10 15"><span class="label">Dragon Stampers</span></li>
+        <li data-tip="Prime Climb · Math board game" data-ranks="3 3 4"><span class="label">Prime Climb</span></li>
+        <li data-tip="Spot It! Junior Animals · Matching card game for 2–5" data-ranks="2 4 3" hidden><span class="label">Spot It! Junior Animals</span></li>
+        <li data-tip="T-Rex Hopper Ball · WALIKI inflatable bouncing ball" data-ranks="11 20 12" hidden><span class="label">T-Rex Hopper Ball</span></li>
+        <li data-tip="ABC Cookies · Learning Resources alphabet games" data-ranks="15 9 10" hidden><span class="label">ABC Cookies</span></li>
+        <li data-tip="Maritime Mates Boat Parade · Melissa &amp; Doug, 3 linking boats" data-ranks="8 11 20" hidden><span class="label">Maritime Mates Boat Parade</span></li>
+        <li data-tip="Rubba Bandz Bracelets · 144 shaped bracelets" data-ranks="14 17 14" hidden><span class="label">Rubba Bandz Bracelets</span></li>
+        <li data-tip="Felting Friends · Totally Me craft kit" data-ranks="18 7 16" hidden><span class="label">Felting Friends</span></li>
+        <li data-tip="Building Blocks Party Set · Plates and napkins for 16" data-ranks="20 18 18" hidden><span class="label">Building Blocks Party Set</span></li>
+        <li data-tip="Squishy Animal Toys · Slow-rise squeeze toys" data-ranks="19 16 9" hidden><span class="label">Squishy Animal Toys</span></li>
+        <li data-tip="Giant Wooden Yard Dice · Six dice with scorecards and bucket" data-ranks="7 15 19" hidden><span class="label">Giant Wooden Yard Dice</span></li>
+        <li data-tip="Talking Unicorn · Oriental Cherry interactive plush" data-ranks="13 12 7" hidden><span class="label">Talking Unicorn</span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+  <div class="sc-panel" id="panel-MYS" role="group" aria-labelledby="tab-MYS">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">12 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Dry Bones (Walt Longmire, #11) · Craig Johnson · 2015 edition" aria-label="g0104262, Dry Bones (Walt Longmire, #11) · Craig Johnson · 2015 edition"><code>g0104262</code><span class="st">Dry Bones (Walt Longmire, #11)</span></li>
+          <li tabindex="0" data-tip="Black-Eyed Susans · Julia Heaberlin · 2015 edition" aria-label="g0351349, Black-Eyed Susans · Julia Heaberlin · 2015 edition"><code>g0351349</code><span class="st">Black-Eyed Susans</span></li>
+          <li tabindex="0" data-tip="The Bachelor Girl&#x27;s Guide to Murder (Herringford and Watts, #1) · Rachel McMillan · 2016 edition" aria-label="g0296972, The Bachelor Girl&#x27;s Guide to Murder (Herringford and Watts, #1) · Rachel McMillan · 2016 edition"><code>g0296972</code><span class="st">The Bachelor Girl&#x27;s Guide to Murder</span></li>
+          <li tabindex="0" data-tip="Behind Closed Doors · B.A. Paris · 2016 edition" aria-label="g0360185, Behind Closed Doors · B.A. Paris · 2016 edition"><code>g0360185</code><span class="st">Behind Closed Doors</span></li>
+          <li tabindex="0" data-tip="With Love from the Inside · Angela Pisel · 2016 edition" aria-label="g0041260, With Love from the Inside · Angela Pisel · 2016 edition"><code>g0041260</code><span class="st">With Love from the Inside</span></li>
+          <li tabindex="0" data-tip="I Let You Go · Clare Mackintosh" aria-label="g0119514, I Let You Go · Clare Mackintosh"><code>g0119514</code><span class="st">I Let You Go</span></li>
+          <li tabindex="0" data-tip="His Kidnapper&#x27;s Shoes · Maggie James · 2013 edition" aria-label="g0339947, His Kidnapper&#x27;s Shoes · Maggie James · 2013 edition"><code>g0339947</code><span class="st">His Kidnapper&#x27;s Shoes</span></li>
+          <li tabindex="0" data-tip="Murder In Missoula · Laurence Giliotti" aria-label="g0374084, Murder In Missoula · Laurence Giliotti"><code>g0374084</code><span class="st">Murder In Missoula</span></li>
+          <li tabindex="0" data-tip="Hidden Bodies (You, #2) · Caroline Kepnes · 2016 edition" aria-label="g0359334, Hidden Bodies (You, #2) · Caroline Kepnes · 2016 edition"><code>g0359334</code><span class="st">Hidden Bodies (You, #2)</span></li>
+          <li tabindex="0" data-tip="Never Let You Go · Chevy Stevens · 2017 edition" aria-label="g0410585, Never Let You Go · Chevy Stevens · 2017 edition"><code>g0410585</code><span class="st">Never Let You Go</span></li>
+          <li tabindex="0" data-tip="Mammoth · Douglas Perry · 2016 edition" aria-label="g0289351, Mammoth · Douglas Perry · 2016 edition"><code>g0289351</code><span class="st">Mammoth</span></li>
+          <li tabindex="0" data-tip="The Child · Fiona Barton · 2017 edition" aria-label="g0389236, The Child · Fiona Barton · 2017 edition"><code>g0389236</code><span class="st">The Child</span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">17 tags</p>
+        <p class="taglist">[<span class="tg">'mystery'</span>, <span class="tg">'thriller'</span>, <span class="tg">'crime'</span>, <span class="tg">'psychological suspense'</span>, <span class="tg">'domestic thriller'</span>, <span class="tg">'small-town procedural'</span>, <span class="tg">'multiple POVs'</span>, <span class="tg">'alternating timelines'</span>, <span class="tg">'character-driven'</span>, <span class="tg">'emotional stakes'</span>, <span class="tg">'mother–daughter themes'</span>, <span class="tg">'earned twists'</span>, <span class="tg">'fast-paced'</span>, <span class="tg tg-dis">'dislikes: underdeveloped characters'</span>, <span class="tg tg-dis">'predictable plots'</span>, <span class="tg tg-dis">'confusing POVs'</span>, <span class="tg tg-dis">'dragged endings'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">1,432 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I like page-turning mysteries and thrillers that lean into psychological and domestic suspense—books that make me stay up late to finish. I’m drawn to crime fiction with strong emotional stakes (mother–daughter bonds, past trauma, wrongful convictions) and I often pick up small-town procedurals, tense domestic dramas, or character-driven serial-killer stories. I’ve enjoyed authors who deliver tight, addictive pacing and morally complicated protagonists, from quiet sheriffs to unreliable narrators.</p><p>I prefer stories that use alternating timelines or multiple perspectives to gradually reveal the truth; when done well those structures make a book feel dynamic and suspenseful. I respond to relatable, well-rendered characters and honest emotional arcs more than gimmicky shocks—twists are welcome if they’re earned, and I especially like when the suspense grows out of characters’ choices. Lighthearted historical mysteries that focus on personality and period detail are also a fun palate cleanser.</p><p><mark class="dis">What frustrates me are thinly developed characters, plots that feel flat or predictable, and stories that flip POVs so clumsily they become confusing.</mark> I don’t like endings that drag or short novels that set up many viewpoints without space to develop them; I also tire of twists that exist only for surprise value. Overall I want smartly paced, character-first suspense that keeps me guessing but still feels emotionally real.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these books did this user also read?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="The Couple Next Door · Shari Lapena · 2016 edition" data-ranks="9 4 1"><span class="label">The Couple Next Door</span></li>
+        <li data-tip="Big Little Lies · Liane Moriarty · 2014 edition" data-ranks="1 7 4"><span class="label">Big Little Lies</span></li>
+        <li data-tip="Remember Mia · Alexandra Burt · 2015 edition" data-ranks="2 2 8"><span class="label">Remember Mia</span></li>
+        <li data-tip="Here and Gone · Haylen Beck · 2017 edition" data-ranks="3 12 5"><span class="label">Here and Gone</span></li>
+        <li data-tip="The Expats · Chris Pavone · 2012 edition" data-ranks="20 16 15"><span class="label">The Expats</span></li>
+        <li data-tip="As Red as Blood (Lumikki Andersson #1) · Salla Simukka, Owen F. Witesman · 2014 edition" data-ranks="11 8 17"><span class="label">As Red as Blood</span></li>
+        <li data-tip="It&#x27;s Always the Husband · Michele Campbell" data-ranks="7 9 3"><span class="label">It&#x27;s Always the Husband</span></li>
+        <li data-tip="The Curse of Crow Hollow · Billy Coffey · 2015 edition" data-ranks="17 11 11"><span class="label">The Curse of Crow Hollow</span></li>
+        <li data-tip="Long Gone · Alafair Burke" data-ranks="8 10 14"><span class="label">Long Gone</span></li>
+        <li data-tip="The Breakdown · B.A. Paris · 2017 edition" data-ranks="4 1 2"><span class="label">The Breakdown</span></li>
+        <li data-tip="I Love You More · Jennifer Murphy · 2014 edition" data-ranks="6 3 6" hidden><span class="label">I Love You More</span></li>
+        <li data-tip="Don&#x27;t Tell Anyone · Eleanor Gray · 2016 edition" data-ranks="12 5 9" hidden><span class="label">Don&#x27;t Tell Anyone</span></li>
+        <li data-tip="The Wife Between Us · Greer Hendricks, Sarah Pekkanen · 2018 edition" data-ranks="5 6 7" hidden><span class="label">The Wife Between Us</span></li>
+        <li data-tip="The Last Dickens · Matthew Pearl" data-ranks="10 18 12" hidden><span class="label">The Last Dickens</span></li>
+        <li data-tip="There&#x27;s Someone Inside Your House · Stephanie Perkins · 2017 edition" data-ranks="18 14 19" hidden><span class="label">There&#x27;s Someone Inside Your House</span></li>
+        <li data-tip="Bundori (Sano Ichiro, #2) · Laura Joh Rowland · 1997 edition" data-ranks="16 17 18" hidden><span class="label">Bundori (Sano Ichiro, #2)</span></li>
+        <li data-tip="Ali&#x27;s Pretty Little Lies (Pretty Little Liars, #0.5) · Sara Shepard · 2013 edition" data-ranks="14 15 20" hidden><span class="label">Ali&#x27;s Pretty Little Lies</span></li>
+        <li data-tip="On Deadly Ground: A J.D. Books Mystery · Michael Norman · 2010 edition" data-ranks="15 13 16" hidden><span class="label">On Deadly Ground</span></li>
+        <li data-tip="Savannah Blues (Weezie and Bebe Mysteries, #1) · Mary Kay Andrews · 2012 edition" data-ranks="13 20 13" hidden><span class="label">Savannah Blues</span></li>
+        <li data-tip="The Solomon Curse (Fargo Adventure, #7) · Clive Cussler, Russell Blake · 2015 edition" data-ranks="19 19 10" hidden><span class="label">The Solomon Curse</span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+  <div class="sc-panel" id="panel-FAN" role="group" aria-labelledby="tab-FAN">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">10 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Lost and Found (Witherwood Reform School, #2) · Obert Skye, Keith Thompson · 2016 edition" aria-label="g0101245, Lost and Found (Witherwood Reform School, #2) · Obert Skye, Keith Thompson · 2016 edition"><code>g0101245</code><span class="st">Lost and Found</span></li>
+          <li tabindex="0" data-tip="The Seventh Wish · Kate Messner · 2016 edition" aria-label="g0261229, The Seventh Wish · Kate Messner · 2016 edition"><code>g0261229</code><span class="st">The Seventh Wish</span></li>
+          <li tabindex="0" data-tip="Wishing Day (Wishing Day #1) · Lauren Myracle · 2016 edition" aria-label="g0320191, Wishing Day (Wishing Day #1) · Lauren Myracle · 2016 edition"><code>g0320191</code><span class="st">Wishing Day (Wishing Day #1)</span></li>
+          <li tabindex="0" data-tip="Serafina and the Black Cloak (Serafina, #1) · Robert Beatty · 2015 edition" aria-label="g0160986, Serafina and the Black Cloak (Serafina, #1) · Robert Beatty · 2015 edition"><code>g0160986</code><span class="st">Serafina and the Black Cloak</span></li>
+          <li tabindex="0" data-tip="The Littlest Bigfoot · Jennifer Weiner" aria-label="g0242466, The Littlest Bigfoot · Jennifer Weiner"><code>g0242466</code><span class="st">The Littlest Bigfoot</span></li>
+          <li tabindex="0" data-tip="Bottled · Carol Riggs" aria-label="g0064344, Bottled · Carol Riggs"><code>g0064344</code><span class="st">Bottled</span></li>
+          <li tabindex="0" data-tip="The Voyage to Magical North (The Accidental Pirates, #1) · Claire Fayers · 2016 edition" aria-label="g0136928, The Voyage to Magical North (The Accidental Pirates, #1) · Claire Fayers · 2016 edition"><code>g0136928</code><span class="st">The Voyage to Magical North</span></li>
+          <li tabindex="0" data-tip="Ink and Bone (The Great Library, #1) · Rachel Caine · 2015 edition" aria-label="g0316680, Ink and Bone (The Great Library, #1) · Rachel Caine · 2015 edition"><code>g0316680</code><span class="st">Ink and Bone</span></li>
+          <li tabindex="0" data-tip="The Apprentice Witch · James Nicol · 2017 edition" aria-label="g0184979, The Apprentice Witch · James Nicol · 2017 edition"><code>g0184979</code><span class="st">The Apprentice Witch</span></li>
+          <li tabindex="0" data-tip="Tumble &amp; Blue · Cassie Beasley · 2017 edition" aria-label="g0049433, Tumble &amp; Blue · Cassie Beasley · 2017 edition"><code>g0049433</code><span class="st">Tumble &amp; Blue</span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">12 tags</p>
+        <p class="taglist">[<span class="tg">'middle-grade'</span>, <span class="tg">'children&#x27;s fantasy'</span>, <span class="tg">'character-driven'</span>, <span class="tg">'myth &amp; folklore'</span>, <span class="tg">'magical realism'</span>, <span class="tg">'whimsical-dark'</span>, <span class="tg">'strong worldbuilding'</span>, <span class="tg">'friendship &amp; family themes'</span>, <span class="tg">'sensitive treatment of real issues'</span>, <span class="tg">'page-turning pacing'</span>, <span class="tg">'prefers satisfying endings'</span>, <span class="tg tg-dis">'dislikes unresolved cliffhangers'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">1,107 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I love middle-grade and children&#x27;s fantasy—books with genies, witches, pirate quests, secret libraries, and folklore-tinged magic. I’m drawn to worlds that feel familiar but have eerie or whimsical differences, where imaginative worldbuilding keeps the sense of wonder alive without losing the grounding of a real setting.</p><p>I prefer character-driven stories with likable, flawed protagonists and strong friendship or family dynamics; emotional heart matters to me, and I appreciate when tough topics are handled sensitively (Kate Messner’s work is a great example). I also enjoy brisk, page-turning plots and mysteries that keep me turning pages, as long as each book delivers a satisfying arc even if it’s part of a larger series.</p><p><mark class="dis">What turns me off is being left mid-action or with loose threads—cliffhanger installments that feel like half-meals frustrate me—and overly gimmicky narrator voices that pull me out of the story.</mark> In short, recommend warm, thoughtful middle-grade/YA fantasy with fresh twists, solid pacing, and satisfying resolutions; authors in that vein tend to be the ones I rate highest.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these books did this user also read?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="The Last Child of Hamelin · Ray Ballantyne · 2014 edition" data-ranks="6 5 15"><span class="label">The Last Child of Hamelin</span></li>
+        <li data-tip="An Ember in the Ashes (An Ember in the Ashes, #1) · Sabaa Tahir · 2015 edition" data-ranks="17 15 7"><span class="label">An Ember in the Ashes</span></li>
+        <li data-tip="Arabella of Mars (Adventures of Arabella Ashby, #1) · David D. Levine · 2016 edition" data-ranks="16 14 14"><span class="label">Arabella of Mars</span></li>
+        <li data-tip="Boys of Blur · N.D. Wilson · 2014 edition" data-ranks="12 10 4"><span class="label">Boys of Blur</span></li>
+        <li data-tip="Airborn (Matt Cruse, #1) · Kenneth Oppel · 2005 edition" data-ranks="7 16 5"><span class="label">Airborn (Matt Cruse, #1)</span></li>
+        <li data-tip="Serafina and the Twisted Staff (Serafina #2) · Robert Beatty · 2016 edition" data-ranks="3 9 2"><span class="label">Serafina and the Twisted Staff</span></li>
+        <li data-tip="The Girl Who Drank the Moon · Kelly Barnhill · 2016 edition" data-ranks="1 6 1"><span class="label">The Girl Who Drank the Moon</span></li>
+        <li data-tip="Circus Mirandus · Cassie Beasley" data-ranks="2 4 12"><span class="label">Circus Mirandus</span></li>
+        <li data-tip="Ratscalibur · Josh Lieb · 2015 edition" data-ranks="9 1 13"><span class="label">Ratscalibur</span></li>
+        <li data-tip="Firefly Hollow · Alison McGhee · 2015 edition" data-ranks="4 2 3"><span class="label">Firefly Hollow</span></li>
+        <li data-tip="The Bone Witch (The Bone Witch, #1) · Rin Chupeco · 2017 edition" data-ranks="14 13 6" hidden><span class="label">The Bone Witch</span></li>
+        <li data-tip="The Isle of the Lost (Descendants, #1) · Melissa de la Cruz · 2015 edition" data-ranks="11 7 9" hidden><span class="label">The Isle of the Lost</span></li>
+        <li data-tip="Bliss (The Bliss Bakery, #1) · Kathryn Littlewood · 2012 edition" data-ranks="10 8 8" hidden><span class="label">Bliss (The Bliss Bakery, #1)</span></li>
+        <li data-tip="Hollow City (Miss Peregrine’s Peculiar Children, #2) · Ransom Riggs" data-ranks="8 3 10" hidden><span class="label">Hollow City</span></li>
+        <li data-tip="The Snow Child · Eowyn Ivey · 2012 edition" data-ranks="5 18 20" hidden><span class="label">The Snow Child</span></li>
+        <li data-tip="A Feast for Crows (A Song of Ice and Fire, #4) · George R.R. Martin · 2011 edition" data-ranks="20 19 17" hidden><span class="label">A Feast for Crows</span></li>
+        <li data-tip="The Darkest Minds (The Darkest Minds, #1) · Alexandra Bracken · 2012 edition" data-ranks="13 11 11" hidden><span class="label">The Darkest Minds</span></li>
+        <li data-tip="Dragon&#x27;s Ring · Dave Freer · 2009 edition" data-ranks="15 12 18" hidden><span class="label">Dragon&#x27;s Ring</span></li>
+        <li data-tip="New Moon (Twilight, #2) · Stephenie Meyer · 2006 edition" data-ranks="19 20 19" hidden><span class="label">New Moon (Twilight, #2)</span></li>
+        <li data-tip="The Awakening (Daray Hall, #1) · Samantha Hoffman · 2012 edition" data-ranks="18 17 16" hidden><span class="label">The Awakening (Daray Hall, #1)</span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+  <div class="sc-panel" id="panel-HIS" role="group" aria-labelledby="tab-HIS">
+   <div class="tri">
+    <article class="col c-int" aria-label="Interactions">
+      <div class="cell colhead"><h3>Interactions</h3><span class="sub">item IDs</span></div>
+      <div class="cell">
+        <p class="field">13 items, oldest first</p>
+        <ol class="items">
+          <li tabindex="0" data-tip="Constantinople: The Last Great Siege, 1453 · Roger Crowley · 2013 edition" aria-label="g0201635, Constantinople: The Last Great Siege, 1453 · Roger Crowley · 2013 edition"><code>g0201635</code><span class="st">Constantinople</span></li>
+          <li tabindex="0" data-tip="Israel: A History · Martin Gilbert · 1999 edition" aria-label="g0001483, Israel: A History · Martin Gilbert · 1999 edition"><code>g0001483</code><span class="st">Israel: A History</span></li>
+          <li tabindex="0" data-tip="A Wicked War: Polk, Clay, Lincoln, and the 1846 U.S. Invasion of Mexico · Amy S. Greenberg · 2012 edition" aria-label="g0010440, A Wicked War: Polk, Clay, Lincoln, and the 1846 U.S. Invasion of Mexico · Amy S. Greenberg · 2012 edition"><code>g0010440</code><span class="st">A Wicked War</span></li>
+          <li tabindex="0" data-tip="Britain Against Napoleon: The Organization of Victory, 1793-1815 · R.J.B. Knight · 2014 edition" aria-label="g0375402, Britain Against Napoleon: The Organization of Victory, 1793-1815 · R.J.B. Knight · 2014 edition"><code>g0375402</code><span class="st">Britain Against Napoleon</span></li>
+          <li tabindex="0" data-tip="SPQR: A History of Ancient Rome · Mary Beard · 2015 edition" aria-label="g0272121, SPQR: A History of Ancient Rome · Mary Beard · 2015 edition"><code>g0272121</code><span class="st">SPQR</span></li>
+          <li tabindex="0" data-tip="In the Heart of the Sea: The Tragedy of the Whaleship Essex · Nathaniel Philbrick · 2015 edition" aria-label="g0250741, In the Heart of the Sea: The Tragedy of the Whaleship Essex · Nathaniel Philbrick · 2015 edition"><code>g0250741</code><span class="st">In the Heart of the Sea</span></li>
+          <li tabindex="0" data-tip="Prisoners of Geography · Tim Marshall" aria-label="g0026854, Prisoners of Geography · Tim Marshall"><code>g0026854</code><span class="st">Prisoners of Geography</span></li>
+          <li tabindex="0" data-tip="Glasgow: Mapping the City · John N. Moore" aria-label="g0138063, Glasgow: Mapping the City · John N. Moore"><code>g0138063</code><span class="st">Glasgow: Mapping the City</span></li>
+          <li tabindex="0" data-tip="And the Weak Suffer What They Must? · Yanis Varoufakis · 2016 edition" aria-label="g0410196, And the Weak Suffer What They Must? · Yanis Varoufakis · 2016 edition"><code>g0410196</code><span class="st">And the Weak Suffer What They Must?</span></li>
+          <li tabindex="0" data-tip="The Blunders of our Governments · Anthony King, Ivor Crewe · 2014 edition" aria-label="g0177905, The Blunders of our Governments · Anthony King, Ivor Crewe · 2014 edition"><code>g0177905</code><span class="st">The Blunders of our Governments</span></li>
+          <li tabindex="0" data-tip="Ten Cities that Made an Empire · Tristram Hunt · 2015 edition" aria-label="g0022102, Ten Cities that Made an Empire · Tristram Hunt · 2015 edition"><code>g0022102</code><span class="st">Ten Cities that Made an Empire</span></li>
+          <li tabindex="0" data-tip="Baghdad: City of Peace, City of Blood · Justin Marozzi · 2015 edition" aria-label="g0040745, Baghdad: City of Peace, City of Blood · Justin Marozzi · 2015 edition"><code>g0040745</code><span class="st">Baghdad</span></li>
+          <li tabindex="0" data-tip="Spain: A History · Raymond Carr · 2001 edition" aria-label="g0391657, Spain: A History · Raymond Carr · 2001 edition"><code>g0391657</code><span class="st">Spain: A History</span></li>
+        </ol>
+      </div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical">
+      <div class="cell colhead"><h3>Categorical</h3><span class="sub">tags</span></div>
+      <div class="cell">
+        <p class="field">17 tags</p>
+        <p class="taglist">[<span class="tg">'history'</span>, <span class="tg">'non-fiction'</span>, <span class="tg">'military history'</span>, <span class="tg">'empires &amp; cities'</span>, <span class="tg">'geopolitics'</span>, <span class="tg">'biographies'</span>, <span class="tg">'well-researched'</span>, <span class="tg">'primary sources'</span>, <span class="tg">'maps &amp; illustrations'</span>, <span class="tg">'readable narrative'</span>, <span class="tg">'balanced/skeptical tone'</span>, <span class="tg">'concise pacing'</span>, <span class="tg tg-dis">'dislikes: academic dryness'</span>, <span class="tg tg-dis">'repetition'</span>, <span class="tg tg-dis">'tangents'</span>, <span class="tg tg-dis">'bias'</span>, <span class="tg tg-dis">'poor editing'</span>]</p>
+      </div>
+    </article>
+    <article class="col c-txt" aria-label="Text">
+      <div class="cell colhead"><h3>Text</h3><span class="sub">profile</span></div>
+      <div class="cell">
+        <p class="field">1,465 characters</p>
+        <div class="profile-scroll" tabindex="0" aria-label="Profile text"><p>I like deep, well-researched history and non-fiction that moves beyond dates to explain why events happened and how people lived through them. I’m drawn to military and imperial stories (sieges, campaigns, city-building) and to big-picture geopolitics, but I also enjoy the human detail — officers, administrators, mapmakers and ordinary citizens — that brings those systems to life. Books with good use of primary sources, maps and illustrations, and a brisk, narrative pace (so I’m not bogged down in needless preambles) are my sweet spot.</p><p>I prefer authors who are clear, skeptical and balanced: historians who lay out evidence, challenge myths, and let the reader draw conclusions rather than pushing polemics. I enjoy accounts of behind-the-scenes logistics, governance and finance as much as battlefield action, and I appreciate writing that explains complexity without becoming academic or turgid. Strong storytelling that still respects scholarship — and good editing — makes a big difference for me.</p><p><mark class="dis">What I dislike are meandering, pretentious or repetitious books: heavy-handed textbook prose, long tangents that don’t serve the narrative, puffed-up metaphors, or analysis that keeps circling the same point or contradicting itself.</mark> I’m also wary of works that feel too shallow for their subject or that are badly edited — and while I value perspective, I don’t like overt bias presented as fact. Give me clarity, evidence and pace, and I’ll keep reading.</p><p class="prof-note">Dislikes <span class="dis-key">underlined</span>.</p></div>
+      </div>
+    </article>
+    <div class="wide held" data-question="Which of these books did this user also read?">
+      <p class="held-head"><b>Other items this user interacted with</b></p>
+      <ul class="held-items">
+        <li data-tip="Eichmann in Jerusalem: A Report on the Banality of Evil · Hannah Arendt · 2006 edition" data-ranks="7 9 4"><span class="label">Eichmann in Jerusalem</span></li>
+        <li data-tip="Bust: Greece, the Euro, and the Sovereign Debt Crisis · Matt Lynn · 2010 edition" data-ranks="9 5 14"><span class="label">Bust</span></li>
+        <li data-tip="Mao&#x27;s Great Famine · Frank Dikotter · 2011 edition" data-ranks="6 4 8"><span class="label">Mao&#x27;s Great Famine</span></li>
+        <li data-tip="Empires of the Sea: The Final Battle for the Mediterranean, 1521-1580 · Roger Crowley · 2008 edition" data-ranks="2 10 6"><span class="label">Empires of the Sea</span></li>
+        <li data-tip="The Ascent Of Money: A Financial History Of The World · Niall Ferguson · 2009 edition" data-ranks="10 6 11"><span class="label">The Ascent Of Money</span></li>
+        <li data-tip="City of Fortune: How Venice Won and Lost a Naval Empire · Roger Crowley · 2011 edition" data-ranks="1 1 3"><span class="label">City of Fortune</span></li>
+        <li data-tip="Dear Fatty · Dawn French" data-ranks="20 17 18"><span class="label">Dear Fatty</span></li>
+        <li data-tip="The Ripper Code · Thomas Toughill · 2008 edition" data-ranks="15 16 13"><span class="label">The Ripper Code</span></li>
+        <li data-tip="A Journey: My Political Life · Tony Blair · 2010 edition" data-ranks="13 8 7"><span class="label">A Journey: My Political Life</span></li>
+        <li data-tip="Germany: Memories of a Nation · Neil MacGregor · 2014 edition" data-ranks="8 7 1"><span class="label">Germany: Memories of a Nation</span></li>
+        <li data-tip="In the Shadow of the Sword · Tom Holland · 2013 edition" data-ranks="3 3 2" hidden><span class="label">In the Shadow of the Sword</span></li>
+        <li data-tip="Lion: A Long Way Home · Saroo Brierley · 2017 edition" data-ranks="14 14 17" hidden><span class="label">Lion: A Long Way Home</span></li>
+        <li data-tip="Imperium: A Novel of Ancient Rome (Cicero, #1) · Robert Harris" data-ranks="4 13 10" hidden><span class="label">Imperium</span></li>
+        <li data-tip="A History of God: The 4,000-Year Quest of Judaism, Christianity, and Islam · Karen Armstrong · 2004 edition" data-ranks="11 2 19" hidden><span class="label">A History of God</span></li>
+        <li data-tip="The Oregon Trail: A New American Journey · Rinker Buck · 2015 edition" data-ranks="5 11 9" hidden><span class="label">The Oregon Trail</span></li>
+        <li data-tip="How Italian Food Conquered the World · John F. Mariani, Lidia Matticchio Bastianich" data-ranks="16 12 12" hidden><span class="label">How Italian Food Conquered the World</span></li>
+        <li data-tip="The Almond Tree · Michelle Cohen Corasanti · 2012 edition" data-ranks="18 18 16" hidden><span class="label">The Almond Tree</span></li>
+        <li data-tip="The Lake House · Kate Morton · 2015 edition" data-ranks="17 19 5" hidden><span class="label">The Lake House</span></li>
+        <li data-tip="The Widow&#x27;s Confession · Sophia Tobin · 2015 edition" data-ranks="19 20 15" hidden><span class="label">The Widow&#x27;s Confession</span></li>
+        <li data-tip="City of Thieves · David Benioff" data-ranks="12 15 20" hidden><span class="label">City of Thieves</span></li>
+      </ul>
+    </div>
+   </div>
+  </div>
+<!-- generated:showcase:end -->
+ </div>
+</section>
+
+<!-- ======================= 2. MODEL ======================= -->
+<div class="braid to-navy" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
+<section class="band" id="model" aria-labelledby="h-model">
+ <div class="wrap">
+  <div class="tri" style="--rows:2">
+    <div class="gutter">
+      <h2 class="band-label" id="h-model">Models</h2>
+      <span></span>
+    </div>
+    <article class="col c-int" aria-label="Interactions model">
+      <div class="cell colhead"><span class="h">Interactions</span></div>
+      <div class="cell small"><p class="mname">Collaborative filtering (implicit ALS)</p><p>Interactions of up to millions of other users.</p></div>
+    </article>
+    <article class="col c-cat" aria-label="Categorical model">
+      <div class="cell colhead"><span class="h">Categorical</span></div>
+      <div class="cell small"><p class="mname">MLP on tags</p><p>The user's LLM-written tags and each item's nearest tags.</p></div>
+    </article>
+    <article class="col c-txt" aria-label="Text model">
+      <div class="cell colhead"><span class="h">Text</span></div>
+      <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and the item description.</p></div>
+    </article>
+    <div class="wide" style="margin-top:18px">
+      <figure class="fig" id="fig2">
+        <div class="pfmount" data-paperfig="fig2" data-caption="false" data-ground="none"><div class="plate"><img src="img/fig2.png" width="4875" height="1300" alt="Diagram: a dataset of interactions, user reviews and item synopses feeds three parallel pipelines. Interactions become a user-item matrix; an LLM summarizer turns reviews into a text profile; the same LLM emits tags, and an embedding model places items among the users' tags."></div></div>
+        <figcaption><b>Deriving three parallel preference representations from a shared dataset.</b> Interactions train collaborative filtering; an LLM summarizes a user's past reviews into a free-form text profile and emits short preference tags; each item gets its 5 nearest tags. <a href="img/fig2.png">Full-size figure</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= 3. FINDINGS ======================= -->
+<div class="braid from-navy" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
+<section class="band" id="findings" aria-labelledby="h-find">
+ <div class="wrap">
+  <div class="tri" style="--rows:1">
+    <div class="gutter"><h2 class="band-label" id="h-find">Results<small>Six datasets, Amazon and Goodreads</small></h2></div>
+    <div class="wide r1">
+      <figure class="fig" id="fig4">
+        <figcaption class="takeaway">
+          <h3><span class="result-text">Text</span> profiles beat collaborative filtering up to about <em>1M interactions</em></h3>
+          A zero-shot LLM ranks items from each user’s text profile. Stars mark a 50% win rate for collaborative filtering. Dashed lines show extrapolations.
+        </figcaption>
+        <div class="pfmount" data-paperfig="fig4" data-animate="inview" data-caption="false">
+          <div class="plate"><img loading="lazy" src="img/fig4.png" width="3237" height="792" alt="Four line charts, one per metric (MRR, ROC AUC, Recall@10, NDCG@10): the per-user win-rate of collaborative filtering over the zero-shot text model rises with the number of training interactions and crosses the 50% parity line at around one million interactions."></div>
+        </div>
+      </figure>
+
+      <figure class="fig" id="fig4tt">
+        <figcaption class="takeaway">
+          <h3><span class="result-mix">Text + Tags</span> is unbeaten on <em>5 of 6 datasets</em></h3>
+          We add a small model trained on tags from the same reviews and compare NDCG@10 at every training size tested.
+        </figcaption>
+        <div class="pfmount" data-paperfig="fig4tt" data-animate="inview" data-caption="false"></div>
+      </figure>
+
+      <figure class="fig" id="ladder">
+        <figcaption class="takeaway">
+          <h3><span class="result-mix triple">Text + Tags + Interactions</span> is unbeaten on <em>all 6 datasets</em></h3>
+          Each row compares Text, Tags and Interactions alone, in pairs and together.
+        </figcaption>
+        <div class="pfmount" data-paperfig="ladder" data-animate="inview" data-caption="false">
+          <div class="plate"><img loading="lazy" src="img/ladder.png" width="2212" height="764" alt="Dot plot with one row per dataset: the ensemble of text, tags and interactions has the highest test NDCG@10, or is tied for it, on all six datasets."></div>
+        </div>
+      </figure>
+
+      <div class="morefigs">
+        <details class="mf" id="more-figures">
+          <summary><span class="mf-name">Table 1 and five more figures</span></summary>
+          <figure class="fig" id="table1">
+            <div class="pfmount" data-pf="table1"><p class="mf-nojs">Values: <a href="data/table1.json">data/table1.json</a>.</p></div>
+            <figcaption><b>Table 1. Base preference models on six datasets.</b> Per-user test performance on Goodreads (<i>GR</i>) and Amazon (<i>AZ</i>). Bold: best per (dataset, metric) and models tied with it (paired Wilcoxon test, <i>p</i> &gt; 0.05). CF: 1M or 100K training interactions, tuned or at library defaults. Ensembles: <a href="#fig5">Fig. 5</a>.</figcaption>
+          </figure>
+          <figure class="fig" id="fig1">
+            <div class="pfmount" data-pf="fig1">
+              <div class="plate only-wide fig1-wide"><img loading="lazy" src="img/fig1.png" width="2720" height="946" alt="Line chart, Amazon and Goodreads panels: test NDCG@10 of collaborative filtering rises with the number of training interactions (log scale, 1K to 10M) and crosses the dashed zero-shot text line at around one million interactions."></div>
+              <div class="only-phone fig1-phone">
+                <div class="plate"><img loading="lazy" src="img/fig1_amazon.png" width="1382" height="722" alt="Amazon panel: collaborative filtering crosses the zero-shot text line between about 0.8M and 10M training interactions."></div>
+                <div class="plate"><img loading="lazy" src="img/fig1_goodreads.png" width="1338" height="722" alt="Goodreads panel: collaborative filtering crosses the zero-shot text line between about 0.3M and 1M training interactions."></div>
+                <ul class="figlegend" aria-label="Legend">
+                  <li><i class="ln thick"></i>Interactions (mean)</li><li><i class="ln thin"></i>Interactions (per-dataset)</li>
+                  <li><i class="ln dash"></i>Text (mean)</li><li><i class="ln dthin"></i>Text (per-dataset)</li><li><span class="star">★</span>Crossover</li>
+                </ul>
+              </div>
+            </div>
+            <figcaption><b>NDCG@10 as training data grows.</b> CF crosses the zero-shot text model (dashed) at 0.8–10M training interactions on Amazon and 0.3–1M on Goodreads.</figcaption>
+          </figure>
+          <figure class="fig" id="fig5">
+            <div class="pfmount" data-pf="fig5">
+              <div class="plate only-wide"><img loading="lazy" src="img/fig5.png" width="1932" height="427" alt="Bar charts for six datasets: test NDCG@10 of the text model and four ensembles; the three-way ensemble of text, interactions and categorical is highest or tied on every dataset."></div>
+              <div class="plate only-phone"><img loading="lazy" src="img/fig5_stacked.png" width="1802" height="1362" alt="Bar charts for six datasets in two rows: the three-way ensemble is highest or tied on every dataset."></div>
+            </div>
+            <figcaption><b>Ensembles on each dataset.</b> Test NDCG@10 with 95% bootstrap confidence intervals.</figcaption>
+          </figure>
+          <figure class="fig" id="fig-multi-llm">
+            <div class="pfmount" data-pf="figS_multillm"><div class="plate"><img loading="lazy" src="img/figS_multillm.png" width="2647" height="654" alt="Four line charts, one per metric: on Amazon Movies and TV, the win-rate of collaborative filtering over each of six LLMs crosses the 50% parity line as training interactions grow."></div></div>
+            <figcaption><b>The CF–text crossover holds across LLMs.</b> Win-rate of CF over Text on AZ Movies&amp;TV, as in <a href="#fig4">Fig. 4</a>, one line per LLM.</figcaption>
+          </figure>
+          <figure class="fig" id="fig-cold-warm">
+            <div class="pfmount" data-pf="figS_coldwarm"><div class="plate"><img loading="lazy" src="img/figS_coldwarm.png" width="1667" height="309" alt="Bar charts for six datasets: test NDCG@10 of popularity, interactions, categorical, text and the three-way ensemble, for cold-start and warm-start users."></div></div>
+            <figcaption><b>Cold-start and warm-start users.</b> Test NDCG@10 for users with <i>k</i> &lt; 10 (cold) or <i>k</i> &gt; 40 (warm) profile reviews; CF trained on at most 1M interactions.</figcaption>
+          </figure>
+          <figure class="fig" id="fig-profile-length">
+            <div class="pfmount" data-pf="figS_profilelen"><div class="plate"><img loading="lazy" src="img/figS_profilelen.png" width="2107" height="391" alt="Line charts for six datasets: test NDCG@10 of the text, categorical and popularity models by profile length."></div></div>
+            <figcaption><b>NDCG@10 by profile length.</b> Test users whose profile length lies within ±10 of <i>k</i>. The categorical model is trained per dataset; the text LLM is zero-shot.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= 5. DELIVERABLES ======================= -->
+<section class="band deliv" id="code" aria-labelledby="h-code">
+ <div class="wrap">
+  <div class="tri" style="--rows:2">
+    <div class="gutter"><h2 class="band-label" id="h-code">Code and data</h2><span></span></div>
+    <article class="col c-neu"><div class="cell colhead"><span class="h">Benchmark</span></div>
+      <div class="cell small"><p><a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">Hugging Face</a></p><p>User histories, tags and profiles, with candidate lists, an evaluator and reference models. See the <a href="benchmark.html">Benchmark page</a>.</p><p class="what">CC BY 4.0 (benchmark content), MIT (code)</p></div></article>
+    <article class="col c-neu"><div class="cell colhead"><span class="h">Code</span></div>
+      <div class="cell small"><p><a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener">GitHub</a></p><p>Pipeline: profiles, tags, training pairs, evaluation of every model; approximate end-to-end reproduction.</p><p class="what">MIT</p></div></article>
+    <article class="col c-neu"><div class="cell colhead"><span class="h">Replication data</span></div>
+      <div class="cell small"><p><a href="https://doi.org/10.5281/zenodo.25304576" target="_blank" rel="noopener">Zenodo</a></p><p>Download the experiment inputs and results. Follow the <a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener">reproduction guide</a> to rebuild the plots and tables.</p><p class="what">CC BY 4.0</p></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= 6. CITE ======================= -->
+<section class="band cite" id="cite" aria-labelledby="h-cite">
+ <div class="wrap">
+  <div class="tri" style="--rows:1">
+    <div class="gutter"><h2 class="band-label" id="h-cite">Citation</h2></div>
+    <div class="wide r1">
+<pre><code>@article{cruz2026description,
+  title   = {A Description is Worth a Million Clicks},
+  author  = {Cruz, Andr{\'e} F. and Bjerre-Nielsen, Andreas and Kleinberg, Jon and Abebe, Rediet},
+  journal = {Available at SSRN 7733660},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7733660},
+  url     = {https://ssrn.com/abstract=7733660}
+}</code></pre>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Page code: MIT. Example data: CC BY 4.0; titles and other source content under the terms of their sources. Type: IBM Plex (SIL Open Font License 1.1).</span>
+  </div>
+</footer>
+<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#summary"><span>Summary</span></a><a href="#examples"><span>Example users</span></a><a href="#model"><span>Models</span></a><a href="#findings"><span>Results</span></a><a href="#code"><span>Code and data</span></a><a href="#cite"><span>Citation</span></a></nav>
+<div class="progress" aria-hidden="true"></div>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle"),k="preferences-as-text:theme";function show(){b.setAttribute("aria-pressed",r.getAttribute("data-theme")==="dark"?"true":"false")}show();b.addEventListener("click",function(){var dark=r.getAttribute("data-theme")!=="dark";if(dark)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem(k,dark?"dark":"light")}catch(e){}show()});window.addEventListener("pageshow",function(e){if(!e.persisted)return;var t=null;try{t=localStorage.getItem(k)}catch(x){}if(t==="dark")r.setAttribute("data-theme","dark");else if(t==="light")r.removeAttribute("data-theme");show()})})();</script>
+<script src="js/quiz.js"></script>
+<script src="data/paperfigs-data.js"></script>
+<script src="js/paperfigs.js"></script>
+<script>
+(function(){
+  var D=document,W=window,root=D.documentElement,PF=W.PaperFigs;
+  var RM=W.matchMedia?W.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+  function each(sel,fn,scope){[].forEach.call((scope||D).querySelectorAll(sel),fn)}
+
+  /* figures; those inside the collapsed section are drawn when it opens */
+  if(PF)PF.autoMount();
+  function mount(d){
+    if(!PF||!d.open)return;
+    each("[data-pf]",function(el){
+      if(el.__pf)return;
+      try{PF.render(el,el.getAttribute("data-pf"),{animate:"inview",caption:false})}catch(e){if(W.console)console.warn(e)}
+    },d);
+  }
+  each("details.mf",function(d){d.addEventListener("toggle",function(){mount(d)})});
+  /* a link to something inside the collapsed section opens it first */
+  function reveal(id){
+    var t=id?D.getElementById(id):null,d=t&&t.closest?t.closest("details.mf"):null;
+    if(!d)return null;
+    d.open=true;mount(d);
+    return t;
+  }
+  function hash(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ""}}
+  D.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a)reveal(a.getAttribute("href").slice(1));
+  });
+  W.addEventListener("hashchange",function(){var t=reveal(hash());if(t)t.scrollIntoView()});
+  (function(){var t=reveal(hash());if(t)setTimeout(function(){t.scrollIntoView()},0)})();
+
+  /* braids draw themselves in once, when they come into view */
+  if(W.IntersectionObserver&&!RM.matches){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+    },{rootMargin:"0px 0px -10% 0px",threshold:.6});
+    each(".braid",function(b){io.observe(b)});
+  }else each(".braid",function(b){b.classList.add("in")});
+
+  /* section rail (wide screens) and reading-progress line (narrow screens) */
+  var rail=D.querySelector(".rail"),bar=D.querySelector(".progress"),navy=D.getElementById("model");
+  var links=rail?[].slice.call(rail.querySelectorAll("a")):[];
+  var secs=links.map(function(a){return D.getElementById(a.getAttribute("href").slice(1))});
+  var mids=[],cur=-1,forced=-1,fy=null,ft=0,nudged=0,st=0,raf=0;
+  function measure(){mids=links.map(function(a){var r=a.getBoundingClientRect();return r.height?r.top+r.height/2:-1})}
+  function update(){
+    raf=0;
+    var y=W.pageYOffset,vh=W.innerHeight,max=root.scrollHeight-vh,p=max>0?Math.min(1,Math.max(0,y/max)):0;
+    var nr=navy?navy.getBoundingClientRect():null;
+    if(bar){bar.style.setProperty("--p",p.toFixed(4));bar.classList.toggle("on-navy",!!nr&&nr.top<=1&&nr.bottom>1)}
+    if(!links.length||mids[0]<0)return;
+    /* a section is current once its top passes a line 35% down the window; the line starts at the top of the page
+       and reaches the bottom of the window at the end of the page, so the first and last sections get their turn */
+    var line=max>0?Math.max(Math.min(y,.35*vh),vh-(max-y))+1:1,i=0;
+    secs.forEach(function(s,k){if(k&&s&&s.getBoundingClientRect().top<=line)i=k});
+    if(forced>=0)i=forced;
+    if(i!==cur){cur=i;links.forEach(function(a,k){if(k===i)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
+    links.forEach(function(a,k){a.classList.toggle("on-navy",!!nr&&nr.top<=mids[k]&&nr.bottom>mids[k])});
+  }
+  function queue(){if(!raf)raf=W.requestAnimationFrame(update)}
+  /* after a click on the rail its tick stays current until the reader scrolls away; if figures that built on the way
+     moved the target a little, the page is nudged onto it once */
+  function hold(){clearTimeout(ft);ft=setTimeout(settle,160)}
+  function settle(){
+    var s=forced>0?secs[forced]:null,t=s?s.getBoundingClientRect().top:0;
+    if(!nudged&&Math.abs(t)>1&&Math.abs(t)<60&&W.pageYOffset<root.scrollHeight-W.innerHeight-1){nudged=1;W.scrollBy(0,t);hold();return}
+    fy=W.pageYOffset;
+  }
+  W.addEventListener("scroll",function(){
+    if(forced>=0){
+      if(fy===null)hold();
+      else if(Math.abs(W.pageYOffset-fy)>8)forced=-1;
+    }
+    queue();
+  },{passive:true});
+  ["wheel","touchmove","keydown"].forEach(function(t){W.addEventListener(t,function(e){
+    if(forced<0||(t==="keydown"&&!/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| |Spacebar)$/.test(e.key)))return;
+    forced=-1;queue();
+  },{passive:true})});
+  W.addEventListener("resize",function(){measure();queue()});
+  W.addEventListener("load",function(){measure();queue()});
+  if(rail)rail.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a"):null;
+    if(!a)return;
+    forced=links.indexOf(a);fy=null;nudged=0;hold();
+    if(!RM.matches){root.style.scrollBehavior="smooth";clearTimeout(st);st=setTimeout(function(){root.style.scrollBehavior=""},1200)}
+    queue();
+  });
+  measure();update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a-description-is-worth-a-million-clicks"
+description = "Code for the paper 'A Description is Worth a Million Clicks': text, tag and interaction models of user preferences."
+license = {file = "LICENSE"}
+authors = [
+    { name = "André F. Cruz" },
+    { name = "Andreas Bjerre-Nielsen" },
+    { name = "Jon Kleinberg" },
+    { name = "Rediet Abebe" },
+]
+
+keywords = ["recommender-systems", "llm", "collaborative-filtering", "user-profiles", "benchmark"]
+
+# PyPI classifiers, see https://pypi.org/classifiers/
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+requires-python = ">=3.11"
+
+# These are defined below dynamically:
+dynamic = [
+    "version",
+    "readme",
+    "dependencies",
+    "optional-dependencies",
+]
+
+[tool.setuptools.packages.find]
+include = ["llms_for_md*"]
+exclude = ["tests*"]
+
+[tool.setuptools.dynamic]
+readme = { file = "README.md", content-type="text/markdown" }
+
+version = {attr = "llms_for_md._version.__version__"}
+
+# Light install (see requirements/light.txt); `pip install .[full]` adds what the LLM steps need
+dependencies = {file = "requirements/light.txt"}
+
+# Optional dependencies
+optional-dependencies.full = {file = "requirements/full.txt"}
+optional-dependencies.tests = {file = "requirements/tests.txt"}
+
+[tool.setuptools.package-data]
+llms_for_md = ["goodreads_data/urls.txt"]
+
+[project.urls]
+homepage = "https://github.com/AndreFCruz/preferences-as-text"
+"Replication data" = "https://doi.org/10.5281/zenodo.25304576"
+
+# flake8
+[tool.flake8]
+max-complexity = 10
+max-line-length = 120
+
+per-file-ignores = """
+# imported but unused
+**/__init__.py: F401
+"""
+
+exclude = [
+    "docs/",
+    ".tox/",
+    "build/",
+    "dist/",
+    "notebooks/",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+testpaths = [
+    "tests",
+]
+
+# isort
+[tool.isort]
+profile = "hug"
+force_single_line = false
+src_paths = ["llms_for_md", "tests"]
+
+# Coverage
+[tool.coverage.run]
+branch = true
+source = ["llms_for_md"]
+omit = ["llms_for_md/_version.py", "tests"]
+
+[tool.coverage.report]
+show_missing = true
+
+# MyPy
+[tool.mypy]
+ignore_missing_imports = true
+no_implicit_optional = false
+strict_optional = false
+exclude = [
+    "build",
+    "doc",
+    "tests",
+    "notebooks",
+]
+python_version = "3.11"

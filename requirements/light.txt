@@ -1,0 +1,12 @@
+# Light install: tables and figures from stored results, model selection, the baselines, collaborative
+# filtering and the categorical MLP, job-file dry runs, and the test suite.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+tqdm
+python-dotenv
+implicit
+duckdb
