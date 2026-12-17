@@ -181,11 +181,12 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
   .mt table.ref .pm{font-size:.86em}
 }
 
-.matched{margin-top:16px;max-width:40rem;font:inherit}
-.matched summary{cursor:pointer;font-size:.88rem;color:var(--ink)}
-.matched table.ref{width:100%;margin-top:8px}
-.matched table.ref th,.matched table.ref td{padding:7px 4px;white-space:normal}
-@media (max-width:520px){.matched table.ref,.matched table.ref thead th{font-size:.75rem}.matched table.ref th,.matched table.ref td{padding:7px 2px}}
+.sort{display:flex;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-height:28px;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+.sort .arrow{color:var(--ink3);font-size:1.05em;line-height:1}
+.sort:hover,.sort:focus-visible,th[aria-sort] .sort,th[aria-sort] .arrow{color:var(--link)}
+.sort:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.refcards .sort{justify-content:space-between;min-height:34px}
+.refcards .note{display:block;color:var(--ink3);font-size:.76rem;line-height:1.4;margin-left:16px}
 
 /* phones: one block per dataset */
 .refcards{font-family:var(--sans)}
@@ -378,69 +379,216 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
         <div class="mt-panel" id="ref-ndcg" data-tab="NDCG@10">
 <!-- generated:ref-ndcg:begin -->
 <div class="tablewrap only-wide"><table class="ref"><caption>NDCG@10, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">fixed settings</span></th><td>0.306<span class="pm"> ± 0.012</span></td><td>0.235<span class="pm"> ± 0.012</span></td><td>0.292<span class="pm"> ± 0.014</span></td><td>0.368<span class="pm"> ± 0.014</span></td><td>0.360<span class="pm"> ± 0.014</span></td><td>0.385<span class="pm"> ± 0.014</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40<span class="note">fixed settings</span></th><td>0.478<span class="pm"> ± 0.013</span></td><td>0.419<span class="pm"> ± 0.012</span></td><td>0.461<span class="pm"> ± 0.014</span></td><td>0.506<span class="pm"> ± 0.013</span></td><td>0.475<span class="pm"> ± 0.013</span></td><td>0.525<span class="pm"> ± 0.013</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.549<span class="pm"> ± 0.043</span></td><td>0.574<span class="pm"> ± 0.049</span></td><td>0.630<span class="pm"> ± 0.038</span></td><td>0.443<span class="pm"> ± 0.042</span></td><td>0.451<span class="pm"> ± 0.033</span></td><td>0.425<span class="pm"> ± 0.042</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.538<span class="pm"> ± 0.042</span></td><td>0.559<span class="pm"> ± 0.048</span></td><td>0.679<span class="pm"> ± 0.035</span></td><td>0.468<span class="pm"> ± 0.037</span></td><td>0.438<span class="pm"> ± 0.036</span></td><td>0.446<span class="pm"> ± 0.038</span></td></tr>
 <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.535<span class="pm"> ± 0.013</span></td><td>0.569<span class="pm"> ± 0.016</span></td><td>0.602<span class="pm"> ± 0.013</span></td><td>0.478<span class="pm"> ± 0.013</span></td><td>0.465<span class="pm"> ± 0.013</span></td><td>0.482<span class="pm"> ± 0.013</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</th><td>0.519<span class="pm"> ± 0.013</span></td><td>0.510<span class="pm"> ± 0.013</span></td><td>0.500<span class="pm"> ± 0.014</span></td><td>0.551<span class="pm"> ± 0.013</span></td><td>0.516<span class="pm"> ± 0.013</span></td><td>0.565<span class="pm"> ± 0.014</span></td></tr>
 <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.362<span class="pm"> ± 0.012</span></td><td>0.382<span class="pm"> ± 0.013</span></td><td>0.413<span class="pm"> ± 0.012</span></td><td>0.242<span class="pm"> ± 0.007</span></td><td>0.267<span class="pm"> ± 0.008</span></td><td>0.254<span class="pm"> ± 0.009</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with reviews · 100 users</span></th><td>0.538<span class="pm"> ± 0.042</span></td><td>0.559<span class="pm"> ± 0.048</span></td><td>0.679<span class="pm"> ± 0.035</span></td><td>0.468<span class="pm"> ± 0.037</span></td><td>0.438<span class="pm"> ± 0.036</span></td><td>0.446<span class="pm"> ± 0.038</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hub only · 100 users</span></th><td>0.549<span class="pm"> ± 0.043</span></td><td>0.574<span class="pm"> ± 0.049</span></td><td>0.630<span class="pm"> ± 0.038</span></td><td>0.443<span class="pm"> ± 0.042</span></td><td>0.451<span class="pm"> ± 0.033</span></td><td>0.425<span class="pm"> ± 0.042</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.192<span class="pm"> ± 0.010</span></td><td>0.199<span class="pm"> ± 0.011</span></td><td>0.195<span class="pm"> ± 0.011</span></td><td>0.225<span class="pm"> ± 0.012</span></td><td>0.220<span class="pm"> ± 0.012</span></td><td>0.210<span class="pm"> ± 0.012</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default</th><td>0.306<span class="pm"> ± 0.012</span></td><td>0.235<span class="pm"> ± 0.012</span></td><td>0.292<span class="pm"> ± 0.014</span></td><td>0.368<span class="pm"> ± 0.014</span></td><td>0.360<span class="pm"> ± 0.014</span></td><td>0.385<span class="pm"> ± 0.014</span></td></tr>
 <tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td></tr>
+<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.192<span class="pm"> ± 0.010</span></td><td>0.199<span class="pm"> ± 0.011</span></td><td>0.195<span class="pm"> ± 0.011</span></td><td>0.225<span class="pm"> ± 0.012</span></td><td>0.220<span class="pm"> ± 0.012</span></td><td>0.210<span class="pm"> ± 0.012</span></td></tr>
 </tbody></table></div>
-<div class="refcards only-phone"><p class="cap">NDCG@10, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.306<span class="pm"> ± 0.012</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.478<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.535<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.362<span class="pm"> ± 0.012</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.538<span class="pm"> ± 0.042</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.549<span class="pm"> ± 0.043</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.192<span class="pm"> ± 0.010</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.235<span class="pm"> ± 0.012</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.419<span class="pm"> ± 0.012</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.569<span class="pm"> ± 0.016</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.382<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.559<span class="pm"> ± 0.048</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.574<span class="pm"> ± 0.049</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.199<span class="pm"> ± 0.011</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.292<span class="pm"> ± 0.014</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.461<span class="pm"> ± 0.014</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.602<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.413<span class="pm"> ± 0.012</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.679<span class="pm"> ± 0.035</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.630<span class="pm"> ± 0.038</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.195<span class="pm"> ± 0.011</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.368<span class="pm"> ± 0.014</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.506<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.478<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.242<span class="pm"> ± 0.007</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.468<span class="pm"> ± 0.037</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.443<span class="pm"> ± 0.042</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.225<span class="pm"> ± 0.012</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.360<span class="pm"> ± 0.014</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.475<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.465<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.267<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.438<span class="pm"> ± 0.036</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.451<span class="pm"> ± 0.033</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.220<span class="pm"> ± 0.012</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.385<span class="pm"> ± 0.014</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.525<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.482<span class="pm"> ± 0.013</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.254<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.446<span class="pm"> ± 0.038</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.425<span class="pm"> ± 0.042</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.210<span class="pm"> ± 0.012</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd></dl></section></div>
+<div class="refcards only-phone"><p class="cap">NDCG@10, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.549<span class="pm"> ± 0.043</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.538<span class="pm"> ± 0.042</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.535<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.519<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.362<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.306<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.192<span class="pm"> ± 0.010</span></dd>
+</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.574<span class="pm"> ± 0.049</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.569<span class="pm"> ± 0.016</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.559<span class="pm"> ± 0.048</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.510<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.382<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.235<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.199<span class="pm"> ± 0.011</span></dd>
+</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.679<span class="pm"> ± 0.035</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.630<span class="pm"> ± 0.038</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.602<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.500<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.413<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.292<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.195<span class="pm"> ± 0.011</span></dd>
+</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.551<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.478<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.468<span class="pm"> ± 0.037</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.443<span class="pm"> ± 0.042</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.368<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.242<span class="pm"> ± 0.007</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.225<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.516<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.465<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.451<span class="pm"> ± 0.033</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.438<span class="pm"> ± 0.036</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.360<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.267<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.220<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.565<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.482<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.446<span class="pm"> ± 0.038</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.425<span class="pm"> ± 0.042</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.385<span class="pm"> ± 0.014</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.254<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.210<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.200</dd>
+</dl></section></div>
 <!-- generated:ref-ndcg:end -->
         </div>
         <div class="mt-panel" id="auc-mrr" data-tab="AUC">
 <!-- generated:ref-auc:begin -->
 <div class="tablewrap only-wide"><table class="ref"><caption>AUC, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">fixed settings</span></th><td>0.605<span class="pm"> ± 0.010</span></td><td>0.546<span class="pm"> ± 0.011</span></td><td>0.590<span class="pm"> ± 0.011</span></td><td>0.640<span class="pm"> ± 0.008</span></td><td>0.645<span class="pm"> ± 0.009</span></td><td>0.666<span class="pm"> ± 0.009</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40<span class="note">fixed settings</span></th><td>0.731<span class="pm"> ± 0.008</span></td><td>0.690<span class="pm"> ± 0.009</span></td><td>0.709<span class="pm"> ± 0.009</span></td><td>0.746<span class="pm"> ± 0.008</span></td><td>0.731<span class="pm"> ± 0.008</span></td><td>0.757<span class="pm"> ± 0.008</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.775<span class="pm"> ± 0.008</span></td><td>0.785<span class="pm"> ± 0.010</span></td><td>0.830<span class="pm"> ± 0.007</span></td><td>0.751<span class="pm"> ± 0.008</span></td><td>0.738<span class="pm"> ± 0.009</span></td><td>0.741<span class="pm"> ± 0.008</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.785<span class="pm"> ± 0.025</span></td><td>0.794<span class="pm"> ± 0.028</span></td><td>0.842<span class="pm"> ± 0.022</span></td><td>0.702<span class="pm"> ± 0.027</span></td><td>0.720<span class="pm"> ± 0.022</span></td><td>0.682<span class="pm"> ± 0.028</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.784<span class="pm"> ± 0.024</span></td><td>0.783<span class="pm"> ± 0.029</span></td><td>0.871<span class="pm"> ± 0.020</span></td><td>0.724<span class="pm"> ± 0.027</span></td><td>0.707<span class="pm"> ± 0.024</span></td><td>0.704<span class="pm"> ± 0.027</span></td></tr>
+<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.775<span class="pm"> ± 0.008</span></td><td>0.785<span class="pm"> ± 0.010</span></td><td>0.830<span class="pm"> ± 0.007</span></td><td>0.751<span class="pm"> ± 0.008</span></td><td data-score="0.737877">0.738<span class="pm"> ± 0.009</span></td><td>0.741<span class="pm"> ± 0.008</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</th><td>0.769<span class="pm"> ± 0.008</span></td><td>0.748<span class="pm"> ± 0.008</span></td><td>0.743<span class="pm"> ± 0.009</span></td><td>0.755<span class="pm"> ± 0.008</span></td><td data-score="0.738025">0.738<span class="pm"> ± 0.009</span></td><td>0.759<span class="pm"> ± 0.009</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default</th><td>0.605<span class="pm"> ± 0.010</span></td><td>0.546<span class="pm"> ± 0.011</span></td><td>0.590<span class="pm"> ± 0.011</span></td><td>0.640<span class="pm"> ± 0.008</span></td><td>0.645<span class="pm"> ± 0.009</span></td><td>0.666<span class="pm"> ± 0.009</span></td></tr>
 <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.578<span class="pm"> ± 0.006</span></td><td>0.592<span class="pm"> ± 0.007</span></td><td>0.611<span class="pm"> ± 0.007</span></td><td>0.518<span class="pm"> ± 0.003</span></td><td>0.530<span class="pm"> ± 0.004</span></td><td>0.525<span class="pm"> ± 0.004</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with reviews · 100 users</span></th><td>0.784<span class="pm"> ± 0.024</span></td><td>0.783<span class="pm"> ± 0.029</span></td><td>0.871<span class="pm"> ± 0.020</span></td><td>0.724<span class="pm"> ± 0.027</span></td><td>0.707<span class="pm"> ± 0.024</span></td><td>0.704<span class="pm"> ± 0.027</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hub only · 100 users</span></th><td>0.785<span class="pm"> ± 0.025</span></td><td>0.794<span class="pm"> ± 0.028</span></td><td>0.842<span class="pm"> ± 0.022</span></td><td>0.702<span class="pm"> ± 0.027</span></td><td>0.720<span class="pm"> ± 0.022</span></td><td>0.682<span class="pm"> ± 0.028</span></td></tr>
 <tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.503<span class="pm"> ± 0.010</span></td><td>0.507<span class="pm"> ± 0.011</span></td><td>0.505<span class="pm"> ± 0.011</span></td><td>0.504<span class="pm"> ± 0.013</span></td><td>0.521<span class="pm"> ± 0.011</span></td><td>0.513<span class="pm"> ± 0.012</span></td></tr>
 <tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td></tr>
 </tbody></table></div>
-<div class="refcards only-phone"><p class="cap">AUC, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.605<span class="pm"> ± 0.010</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.731<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.775<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.578<span class="pm"> ± 0.006</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.784<span class="pm"> ± 0.024</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.785<span class="pm"> ± 0.025</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.503<span class="pm"> ± 0.010</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.546<span class="pm"> ± 0.011</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.690<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.785<span class="pm"> ± 0.010</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.592<span class="pm"> ± 0.007</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.783<span class="pm"> ± 0.029</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.794<span class="pm"> ± 0.028</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.507<span class="pm"> ± 0.011</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.590<span class="pm"> ± 0.011</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.709<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.830<span class="pm"> ± 0.007</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.611<span class="pm"> ± 0.007</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.871<span class="pm"> ± 0.020</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.842<span class="pm"> ± 0.022</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.505<span class="pm"> ± 0.011</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.640<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.746<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.751<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.518<span class="pm"> ± 0.003</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.724<span class="pm"> ± 0.027</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.702<span class="pm"> ± 0.027</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.504<span class="pm"> ± 0.013</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.645<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.731<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.738<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.530<span class="pm"> ± 0.004</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.707<span class="pm"> ± 0.024</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.720<span class="pm"> ± 0.022</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.521<span class="pm"> ± 0.011</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.666<span class="pm"> ± 0.009</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.757<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.741<span class="pm"> ± 0.008</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.525<span class="pm"> ± 0.004</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.704<span class="pm"> ± 0.027</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.682<span class="pm"> ± 0.028</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.513<span class="pm"> ± 0.012</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd></dl></section></div>
+<div class="refcards only-phone"><p class="cap">AUC, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.785<span class="pm"> ± 0.025</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.784<span class="pm"> ± 0.024</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.775<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.769<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.605<span class="pm"> ± 0.010</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.578<span class="pm"> ± 0.006</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.503<span class="pm"> ± 0.010</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.794<span class="pm"> ± 0.028</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.785<span class="pm"> ± 0.010</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.783<span class="pm"> ± 0.029</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.748<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.592<span class="pm"> ± 0.007</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.546<span class="pm"> ± 0.011</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.507<span class="pm"> ± 0.011</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.871<span class="pm"> ± 0.020</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.842<span class="pm"> ± 0.022</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.830<span class="pm"> ± 0.007</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.743<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.611<span class="pm"> ± 0.007</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.590<span class="pm"> ± 0.011</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.505<span class="pm"> ± 0.011</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.755<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.751<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.724<span class="pm"> ± 0.027</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.702<span class="pm"> ± 0.027</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.640<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.518<span class="pm"> ± 0.003</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.504<span class="pm"> ± 0.013</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.738<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.738<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.720<span class="pm"> ± 0.022</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.707<span class="pm"> ± 0.024</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.645<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.530<span class="pm"> ± 0.004</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.521<span class="pm"> ± 0.011</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.759<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.741<span class="pm"> ± 0.008</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.704<span class="pm"> ± 0.027</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.682<span class="pm"> ± 0.028</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.666<span class="pm"> ± 0.009</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.525<span class="pm"> ± 0.004</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.513<span class="pm"> ± 0.012</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.500</dd>
+</dl></section></div>
 <!-- generated:ref-auc:end -->
         </div>
         <div class="mt-panel" id="ref-mrr" data-tab="MRR">
 <!-- generated:ref-mrr:begin -->
 <div class="tablewrap only-wide"><table class="ref"><caption>MRR, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">fixed settings</span></th><td>0.534<span class="pm"> ± 0.022</span></td><td>0.422<span class="pm"> ± 0.022</span></td><td>0.496<span class="pm"> ± 0.023</span></td><td>0.653<span class="pm"> ± 0.023</span></td><td>0.620<span class="pm"> ± 0.023</span></td><td>0.645<span class="pm"> ± 0.023</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40<span class="note">fixed settings</span></th><td>0.753<span class="pm"> ± 0.020</span></td><td>0.686<span class="pm"> ± 0.021</span></td><td>0.726<span class="pm"> ± 0.021</span></td><td>0.781<span class="pm"> ± 0.020</span></td><td>0.727<span class="pm"> ± 0.021</span></td><td>0.781<span class="pm"> ± 0.019</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.796<span class="pm"> ± 0.056</span></td><td>0.804<span class="pm"> ± 0.050</span></td><td>0.861<span class="pm"> ± 0.044</span></td><td>0.743<span class="pm"> ± 0.059</span></td><td>0.746<span class="pm"> ± 0.052</span></td><td>0.694<span class="pm"> ± 0.061</span></td></tr>
+<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.782<span class="pm"> ± 0.054</span></td><td>0.811<span class="pm"> ± 0.053</span></td><td>0.917<span class="pm"> ± 0.033</span></td><td>0.778<span class="pm"> ± 0.052</span></td><td>0.736<span class="pm"> ± 0.050</span></td><td>0.727<span class="pm"> ± 0.057</span></td></tr>
 <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.772<span class="pm"> ± 0.019</span></td><td>0.789<span class="pm"> ± 0.019</span></td><td>0.815<span class="pm"> ± 0.018</span></td><td>0.728<span class="pm"> ± 0.020</span></td><td>0.725<span class="pm"> ± 0.021</span></td><td>0.739<span class="pm"> ± 0.020</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</th><td>0.769<span class="pm"> ± 0.020</span></td><td>0.771<span class="pm"> ± 0.019</span></td><td>0.748<span class="pm"> ± 0.021</span></td><td>0.838<span class="pm"> ± 0.018</span></td><td>0.779<span class="pm"> ± 0.020</span></td><td>0.829<span class="pm"> ± 0.018</span></td></tr>
 <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.691<span class="pm"> ± 0.018</span></td><td>0.700<span class="pm"> ± 0.018</span></td><td>0.734<span class="pm"> ± 0.017</span></td><td>0.507<span class="pm"> ± 0.016</span></td><td>0.550<span class="pm"> ± 0.017</span></td><td>0.513<span class="pm"> ± 0.018</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with reviews · 100 users</span></th><td>0.782<span class="pm"> ± 0.054</span></td><td>0.811<span class="pm"> ± 0.053</span></td><td>0.917<span class="pm"> ± 0.033</span></td><td>0.778<span class="pm"> ± 0.052</span></td><td>0.736<span class="pm"> ± 0.050</span></td><td>0.727<span class="pm"> ± 0.057</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hub only · 100 users</span></th><td>0.796<span class="pm"> ± 0.056</span></td><td>0.804<span class="pm"> ± 0.050</span></td><td>0.861<span class="pm"> ± 0.044</span></td><td>0.743<span class="pm"> ± 0.059</span></td><td>0.746<span class="pm"> ± 0.052</span></td><td>0.694<span class="pm"> ± 0.061</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.373<span class="pm"> ± 0.020</span></td><td>0.385<span class="pm"> ± 0.022</span></td><td>0.364<span class="pm"> ± 0.021</span></td><td>0.445<span class="pm"> ± 0.024</span></td><td>0.421<span class="pm"> ± 0.023</span></td><td>0.403<span class="pm"> ± 0.023</span></td></tr>
+<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default</th><td>0.534<span class="pm"> ± 0.022</span></td><td>0.422<span class="pm"> ± 0.022</span></td><td>0.496<span class="pm"> ± 0.023</span></td><td>0.653<span class="pm"> ± 0.023</span></td><td>0.620<span class="pm"> ± 0.023</span></td><td>0.645<span class="pm"> ± 0.023</span></td></tr>
 <tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.407</td><td>0.407</td><td>0.406</td><td>0.407</td><td>0.407</td><td>0.407</td></tr>
+<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.373<span class="pm"> ± 0.020</span></td><td>0.385<span class="pm"> ± 0.022</span></td><td>0.364<span class="pm"> ± 0.021</span></td><td>0.445<span class="pm"> ± 0.024</span></td><td>0.421<span class="pm"> ± 0.023</span></td><td>0.403<span class="pm"> ± 0.023</span></td></tr>
 </tbody></table></div>
-<div class="refcards only-phone"><p class="cap">MRR, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.534<span class="pm"> ± 0.022</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.753<span class="pm"> ± 0.020</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.772<span class="pm"> ± 0.019</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.691<span class="pm"> ± 0.018</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.782<span class="pm"> ± 0.054</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.796<span class="pm"> ± 0.056</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.373<span class="pm"> ± 0.020</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd></dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.422<span class="pm"> ± 0.022</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.686<span class="pm"> ± 0.021</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.789<span class="pm"> ± 0.019</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.700<span class="pm"> ± 0.018</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.811<span class="pm"> ± 0.053</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.804<span class="pm"> ± 0.050</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.385<span class="pm"> ± 0.022</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd></dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.496<span class="pm"> ± 0.023</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.726<span class="pm"> ± 0.021</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.815<span class="pm"> ± 0.018</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.734<span class="pm"> ± 0.017</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.917<span class="pm"> ± 0.033</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.861<span class="pm"> ± 0.044</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.364<span class="pm"> ± 0.021</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.406</dd></dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.653<span class="pm"> ± 0.023</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.781<span class="pm"> ± 0.020</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.728<span class="pm"> ± 0.020</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.507<span class="pm"> ± 0.016</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.778<span class="pm"> ± 0.052</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.743<span class="pm"> ± 0.059</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.445<span class="pm"> ± 0.024</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd></dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.620<span class="pm"> ± 0.023</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.727<span class="pm"> ± 0.021</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.725<span class="pm"> ± 0.021</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.550<span class="pm"> ± 0.017</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.736<span class="pm"> ± 0.050</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.746<span class="pm"> ± 0.052</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.421<span class="pm"> ± 0.023</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd></dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.645<span class="pm"> ± 0.023</span></dd><dt><i class="mk mk-int" aria-hidden="true"></i>ALS, alpha 40</dt><dd>0.781<span class="pm"> ± 0.019</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.739<span class="pm"> ± 0.020</span></dd><dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.513<span class="pm"> ± 0.018</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (with reviews)</dt><dd>0.727<span class="pm"> ± 0.057</span></dd><dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna (Hub only)</dt><dd>0.694<span class="pm"> ± 0.061</span></dd><dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.403<span class="pm"> ± 0.023</span></dd><dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd></dl></section></div>
+<div class="refcards only-phone"><p class="cap">MRR, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.796<span class="pm"> ± 0.056</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.782<span class="pm"> ± 0.054</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.772<span class="pm"> ± 0.019</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.769<span class="pm"> ± 0.020</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.691<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.534<span class="pm"> ± 0.022</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.373<span class="pm"> ± 0.020</span></dd>
+</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.811<span class="pm"> ± 0.053</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.804<span class="pm"> ± 0.050</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.789<span class="pm"> ± 0.019</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.771<span class="pm"> ± 0.019</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.700<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.422<span class="pm"> ± 0.022</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.385<span class="pm"> ± 0.022</span></dd>
+</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.917<span class="pm"> ± 0.033</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.861<span class="pm"> ± 0.044</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.815<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.748<span class="pm"> ± 0.021</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.734<span class="pm"> ± 0.017</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.496<span class="pm"> ± 0.023</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.406</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.364<span class="pm"> ± 0.021</span></dd>
+</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.838<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.778<span class="pm"> ± 0.052</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.743<span class="pm"> ± 0.059</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.728<span class="pm"> ± 0.020</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.653<span class="pm"> ± 0.023</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.507<span class="pm"> ± 0.016</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.445<span class="pm"> ± 0.024</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd>
+</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.779<span class="pm"> ± 0.020</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.746<span class="pm"> ± 0.052</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.736<span class="pm"> ± 0.050</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.725<span class="pm"> ± 0.021</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.620<span class="pm"> ± 0.023</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.550<span class="pm"> ± 0.017</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.421<span class="pm"> ± 0.023</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd>
+</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned</dt><dd>0.829<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP</dt><dd>0.739<span class="pm"> ± 0.020</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.727<span class="pm"> ± 0.057</span></dd>
+<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.694<span class="pm"> ± 0.061</span></dd>
+<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default</dt><dd>0.645<span class="pm"> ± 0.023</span></dd>
+<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap</dt><dd>0.513<span class="pm"> ± 0.018</span></dd>
+<dt><i class="mk" aria-hidden="true"></i>Random</dt><dd>0.407</dd>
+<dt><i class="mk" aria-hidden="true"></i>Popularity</dt><dd>0.403<span class="pm"> ± 0.023</span></dd>
+</dl></section></div>
 <!-- generated:ref-mrr:end -->
         </div>
         </div>
       </div>
-      <p class="source">Test-user means ± 95% confidence interval half-width. Both ALS rows use fixed settings. See <a href="https://huggingface.co/datasets/acruz/preferences-as-text/blob/main/BASELINES.md" target="_blank" rel="noopener">tuned ALS results</a>.</p>
-      <p class="source">Both GPT-6 Luna rows use the same 100 test users per dataset. “With reviews” uses catalogue descriptions and up to five community reviews. “Hub only” uses tags and catalogue terms. The tags draw on reviews, but the model sees no review text. All other methods use the full test split.</p>
-      <details class="matched">
-        <summary>Compare all methods on the same 100 users per dataset</summary>
-        <table class="ref">
-          <caption>Mean across six datasets</caption>
-          <thead><tr><th scope="col">Method</th><th scope="col">NDCG@10</th><th scope="col">AUC</th><th scope="col">MRR</th></tr></thead>
-          <tbody>
-<tr><th scope="row">ALS, default</th><td>0.3350</td><td>0.6212</td><td>0.5826</td></tr>
-<tr><th scope="row">ALS, alpha 40</th><td>0.4785</td><td>0.7312</td><td>0.7625</td></tr>
-<tr><th scope="row">Categorical MLP</th><td>0.5250</td><td>0.7765</td><td>0.7654</td></tr>
-<tr><th scope="row">Tag overlap</th><td>0.3194</td><td>0.5585</td><td>0.6168</td></tr>
-<tr><th scope="row">Luna with reviews</th><td>0.5213</td><td>0.7623</td><td>0.7918</td></tr>
-<tr><th scope="row">Luna Hub only</th><td>0.5119</td><td>0.7542</td><td>0.7738</td></tr>
-<tr><th scope="row">Popularity</th><td>0.2096</td><td>0.5025</td><td>0.4122</td></tr>
-<tr><th scope="row">Random</th><td>0.1999</td><td>0.5000</td><td>0.4066</td></tr>
-          </tbody>
-        </table>
-      </details>
+      <p class="source">Mean score ± half the 95% confidence interval. All methods except GPT-6 Luna use the full test set (about 1,000 users per dataset).</p>
+      <p class="source">To limit inference costs, both Luna runs use the same random sample of 100 test users per dataset (about 10%), giving wider intervals.</p>
+      <p class="source">The community review run uses catalogue descriptions and up to five reviews per item. The Hugging Face run uses tags and catalogue terms. Reviews inform the tags, but the prompt contains no review text.</p>
+      <p class="source">Tuned ALS uses <a href="https://huggingface.co/datasets/acruz/preferences-as-text/blob/main/BASELINES.md#interactions" target="_blank" rel="noopener">hyperparameters selected per dataset</a> on the paper’s validation users.</p>
     </div>
   </div>
  </div>
@@ -510,6 +658,57 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
     mt.insertBefore(list,mt.firstChild);
     mt.classList.add("mt-on");
     pick(start,false);
+  });
+
+  /* Each metric starts in descending order by Movies & TV. */
+  function sortButton(label,change){
+    var button=D.createElement("button"),arrow=D.createElement("span");
+    button.type="button";button.className="sort";
+    arrow.className="arrow";arrow.setAttribute("aria-hidden","true");
+    button.append(label,arrow);
+    button.addEventListener("click",change);
+    return button;
+  }
+  function indicate(button,direction){
+    button.lastChild.textContent=direction==="descending"?"↓":direction==="ascending"?"↑":"↕";
+    button.title=direction==="descending"?"Sort lowest first":"Sort highest first";
+    button.setAttribute("aria-label",button.firstChild.textContent.trim()+", "+button.title.toLowerCase());
+  }
+  each("#ref-metrics table",function(table){
+    var body=table.tBodies[0],rows=Array.from(body.rows);
+    var headers=Array.from(table.tHead.rows[0].cells).slice(1);
+    headers.forEach(function(th,i){
+      var button=sortButton(th.firstElementChild,function(){
+        var desc=th.getAttribute("aria-sort")!=="descending";
+        headers.forEach(function(h){
+          h.removeAttribute("aria-sort");
+          indicate(h.firstElementChild,null);
+        });
+        th.setAttribute("aria-sort",desc?"descending":"ascending");
+        indicate(button,th.getAttribute("aria-sort"));
+        function score(row){
+          var cell=row.cells[i+1];
+          return parseFloat(cell.dataset.score || cell.textContent);
+        }
+        rows.sort(function(a,b){return desc?score(b)-score(a):score(a)-score(b)});
+        body.append(...rows);
+      });
+      th.appendChild(button);
+      if(i===0)th.setAttribute("aria-sort","descending");
+      indicate(button,th.getAttribute("aria-sort"));
+    });
+  });
+  /* On phones each dataset has its own ranked list. Keep labels and scores paired. */
+  each("#ref-metrics .refcards section",function(section){
+    var heading=section.querySelector("h4"),list=section.querySelector("dl"),desc=true;
+    var pairs=Array.from(list.querySelectorAll("dt"),function(dt){return [dt,dt.nextElementSibling]});
+    var button=sortButton(heading.firstChild,function(){
+      desc=!desc;
+      pairs.reverse().forEach(function(pair){list.append(...pair)});
+      indicate(button,desc?"descending":"ascending");
+    });
+    heading.prepend(button);
+    indicate(button,"descending");
   });
 
   /* Copy: a quiet text control in each code block's bar */
