@@ -243,7 +243,12 @@
      }
     }
    },
-   "cost": null
+   "cost": {
+    "run_usd": 5.27,
+    "n_scored": 29978,
+    "per_million_usd": 175.7956,
+    "benchmark_usd": 52.2876
+   }
   },
   {
    "key": "clicks_1m",

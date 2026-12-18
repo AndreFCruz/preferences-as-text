@@ -46,7 +46,7 @@
       "subtitle": "Zero-shot, reads the written profile",
       "description": "Reads the user's profile and an item description, then scores the match. No training.",
       "footnote": "GPT-6 Luna ran on a 10% subsample of the test set, hence the wider confidence interval.",
-      "cost_usd": null
+      "cost_usd": 5.27
     },
     {
       "key": "clicks_1m",
