@@ -49,33 +49,18 @@
       "cost_usd": null
     },
     {
-      "key": "als_tuned",
-      "name": "Clicks (tuned CF)",
+      "key": "clicks_1m",
+      "name": "1M Clicks (CF)",
       "kind": "baseline",
       "glyph": "clicks",
       "subtitle": "Collaborative filtering",
       "description": "Collaborative filtering: recommends what people with similar clicks chose. It reads no text.",
       "details": [
         ["Model", "Alternating least squares (ALS)"],
-        ["Trained on", "All pool clicks, 2.3M to 12.3M per dataset"],
+        ["Trained on", "About 1M pool clicks per dataset"],
         ["Tuning", "154 configurations per dataset, at 1M clicks, on validation users"],
         ["Best settings", "Amazon: 25 or 50 factors, α = 1,000. Goodreads: 250 factors, α = 100"]
-      ],
-      "n_users": [990, 995, 985, 997, 986, 999],
-      "scores": {
-        "ndcg@10": {
-          "mean": [0.5193, 0.5098, 0.5002, 0.5513, 0.5163, 0.5649],
-          "half_width": [0.013, 0.013, 0.014, 0.013, 0.013, 0.014]
-        },
-        "auc": {
-          "mean": [0.769, 0.748, 0.743, 0.755, 0.738025, 0.759],
-          "half_width": [0.008, 0.008, 0.009, 0.008, 0.009, 0.009]
-        },
-        "mrr": {
-          "mean": [0.769, 0.771, 0.748, 0.838, 0.779, 0.829],
-          "half_width": [0.02, 0.019, 0.021, 0.018, 0.02, 0.018]
-        }
-      }
+      ]
     },
     {
       "key": "categorical_mlp",

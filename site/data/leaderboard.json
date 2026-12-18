@@ -246,8 +246,8 @@
    "cost": null
   },
   {
-   "key": "als_tuned",
-   "name": "Clicks (tuned CF)",
+   "key": "clicks_1m",
+   "name": "1M Clicks (CF)",
    "subtitle": "Collaborative filtering",
    "kind": "baseline",
    "glyph": "clicks",
@@ -259,7 +259,7 @@
     ],
     [
      "Trained on",
-     "All pool clicks, 2.3M to 12.3M per dataset"
+     "About 1M pool clicks per dataset"
     ],
     [
      "Tuning",
@@ -281,159 +281,159 @@
    "scores": {
     "ndcg10": {
      "overall": {
-      "mean": 0.526967,
+      "mean": 0.46823,
       "ci95": [
-       0.52152,
-       0.532414
+       0.462815,
+       0.473645
       ]
      },
      "datasets": {
       "amazon_movies_tv": {
-       "mean": 0.5193,
+       "mean": 0.445619,
        "ci95": [
-        0.5063,
-        0.5323
+        0.433106,
+        0.458131
        ]
       },
       "amazon_toys_games": {
-       "mean": 0.5098,
+       "mean": 0.397484,
        "ci95": [
-        0.4968,
-        0.5228
+        0.384785,
+        0.410183
        ]
       },
       "amazon_digital_music": {
-       "mean": 0.5002,
+       "mean": 0.423815,
        "ci95": [
-        0.4862,
-        0.5142
+        0.409595,
+        0.438035
        ]
       },
       "goodreads_fantasy_paranormal": {
-       "mean": 0.5513,
+       "mean": 0.519972,
        "ci95": [
-        0.5383,
-        0.5643
+        0.506947,
+        0.532997
        ]
       },
       "goodreads_history_biography": {
-       "mean": 0.5163,
+       "mean": 0.48385,
        "ci95": [
-        0.5033,
-        0.5293
+        0.470461,
+        0.49724
        ]
       },
       "goodreads_mystery_thriller_crime": {
-       "mean": 0.5649,
+       "mean": 0.538641,
        "ci95": [
-        0.5509,
-        0.5789
+        0.524985,
+        0.552298
        ]
       }
      }
     },
     "auc": {
      "overall": {
-      "mean": 0.752004,
+      "mean": 0.69993,
       "ci95": [
-       0.748528,
-       0.75548
+       0.696444,
+       0.703416
       ]
      },
      "datasets": {
       "amazon_movies_tv": {
-       "mean": 0.769,
+       "mean": 0.701274,
        "ci95": [
-        0.761,
-        0.777
+        0.692762,
+        0.709786
        ]
       },
       "amazon_toys_games": {
-       "mean": 0.748,
+       "mean": 0.643243,
        "ci95": [
-        0.74,
-        0.756
+        0.634948,
+        0.651537
        ]
       },
       "amazon_digital_music": {
-       "mean": 0.743,
+       "mean": 0.673212,
        "ci95": [
-        0.734,
-        0.752
+        0.664306,
+        0.682118
        ]
       },
       "goodreads_fantasy_paranormal": {
-       "mean": 0.755,
+       "mean": 0.732092,
        "ci95": [
-        0.747,
-        0.763
+        0.723752,
+        0.740432
        ]
       },
       "goodreads_history_biography": {
-       "mean": 0.738025,
+       "mean": 0.715175,
        "ci95": [
-        0.729025,
-        0.747025
+        0.706751,
+        0.723599
        ]
       },
       "goodreads_mystery_thriller_crime": {
-       "mean": 0.759,
+       "mean": 0.734586,
        "ci95": [
-        0.75,
-        0.768
+        0.725846,
+        0.743326
        ]
       }
      }
     },
     "mrr": {
      "overall": {
-      "mean": 0.789,
+      "mean": 0.739166,
       "ci95": [
-       0.781094,
-       0.796906
+       0.730784,
+       0.747548
       ]
      },
      "datasets": {
       "amazon_movies_tv": {
-       "mean": 0.769,
+       "mean": 0.70359,
        "ci95": [
-        0.749,
-        0.789
+        0.682743,
+        0.724437
        ]
       },
       "amazon_toys_games": {
-       "mean": 0.771,
+       "mean": 0.669253,
        "ci95": [
-        0.752,
-        0.79
+        0.64728,
+        0.691226
        ]
       },
       "amazon_digital_music": {
-       "mean": 0.748,
+       "mean": 0.680981,
        "ci95": [
-        0.727,
-        0.769
+        0.658859,
+        0.703104
        ]
       },
       "goodreads_fantasy_paranormal": {
-       "mean": 0.838,
+       "mean": 0.82057,
        "ci95": [
-        0.82,
-        0.856
+        0.802015,
+        0.839125
        ]
       },
       "goodreads_history_biography": {
-       "mean": 0.779,
+       "mean": 0.746977,
        "ci95": [
-        0.759,
-        0.799
+        0.726451,
+        0.767502
        ]
       },
       "goodreads_mystery_thriller_crime": {
-       "mean": 0.829,
+       "mean": 0.813628,
        "ci95": [
-        0.811,
-        0.847
+        0.794737,
+        0.832519
        ]
       }
      }

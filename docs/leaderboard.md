@@ -37,7 +37,8 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
 - [ ] **Logo.** A maker missing from `logos.js` gets a badge with its first letter. Add its logo and colour there.
 - [ ] **Footnotes.** Remove a model's `footnote` when its full run replaces a subsample, as for GPT-6 Luna.
 - [ ] **Rank correlation.** Read the sentence again. It covers every row, baselines included, and is coarse with few rows.
-- [ ] **Baseline text.** If a baseline is refitted, update its `description` and `details`. Tuned CF is not in `reference_results.json`, so its scores are typed in the methods file.
+- [ ] **Baseline text.** If a baseline is refitted, update its `description` and `details`.
+- [ ] **1M Clicks (CF).** Its scores are the `clicks_1m` entry of `reference_results.json`. Versions of that file without the entry stop the build with "No results for 'clicks_1m'". In that case, pass the results as one more `--results` file. To get them, run `python examples/interactions_als.py --max-interactions 1000000 --seed 0 --out clicks_1m.json` in a [full local copy](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/LINKING.md#rebuild-the-full-benchmark) of the benchmark, then move each dataset's `metrics` to `results` in the schema above.
 - [ ] **Datasets.** If the test set changes, update `test_pairs` in the methods file, and the dataset table and the line above it in `benchmark.html`.
 - [ ] **Hugging Face.** Keep `reference_results.json`, `BASELINES.md` and the dataset card in line with the page.
 - [ ] **Layout.** Look at the chart on a phone and in dark mode, especially with long model names.
