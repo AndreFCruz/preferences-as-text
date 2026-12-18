@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/paperfigs.css">
 <link rel="preload" href="fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/how-it-works.css">
 <style>
 /* braid separators, section rail, reading-progress line: as on index.html */
 :root{--int-on:#5fbdb7;--cat-on:#f0b040;--txt-on:#e2726c;--rail-tick:rgba(20,32,45,.36);--rail-cur:var(--ink);--rail-ink:var(--ink2);--rail-chip:var(--panel);--rail-chip-line:var(--line)}
@@ -175,43 +176,6 @@ table.ref td b{font-weight:500}
 .band.navy{background:var(--navy);color:var(--navy-ink2);border-top-color:var(--navy)}
 .band.navy + .band{border-top-color:transparent}
 .navy .gutter .band-label{color:var(--navy-ink)}
-.flow{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(0,.95fr);gap:44px}
-.fstep{position:relative;min-width:0;padding:18px 18px 20px;background:var(--navy-panel);border:1px solid var(--navy-line);border-top:4px solid var(--fc);border-radius:var(--r)}
-.fstep:nth-child(1){--fc:var(--txt-on)}.fstep:nth-child(2){--fc:var(--cat-on)}.fstep:nth-child(3){--fc:var(--int-on)}
-.fstep + .fstep::before{content:"";position:absolute;left:-33px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--navy-ink3);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
-.flow{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10h15M11 4l6 6-6 6'/%3E%3C/svg%3E")}
-.fstep h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.08rem;font-weight:600;line-height:1.25;color:var(--navy-ink)}
-.fstep h3 svg,
-.fquote{margin:0;font-size:1.1rem;line-height:1.6;color:var(--navy-ink)}
-.fquote p{margin:0 0 .75rem}
-.fquote p:last-child{margin:0}
-.fbooks,.franks{list-style:none;margin:0;padding:0;font-size:.84rem;line-height:1.3}
-.fbooks{display:flex;flex-wrap:wrap;gap:6px}
-.fbooks li{padding:5px 9px 5px 10px;border:1px solid var(--navy-line);border-left:3px solid var(--cat-on);border-radius:2px;background:rgba(255,255,255,.05);color:var(--navy-ink);transition:opacity .4s}
-.fbooks li.gone{opacity:.35}
-.franks{counter-reset:fr}
-.franks li{counter-increment:fr;display:flex;align-items:center;gap:10px;min-height:30px;padding:4px 0;border-bottom:1px solid var(--navy-line);color:var(--navy-ink3)}
-.franks li::before{content:counter(fr);flex:none;width:1.3em;text-align:right;color:var(--navy-ink3);font-variant-numeric:tabular-nums}
-.franks li>span:first-child{flex:1;min-width:0}
-.franks .hit{color:var(--navy-ink);font-weight:500}
-.franks i{flex:none;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;font:600 12px/1 Arial,sans-serif;color:#14202d}
-.franks .hit i{background:#7ddbaf}
-.fscore{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;margin:14px 0 0;font-size:.86rem;line-height:1.4;color:var(--navy-ink2)}
-.fscore b{display:block;font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;color:var(--navy-ink)}
-
-
-
-@media (max-width:1040px){ .flow{gap:34px} .fstep + .fstep::before{left:-27px}  }
-@media (max-width:900px){
-  .flow{grid-template-columns:minmax(0,1fr);gap:36px}
-  .fstep + .fstep::before{left:50%;top:-31px;margin:0 0 0 -10px;transform:rotate(90deg)}
-}
-@media (max-width:480px){ .fbooks{font-size:.78rem} }
-
-/* closed sections under the snippet */
-
-
-
 
 .dblock{margin-top:34px;scroll-margin-top:16px}
 .dblock h3{margin:0 0 10px;font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
@@ -256,7 +220,6 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
 .dblock .tablewrap{padding:0;background:none;border:0}
 .lb-datasets .lb-m{background:var(--bg)}
 @media (max-width:820px){ .masthead.sub{padding-top:26px} .masthead.sub .lede{font-size:1rem} .lb-datasets .lb-m{background:var(--bg)!important} .dblock .tablewrap{padding:0} }
-.fstep h3 svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--fc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--fc)}
 @media (max-width:820px){ .lb-overall .pm{display:none} .dblock table.reps tbody th{white-space:nowrap} .mk{margin-right:5px} }
 .nbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;list-style:none;margin:0;padding:0}
 .nbs a{display:block;height:100%;padding:12px 0 14px;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none}
@@ -314,52 +277,12 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
   <div class="tri" style="--rows:1">
     <div class="gutter"><h2 class="band-label" id="h-how">How it works</h2></div>
     <div class="wide r1">
-      <div class="flow">
-       <section class="fstep">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4.2 3.6-6.3 7.5-6.3s6.9 2.1 7.5 6.3"/></svg><span>A user’s written profile</span></h3>
-        <div class="fquote"><p>“I love middle-grade and children&#x27;s fantasy—books with genies, witches, pirate quests, secret libraries, and folklore-tinged magic.”</p><p>“I prefer character-driven stories with likable, flawed protagonists …”</p><p>“… cliffhanger installments that feel like half-meals frustrate me …”</p></div>
-       </section>
-       <section class="fstep">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h4v15H4zM8 4.5h4v15H8zM13.2 5.6l3.9-1 3.9 14.5-3.9 1z"/><path d="M4 8h4M8 16h4"/></svg><span>Books to rank, shuffled</span></h3>
-        <ul class="fbooks">
-          <li data-book="13">The Darkest Minds</li>
-          <li data-book="2">Circus Mirandus</li>
-          <li data-book="18">The Awakening</li>
-          <li data-book="7">Airborn</li>
-          <li data-book="11">The Isle of the Lost</li>
-          <li data-book="4">Firefly Hollow</li>
-          <li data-book="20">A Feast for Crows</li>
-          <li data-book="9">Ratscalibur</li>
-          <li data-book="1">The Girl Who Drank the Moon</li>
-          <li data-book="15">Dragon&#x27;s Ring</li>
-          <li data-book="6">The Last Child of Hamelin</li>
-          <li data-book="17">An Ember in the Ashes</li>
-          <li data-book="3">Serafina and the Twisted Staff</li>
-          <li data-book="12">Boys of Blur</li>
-          <li data-book="19">New Moon</li>
-          <li data-book="8">Hollow City</li>
-          <li data-book="5">The Snow Child</li>
-          <li data-book="14">The Bone Witch</li>
-          <li data-book="10">Bliss</li>
-          <li data-book="16">Arabella of Mars</li>
-        </ul>
-       </section>
-       <section class="fstep">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.8L6.8 3.3M15.5 5.8l1.7-2.5"/><rect x="4.5" y="5.8" width="15" height="11" rx="2.8"/><circle cx="9" cy="10.2" r="1.15" fill="currentColor"/><circle cx="15" cy="10.2" r="1.15" fill="currentColor"/><path d="M9 13.2q3 2.3 6 0"/><path d="M7.5 20.7v-.9q0-1.5 1.5-1.5h6q1.5 0 1.5 1.5v.9"/></svg><span>The model’s top 10</span></h3>
-        <ol class="franks">
-          <li data-book="1" class="hit"><span>The Girl Who Drank the Moon</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="2" class="hit"><span>Circus Mirandus</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="3" class="hit"><span>Serafina and the Twisted Staff</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="4" class="hit"><span>Firefly Hollow</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="5" class="miss"><span>The Snow Child</span><i aria-hidden="true"></i></li>
-          <li data-book="6" class="hit"><span>The Last Child of Hamelin</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="7" class="hit"><span>Airborn</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="8" class="miss"><span>Hollow City</span><i aria-hidden="true"></i></li>
-          <li data-book="9" class="hit"><span>Ratscalibur</span><i aria-hidden="true">✓</i><span class="sr">, real pick</span></li>
-          <li data-book="10" class="miss"><span>Bliss</span><i aria-hidden="true"></i></li>
-        </ol>
-        <p class="fscore"><span><b>7/10</b>real picks</span><span><b>0.78</b>NDCG@10: more for real picks near the top</span></p>
-       </section>
+      <div data-how-it-works>
+        <div class="hiw-fallback">
+          <p>When a reader rates a book, its ID goes into their interaction history. An LLM summarizes their past reviews as a text profile and a set of tags.</p>
+          <p>In this example, we mix ten books the reader picked with 40 randomly sampled books. An LLM scores each book description separately against the reader’s profile and recommends the top ten.</p>
+          <p>We compare the recommendations with the books the reader actually chose.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -411,6 +334,7 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
 <script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
 <script src="js/leaderboard.js"></script>
+<script src="js/how-it-works.js"></script>
 <script>
 (function(){
   var D=document,W=window,root=D.documentElement;
@@ -421,27 +345,6 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
   /* links to a closed section open it */
   function openHash(){var d=location.hash.length>1?D.getElementById(location.hash.slice(1)):null;if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
   W.addEventListener("hashchange",openHash);openHash();
-
-  /* the example: books travel from the shuffled pile to their place in the ranking, once */
-  var flow=D.querySelector(".flow"),ranks=flow.querySelector(".franks");
-  if(W.IntersectionObserver&&ranks.animate&&!RM.matches){
-    var rows=[].slice.call(ranks.children),score=flow.querySelector(".fscore");
-    rows.concat(score).forEach(function(r){r.style.visibility="hidden"});
-    new IntersectionObserver(function(es,io){
-      if(!es.some(function(e){return e.isIntersecting}))return;
-      io.disconnect();
-      rows.forEach(function(r,i){
-        var book=flow.querySelector('.fbooks [data-book="'+r.dataset.book+'"]'),a=book.getBoundingClientRect(),b=r.getBoundingClientRect(),t=250+i*170;
-        r.style.visibility="";
-        r.animate([{transform:"translate("+(a.left-b.left)+"px,"+(a.top-b.top)+"px)",opacity:0},{opacity:1,offset:.2},{transform:"none",opacity:1}],{duration:800,delay:t,easing:"cubic-bezier(.5,0,.2,1)",fill:"backwards"});
-        var mark=r.querySelector("i");
-        if(mark)mark.animate([{transform:"scale(0)"},{transform:"scale(1.25)",offset:.7},{transform:"none"}],{duration:320,delay:2850+i*70,fill:"backwards"});
-        setTimeout(function(){book.classList.add("gone")},t);
-      });
-      score.style.visibility="";
-      score.animate([{opacity:0},{opacity:1}],{duration:400,delay:3600,fill:"backwards"});
-    },{threshold:.35}).observe(ranks);
-  }
 
   /* braids draw themselves in once, when they come into view */
   if(W.IntersectionObserver&&!RM.matches){

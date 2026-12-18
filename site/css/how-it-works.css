@@ -1,0 +1,52 @@
+/* A self-contained illustration for a navy section on either page. */
+[data-how-it-works] {
+  --paper:#f3f3ef;
+  --pen:#14202d;
+  --muted:#c0cbd5;
+  --rule-on:#425365;
+  color:var(--paper);
+  text-align:center;
+}
+.hiw-fallback {max-width:42rem;margin:0 auto;text-wrap:pretty}
+.hiw-fallback p {margin:0 0 .75em}
+.hiw-ready .hiw-fallback {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.hiw-stage {display:block;width:100%;margin:auto}
+.hiw-ink {fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hiw-controls {
+  display:flex;gap:14px;align-items:center;margin:26px auto 0;
+  max-width:38rem;
+}
+.hiw-controls button {
+  appearance:none;border:0;background:none;color:var(--muted);padding:0;
+  font:500 .92rem/1.2 var(--sans);cursor:pointer;height:44px;
+}
+.hiw-controls button:focus-visible {outline:2px solid var(--paper);outline-offset:3px}
+.hiw-controls button:hover,.hiw-controls [aria-pressed=true] {color:var(--paper)}
+.hiw-controls .hiw-play {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--muted);color:var(--paper);margin-right:5px;
+}
+.hiw-controls .hiw-play:hover {background:var(--paper);color:var(--pen)}
+.hiw-play svg {width:20px;height:20px;fill:currentColor}
+.hiw-replay svg {stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hiw-chapter {flex:1;position:relative}
+.hiw-chapter::before,.hiw-chapter::after {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+  border-radius:2px;background:var(--rule-on);
+}
+.hiw-chapter::after {background:var(--paper);transform:scaleX(var(--played));transform-origin:left}
+.hiw-chapter:hover::before {background:var(--muted)}
+.hiw-small .hiw-stage {max-width:390px}
+.hiw-small .hiw-controls {max-width:400px;margin-top:12px;gap:8px}
+.hiw-small .hiw-controls button {font-size:.84rem}
+.hiw-small .hiw-controls .hiw-play {margin-right:0;width:36px;height:36px}
+@media(max-width:390px) {
+  .hiw-small .hiw-controls {gap:5px}
+  .hiw-small .hiw-controls button {font-size:.8rem}
+}
+@media print {
+  .hiw {display:none}
+  .hiw-ready .hiw-fallback {position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+}
