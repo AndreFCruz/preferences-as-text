@@ -2202,10 +2202,10 @@
       var rows = m.kind === 'llm' && W.ModelLogos ? [['Developer', esc(W.ModelLogos.maker(m.maker).name)]] : [];
       rows = rows.concat(D.metrics.map(function (k) { var s = m.scores[k.key].overall; return [k.label, '<b>' + fmtV(s.mean) + '</b>' + lbPm(s)]; }));
       rows.push(['Test users', (few < most ? few + ' to ' : '') + most + ' per dataset']);
-      if (m.cost) rows.push(['Cost', usd(m.cost.per_million_usd) + ' per 1M recommendations']);
+      if (m.cost) rows.push(['Cost', 'About ' + usd(m.cost.per_million_usd) + ' per 1M recommendations']);
       (m.details || []).forEach(function (d) { rows.push([d[0], esc(d[1])]); });
       return '<div class="pf-lbcard"><div class="pf-th"><svg viewBox="0 0 24 24" aria-hidden="true">' + lbIcon(m, true) + '</svg>' + esc(m.name) + '</div><p>' + esc(m.description) + '</p>' +
-        tipHTML({ title: '', rows: rows, note: m.footnote }).replace(/^<div class="pf-th"><\/div>/, '') + '</div>';
+        tipHTML({ title: '', rows: rows, note: [m.cost_note, m.footnote].filter(Boolean).join(' ') }).replace(/^<div class="pf-th"><\/div>/, '') + '</div>';
     },
     draw: function (F, C, svg) {
       var D = F.data, cp = !!F.o.compact, W_ = C.W, key = 'ndcg10', narrow = W_ < 620;
@@ -2257,7 +2257,7 @@
           fx: function (o) { S('path', { d: bar, fill: 'none', stroke: 'var(--pf-ink)', 'stroke-width': 1.5 }, o); },
           tip: function () { return RENDER.leaderboard.card(D, m); } });
       });
-      F.stage.setAttribute('aria-label', 'Bar chart of mean NDCG@10 over six datasets. ' + L.map(function (m) { var by = W.ModelLogos && W.ModelLogos.label(m); return m.name + (by ? ' by ' + by : '') + ' ' + fmtV(m.scores[key].overall.mean); }).join(', ') + '. Use the arrow keys for details.');
+      F.stage.setAttribute('aria-label', 'Bar chart of mean NDCG@10 over six datasets. ' + L.map(function (m) { var by = W.ModelLogos && W.ModelLogos.label(m); return m.name + (by ? ' by ' + by : '') + (m.subsample ? ', on part of the test users,' : '') + ' ' + fmtV(m.scores[key].overall.mean); }).join(', ') + '. Use the arrow keys for details.');
       return { h: bottom };
     }
   };

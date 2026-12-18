@@ -247,8 +247,8 @@
    "cost": {
     "run_usd": 5.27,
     "n_scored": 29978,
-    "per_million_usd": 175.7956,
-    "benchmark_usd": 52.2876
+    "per_million_usd": 175.6573,
+    "benchmark_usd": 52.2464
    },
    "subsample": true
   },
@@ -266,7 +266,7 @@
     ],
     [
      "Reasoning",
-     "High effort, the default"
+     "High effort"
     ],
     [
      "Reply limit",
@@ -277,7 +277,7 @@
      "216 of 297,434 pairs"
     ]
    ],
-   "cost_note": "Peak price: $0.44 per 1M input and $1.32 per 1M output tokens. The last one before DeepSeek retired this model in September 2026.",
+   "cost_note": "Last peak price: $0.44 per 1M input and $1.32 per 1M output tokens. DeepSeek retired this model in September 2026.",
    "n_users": [
     990,
     995,
@@ -450,9 +450,9 @@
    "cost": {
     "run_usd": 1441.35,
     "n_scored": 297434,
-    "per_million_usd": 4845.949,
-    "benchmark_usd": 1441.35,
-    "off_peak_per_million_usd": 2422.9913
+    "per_million_usd": 4845.9572,
+    "benchmark_usd": 1441.3524,
+    "off_peak_per_million_usd": 2422.9786
    }
   },
   {
@@ -846,8 +846,8 @@
    "cost": {
     "run_usd": 3680.63,
     "n_scored": 297434,
-    "per_million_usd": 12374.6108,
-    "benchmark_usd": 3680.63
+    "per_million_usd": 12374.6169,
+    "benchmark_usd": 3680.6318
    }
   },
   {
@@ -1044,8 +1044,8 @@
    "cost": {
     "run_usd": 129.52,
     "n_scored": 297434,
-    "per_million_usd": 435.458,
-    "benchmark_usd": 129.52
+    "per_million_usd": 435.4729,
+    "benchmark_usd": 129.5245
    }
   },
   {
@@ -1242,8 +1242,8 @@
    "cost": {
     "run_usd": 1043.08,
     "n_scored": 297434,
-    "per_million_usd": 3506.9293,
-    "benchmark_usd": 1043.08
+    "per_million_usd": 3506.9319,
+    "benchmark_usd": 1043.0808
    }
   },
   {
@@ -1440,8 +1440,8 @@
    "cost": {
     "run_usd": 211.67,
     "n_scored": 297434,
-    "per_million_usd": 711.6537,
-    "benchmark_usd": 211.67
+    "per_million_usd": 711.6572,
+    "benchmark_usd": 211.671
    }
   },
   {

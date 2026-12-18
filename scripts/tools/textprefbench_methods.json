@@ -46,7 +46,7 @@
       "subtitle": "Zero-shot, reads the written profile",
       "description": "Reads the user's profile and an item description, then scores the match. No training.",
       "footnote": "GPT-6 Luna ran on 100 test users per dataset, not on the full test set, so its confidence interval is wider and it has no rank.",
-      "cost_usd": 5.27,
+      "cost_usd": 5.2658531,
       "cost_note": "List price: $0.10 per 1M input and $0.50 per 1M output tokens."
     },
     {
@@ -58,13 +58,13 @@
       "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
       "details": [
         ["Weights", "deepseek-ai/DeepSeek-V4-Flash-0731"],
-        ["Reasoning", "High effort, the default"],
+        ["Reasoning", "High effort"],
         ["Reply limit", "32,768 tokens, reached by 1.44% of replies"],
         ["No score", "216 of 297,434 pairs"]
       ],
-      "cost_usd": 1441.35,
-      "cost_off_peak_usd": 720.68,
-      "cost_note": "Peak price: $0.44 per 1M input and $1.32 per 1M output tokens. The last one before DeepSeek retired this model in September 2026."
+      "cost_usd": 1441.35242152,
+      "cost_off_peak_usd": 720.67621076,
+      "cost_note": "Last peak price: $0.44 per 1M input and $1.32 per 1M output tokens. DeepSeek retired this model in September 2026."
     },
     {
       "key": "text_nemotron-3.5-super-vl-120b",
@@ -94,7 +94,7 @@
         ["Reply limit", "16,384 tokens, reached by 0.07% of replies"],
         ["No score", "1 of 297,434 pairs"]
       ],
-      "cost_usd": 3680.63,
+      "cost_usd": 3680.6318,
       "cost_note": "List price: $0.40 per 1M input and $3.20 per 1M output tokens. Alibaba Cloud's price outside China."
     },
     {
@@ -109,7 +109,7 @@
         ["Reasoning", "High effort"],
         ["Reply limit", "16,384 tokens, reached by 0.33% of replies"]
       ],
-      "cost_usd": 129.52,
+      "cost_usd": 129.524454195,
       "cost_note": "List price: $0.105 per 1M input and $0.30 per 1M output tokens. Price of the preview."
     },
     {
@@ -124,7 +124,7 @@
         ["Reasoning", "Effort 0.9, the default"],
         ["Reply limit", "16,384 tokens"]
       ],
-      "cost_usd": 1043.08,
+      "cost_usd": 1043.08079422,
       "cost_note": "List price: $0.58 per 1M input and $1.44 per 1M output tokens. Sampling price on Tinker, the developer's platform."
     },
     {
@@ -139,7 +139,7 @@
         ["Reasoning", "High effort"],
         ["Reply limit", "16,384 tokens"]
       ],
-      "cost_usd": 211.67,
+      "cost_usd": 211.6710492,
       "cost_note": "List price: $0.15 per 1M input and $0.60 per 1M output tokens."
     },
     {

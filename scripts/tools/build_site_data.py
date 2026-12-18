@@ -10,7 +10,7 @@ benchmark's ``reference_results.json``. ``--results`` can be repeated; each take
 
     python scripts/tools/build_site_data.py --results reference_results.json --results new_model.json
 
-Set ``cost_usd`` to the cost of the run, as scored. The page shows the price per million recommendations, so runs
+Set ``cost_usd`` to the cost of the run, as scored and not rounded. The page shows the price per million recommendations, so runs
 on a subsample compare directly with full runs. Their scores do not: the page marks these rows and gives them no rank.
 Without ``--results`` the script uses the public reference results. ``--pack-only`` only repacks the figure data.
 """
@@ -96,7 +96,7 @@ def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
     scored = pairs_scored(entry, datasets)
     per_pair = method["cost_usd"] / scored
     out = {
-        "run_usd": method["cost_usd"],
+        "run_usd": round(method["cost_usd"], 2),
         "n_scored": scored,
         "per_million_usd": round(per_pair * 1_000_000, 4),
         "benchmark_usd": round(per_pair * full, 4),

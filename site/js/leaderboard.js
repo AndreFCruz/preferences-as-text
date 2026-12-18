@@ -42,9 +42,9 @@
   function costTip(m) {
     var c = m.cost, note = m.cost_note ? '<div class="pf-note">' + U.esc(m.cost_note) + '</div>' : '';
     if (!c) return note;
-    return '<b>' + U.usd(c.per_million_usd) + '</b> per 1M recommendations. ' +
+    return 'About <b>' + U.usd(c.per_million_usd) + '</b> per 1M recommendations. ' +
       (c.off_peak_per_million_usd ? '<br>Off-peak: <b>' + U.usd(c.off_peak_per_million_usd) + '</b>. ' : '') +
-      '<div class="pf-note">About ' + U.usd(c.benchmark_usd) + ' for the full benchmark. </div>' + note;
+      '<div class="pf-note">About ' + U.usd(c.benchmark_usd) + ' for the full benchmark' + (m.subsample ? ', extrapolated from ' + c.n_scored.toLocaleString('en') + ' pairs' : '') + '. </div>' + note;
   }
 
   function tabs(label, items, pick) {
@@ -68,7 +68,7 @@
     thead.textContent = '';
     var tr = el('tr', '', thead), r = el('th', 'lb-rank', tr);
     r.scope = 'col';
-    el('span', 'sr', r, 'Rank');
+    el('span', 'sr', r, 'Rank by overall NDCG@10');
     el('th', 'lb-m', tr, 'Model').scope = 'col';
     columns().forEach(function (c) {
       var th = el('th', 'lb-' + c.key, tr), b = el('button', 'sort', th);
@@ -83,7 +83,7 @@
         body();
       });
       if (c.key === 'cost') tipOn(b, function () {
-        return 'Cost of 1 million recommendations<div class="pf-note">One recommendation is one scored user–item pair. The full benchmark has ' + data.n_pairs.toLocaleString('en') + '.</div>';
+        return 'Estimated cost of 1 million recommendations<div class="pf-note">One recommendation is one scored user–item pair. The full benchmark has ' + data.n_pairs.toLocaleString('en') + '.</div>';
       });
     });
   }

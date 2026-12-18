@@ -36,6 +36,11 @@ def test_full_run_has_peak_and_off_peak_cost():
     }
 
 
+def test_costs_are_rounded_only_at_the_end():
+    cost = row({"n_pairs": {"a": 600, "b": 400}}, cost_usd=1.23456789, cost_off_peak_usd=0.61728394)["cost"]
+    assert (cost["run_usd"], cost["per_million_usd"], cost["off_peak_per_million_usd"]) == (1.23, 1234.5679, 617.2839)
+
+
 def test_subsample_is_marked_and_priced_per_scored_pair():
     out = row({"n_pairs": {"a": 60, "b": 40}}, cost_usd=2.0)
     assert out["subsample"] is True
