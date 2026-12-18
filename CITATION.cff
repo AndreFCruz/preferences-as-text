@@ -13,8 +13,8 @@ authors:
     given-names: "Jon"
   - family-names: "Abebe"
     given-names: "Rediet"
-repository-code: "https://github.com/AndreFCruz/preferences-as-text"
-url: "https://andrefcruz.github.io/preferences-as-text/"
+repository-code: "https://github.com/socialfoundations/preferences-as-text"
+url: "https://socialfoundations.github.io/preferences-as-text/"
 preferred-citation:
   type: article
   title: "A Description is Worth a Million Clicks"

@@ -1,10 +1,10 @@
 # Update the TextPrefBench leaderboard
 
-The [leaderboard](https://andrefcruz.github.io/preferences-as-text/benchmark.html) is built from data. A new model needs no HTML changes.
+The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchmark.html) is built from data. A new model needs no HTML changes.
 
 ## Add a model
 
-1. **Get its results** as JSON in the schema of the benchmark's [`reference_results.json`](https://huggingface.co/datasets/acruz/preferences-as-text/blob/main/reference_results.json), with `test` scores for all six datasets. If the run covers only part of the test set, include `settings.n_pairs`. The cost per recommendation is worked out from it.
+1. **Get its results** as JSON in the schema of the benchmark's [`reference_results.json`](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/reference_results.json), with `test` scores for all six datasets. If the run covers only part of the test set, include `settings.n_pairs`. The cost per recommendation is worked out from it.
 2. **Add an entry** to `methods` in [`textprefbench_methods.json`](../scripts/tools/textprefbench_methods.json). Use the same `key` as in the results file. One row per model.
 
    | Field | Value |

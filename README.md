@@ -1,6 +1,6 @@
 # A Description is Worth a Million Clicks
 
-[📄 Paper](https://ssrn.com/abstract=7733660) · [📊 Interactive figures](https://andrefcruz.github.io/preferences-as-text/) · [📦 Replication data](https://doi.org/10.5281/zenodo.25304576) · [🏆 TextPrefBench](https://andrefcruz.github.io/preferences-as-text/benchmark.html) · [🤗 Dataset](https://huggingface.co/datasets/acruz/preferences-as-text)
+[📄 Paper](https://ssrn.com/abstract=7733660) · [📊 Interactive figures](https://socialfoundations.github.io/preferences-as-text/) · [📦 Replication data](https://doi.org/10.5281/zenodo.25304576) · [🏆 TextPrefBench](https://socialfoundations.github.io/preferences-as-text/benchmark.html) · [🤗 Dataset](https://huggingface.co/datasets/acruz/TextPrefBench)
 
 This companion repository contains code to rerun the paper’s experiments and reproduce its tables and figures.
 
@@ -44,11 +44,11 @@ python notebooks/reproduce_paper.py --archive paper --output out-main --main
 | 4 | How often collaborative filtering beats the text model for a user | `fig4.pdf` |
 | 5 | Ensembles of text, tags and interactions | `fig5.pdf` and `fig5-wide.pdf` |
 
-Figs. 2 and 3 are diagrams in `paper/reference/paper_figures/`. See the [reproduction guide](docs/experiments/reproduce.md) to compile both tables as a PDF. The [benchmark](https://huggingface.co/datasets/acruz/preferences-as-text) uses different candidates and tie handling.
+Figs. 2 and 3 are diagrams in `paper/reference/paper_figures/`. See the [reproduction guide](docs/experiments/reproduce.md) to compile both tables as a PDF. The [benchmark](https://huggingface.co/datasets/acruz/TextPrefBench) uses different candidates and tie handling.
 
 ## TextPrefBench
 
-Predict user choices from text profiles. See the [leaderboard](https://andrefcruz.github.io/preferences-as-text/benchmark.html) and get the files from [Hugging Face](https://huggingface.co/datasets/acruz/preferences-as-text). Three example notebooks run on those files.
+Predict user choices from text profiles. See the [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchmark.html) and get the files from [Hugging Face](https://huggingface.co/datasets/acruz/TextPrefBench). Three example notebooks run on those files.
 
 | Notebook | What it does |
 |---|---|

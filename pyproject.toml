@@ -58,7 +58,9 @@ optional-dependencies.tests = {file = "requirements/tests.txt"}
 llms_for_md = ["goodreads_data/urls.txt"]
 
 [project.urls]
-homepage = "https://github.com/AndreFCruz/preferences-as-text"
+homepage = "https://socialfoundations.github.io/preferences-as-text/"
+Repository = "https://github.com/socialfoundations/preferences-as-text"
+TextPrefBench = "https://huggingface.co/datasets/acruz/TextPrefBench"
 "Replication data" = "https://doi.org/10.5281/zenodo.25304576"
 
 # flake8

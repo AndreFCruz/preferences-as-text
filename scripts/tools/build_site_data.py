@@ -24,7 +24,7 @@ import math
 import urllib.request
 from pathlib import Path
 
-REFERENCE_RESULTS = "https://huggingface.co/datasets/acruz/preferences-as-text/resolve/main/reference_results.json"
+REFERENCE_RESULTS = "https://huggingface.co/datasets/acruz/TextPrefBench/resolve/main/reference_results.json"
 METHODS = Path(__file__).with_name("textprefbench_methods.json")
 EXAMPLE_DATASETS = ("MOV", "MUS", "TOY", "MYS", "FAN", "HIS")
 SITE_DATA = Path(__file__).resolve().parents[2] / "site" / "data"
