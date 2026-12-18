@@ -556,8 +556,6 @@ h1 em{font-style:normal;color:var(--paper-red)}
 .ks-fig .ks-h{margin:0 0 6px;font-family:var(--sans);font-size:.88rem;line-height:1.35;color:var(--ink2)}
 .ks-fig .ks-h b{color:var(--ink);font-weight:600}
 .ks-fig .pf,.ks-fig .pf.pf-dark{--pf-bg:var(--panel);--pf-font:var(--sans)}
-.ks-fig .ks-link{display:inline-flex;align-items:center;min-height:32px;font-family:var(--sans);font-size:.8rem;color:var(--ink3);text-decoration:none}
-.ks-fig .ks-link:hover{color:var(--ink);text-decoration:underline}
 
 /* sections: a large heading above the content, at every width */
 main>.band{border-top:1px solid var(--rule);padding:64px 0 76px}
@@ -584,7 +582,7 @@ main>.band{border-top:1px solid var(--rule);padding:64px 0 76px}
 .recap li:nth-child(1)::before{background:var(--paper-red);color:#fff}
 .recap li:nth-child(2)::before{background:#E08E00;color:#14202d}
 
-.recap .ks-fig{padding:18px 20px 10px}
+.recap .ks-fig{padding:14px 20px 8px}
 
 /* TextPrefBench teaser */
 .tpb{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:28px 52px;align-items:center}

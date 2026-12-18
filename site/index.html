@@ -31,7 +31,6 @@ main>.braid+.band{border-top-color:transparent}
   .js .braid svg{clip-path:inset(0 100% 0 0)}
   .js .braid.in svg{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.4,0,.2,1)}
 }
-.ks-fig .ks-link svg{width:.72em;height:.72em;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .rail,.progress{display:none}
 @media (min-width:1240px){
   /* the braids fade out before the window's edges, so the rail's ticks stay on clear ground */
@@ -109,7 +108,6 @@ main>.braid+.band{border-top-color:transparent}
     <p class="ks-h"><span class="ks-cf">CF</span> matches a <span class="ks-nb">zero-shot <span class="ks-llm">LLM</span></span> at <b>≈1M interactions</b>.
       <span class="ks-and" data-pf-note="ensemble"><span class="ks-llm">Text</span> + <span class="ks-tags">tags from users’ text</span> is unbeaten on <span data-pf-count>5 of 6</span> datasets.</span></p>
     <div class="ks-mount" data-paperfig="fig1mini" data-href="#findings"></div>
-    <a class="ks-link" href="#findings">Results<svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M6 1.5v8.4M2.6 6.6 6 10l3.4-3.4"/></svg></a>
   </aside>
   <ul>
     <li><b>Text is competitive with abundant interaction data.</b> The zero-shot text model outperforms collaborative filtering until it reaches approximately one million training interactions (<a href="#fig4">Fig. 4</a>).</li>
@@ -598,15 +596,15 @@ main>.braid+.band{border-top-color:transparent}
     </div>
     <article class="col c-int" aria-label="Interactions model">
       <div class="cell colhead"><span class="h">Interactions</span></div>
-      <div class="cell small"><p class="mname">Collaborative filtering (implicit ALS)</p><p>Interactions of up to millions of other users.</p></div>
+      <div class="cell small"><p class="mname">Collaborative filtering (implicit ALS)</p><p>Up to a million interactions from other users.</p></div>
     </article>
     <article class="col c-cat" aria-label="Categorical model">
       <div class="cell colhead"><span class="h">Categorical</span></div>
-      <div class="cell small"><p class="mname">MLP on tags</p><p>The user's LLM-written tags and each item's nearest tags.</p></div>
+      <div class="cell small"><p class="mname">MLP on tags</p><p>LLM-written user tags and items' nearest tags.</p></div>
     </article>
     <article class="col c-txt" aria-label="Text model">
       <div class="cell colhead"><span class="h">Text</span></div>
-      <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and the item description.</p></div>
+      <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and item description.</p></div>
     </article>
     <div class="wide" style="margin-top:18px">
       <figure class="fig" id="fig2">

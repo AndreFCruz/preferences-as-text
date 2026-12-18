@@ -1661,7 +1661,7 @@
       C.setScale(1, 9);
       var INT = C.col('#2F8C8C'), TXT = C.col('#AA4A44'), CAT = C.col('#E08E00'), DD = '6 2.5 1.6 2.5';
       var fsT = clamp(W_ / 38, 9.5, 13), fsH = clamp(W_ / 33, 10.5, 15), fsL = clamp(W_ / 32, 10.5, 15), gap = tw('0.6', fsT, false, C.fam) + 16, left = fsT * 2.2 + 4, right = 10;
-      var pw = (W_ - left - right - gap) / 2, ph = clamp(pw * 0.9, 90, 220), top = fsH + 8, root = S('g', null, svg);
+      var pw = (W_ - left - right - gap) / 2, ph = clamp(pw * 0.76, Math.min(pw * 0.9, 130), 220), top = fsH + 8, root = S('g', null, svg);
       F.stage.style.cursor = F.o.href === null || F.o.href === '' ? '' : 'pointer';
       // Text + tags level per domain and metric: the appendix table's Text + Categorical row (PAPERFIGS_DATA.ensembles)
       var EN = (W.PAPERFIGS_DATA || {}).ensembles, ens = {};
