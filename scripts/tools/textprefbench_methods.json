@@ -1,11 +1,41 @@
 {
   "datasets": [
-    {"key": "amazon_movies_tv", "label": "Movies & TV", "source": "Amazon", "test_pairs": 49462},
-    {"key": "amazon_toys_games", "label": "Toys & Games", "source": "Amazon", "test_pairs": 49742},
-    {"key": "amazon_digital_music", "label": "Digital Music", "source": "Amazon", "test_pairs": 49193},
-    {"key": "goodreads_fantasy_paranormal", "label": "Fantasy & Paranormal", "source": "Goodreads", "test_pairs": 49826},
-    {"key": "goodreads_history_biography", "label": "History & Biography", "source": "Goodreads", "test_pairs": 49280},
-    {"key": "goodreads_mystery_thriller_crime", "label": "Mystery, Thriller & Crime", "source": "Goodreads", "test_pairs": 49931}
+    {
+      "key": "amazon_movies_tv",
+      "label": "Movies & TV",
+      "source": "Amazon",
+      "test_pairs": 49462
+    },
+    {
+      "key": "amazon_toys_games",
+      "label": "Toys & Games",
+      "source": "Amazon",
+      "test_pairs": 49742
+    },
+    {
+      "key": "amazon_digital_music",
+      "label": "Digital Music",
+      "source": "Amazon",
+      "test_pairs": 49193
+    },
+    {
+      "key": "goodreads_fantasy_paranormal",
+      "label": "Fantasy & Paranormal",
+      "source": "Goodreads",
+      "test_pairs": 49826
+    },
+    {
+      "key": "goodreads_history_biography",
+      "label": "History & Biography",
+      "source": "Goodreads",
+      "test_pairs": 49280
+    },
+    {
+      "key": "goodreads_mystery_thriller_crime",
+      "label": "Mystery, Thriller & Crime",
+      "source": "Goodreads",
+      "test_pairs": 49931
+    }
   ],
   "methods": [
     {
@@ -13,69 +43,72 @@
       "name": "GPT-6 Luna",
       "kind": "llm",
       "maker": "openai",
-      "description": "Zero-shot LLM. Reads the user's profile and an item description, then scores the match.",
-      "footnote": "Run on a 10% subsample of test users (100 per dataset), hence the wider interval.",
-      "cost_usd": null
-    },
-    {
-      "key": "text_gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "variant": "with reviews",
-      "kind": "llm",
-      "maker": "openai",
-      "variant_of": "text_gpt-6-luna_hub",
-      "description": "The same model, with catalogue descriptions and up to five community reviews per item.",
-      "footnote": "Run on a 10% subsample of test users (100 per dataset), hence the wider interval.",
+      "subtitle": "Zero-shot, reads the written profile",
+      "description": "Reads the user's profile and an item description, then scores the match. No training.",
+      "footnote": "GPT-6 Luna ran on a 10% subsample of the test set, hence the wider confidence interval.",
       "cost_usd": null
     },
     {
       "key": "als_tuned",
-      "name": "Tuned ALS",
+      "name": "Clicks (tuned CF)",
       "kind": "baseline",
-      "glyph": "interactions",
-      "description": "Collaborative filtering. Learns from what millions of other users chose, with settings tuned per dataset.",
+      "glyph": "clicks",
+      "subtitle": "Collaborative filtering",
+      "description": "Collaborative filtering: recommends what people with similar clicks chose. It reads no text.",
+      "details": [
+        ["Model", "Alternating least squares (ALS)"],
+        ["Trained on", "All pool clicks, 2.3M to 12.3M per dataset"],
+        ["Tuning", "154 configurations per dataset, at 1M clicks, on validation users"],
+        ["Best settings", "Amazon: 25 or 50 factors, α = 1,000. Goodreads: 250 factors, α = 100"]
+      ],
       "n_users": [990, 995, 985, 997, 986, 999],
       "scores": {
-        "ndcg@10": {"mean": [0.5193, 0.5098, 0.5002, 0.5513, 0.5163, 0.5649], "half_width": [0.013, 0.013, 0.014, 0.013, 0.013, 0.014]},
-        "auc": {"mean": [0.769, 0.748, 0.743, 0.755, 0.738025, 0.759], "half_width": [0.008, 0.008, 0.009, 0.008, 0.009, 0.009]},
-        "mrr": {"mean": [0.769, 0.771, 0.748, 0.838, 0.779, 0.829], "half_width": [0.020, 0.019, 0.021, 0.018, 0.020, 0.018]}
+        "ndcg@10": {
+          "mean": [0.5193, 0.5098, 0.5002, 0.5513, 0.5163, 0.5649],
+          "half_width": [0.013, 0.013, 0.014, 0.013, 0.013, 0.014]
+        },
+        "auc": {
+          "mean": [0.769, 0.748, 0.743, 0.755, 0.738025, 0.759],
+          "half_width": [0.008, 0.008, 0.009, 0.008, 0.009, 0.009]
+        },
+        "mrr": {
+          "mean": [0.769, 0.771, 0.748, 0.838, 0.779, 0.829],
+          "half_width": [0.02, 0.019, 0.021, 0.018, 0.02, 0.018]
+        }
       }
     },
     {
       "key": "categorical_mlp",
-      "name": "Tag MLP",
+      "name": "Tags (MLP)",
       "kind": "baseline",
       "glyph": "tags",
-      "description": "Small neural network trained on the tags of users and items."
+      "subtitle": "Tags derived by GPT-5 from user text",
+      "description": "A small neural network that learns which user tags go with which item tags.",
+      "details": [
+        ["User tags", "Written by GPT-5 (GPT-5 mini for training users)"],
+        ["Item tags", "The nearest tags, found with Qwen3-Embedding-8B"],
+        ["Model", "MLP, one hidden layer of 128 units"]
+      ]
     },
     {
       "key": "tag_overlap",
-      "name": "Tag overlap",
+      "name": "Tags (overlap)",
       "kind": "baseline",
       "glyph": "overlap",
-      "description": "Counts the tags that a user and an item share."
-    },
-    {
-      "key": "als",
-      "name": "Default ALS",
-      "kind": "baseline",
-      "glyph": "interactions",
-      "detail_only": true,
-      "description": "Collaborative filtering with default settings: 100 factors, α = 1."
+      "subtitle": "Tags derived by GPT-5 from user text",
+      "description": "Counts the tags that a user and an item share. No training.",
+      "details": [
+        ["User tags", "Written by GPT-5 (GPT-5 mini for training users)"],
+        ["Item tags", "The nearest tags, found with Qwen3-Embedding-8B"]
+      ]
     },
     {
       "key": "popularity",
       "name": "Popularity",
       "kind": "baseline",
       "glyph": "popularity",
+      "subtitle": "Most-rated items first",
       "description": "Ranks items by their number of ratings. Same order for everyone."
-    },
-    {
-      "key": "random",
-      "name": "Random",
-      "kind": "reference",
-      "glyph": "random",
-      "description": "Expected score of a random ranking."
     }
   ]
 }

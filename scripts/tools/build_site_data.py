@@ -4,18 +4,21 @@
 Writes ``site/data/leaderboard.json`` from benchmark results and ``textprefbench_methods.json`` (names, makers,
 descriptions, costs), then packs every ``site/data/*.json`` into ``site/data/paperfigs-data.js``.
 
-To add a model, append an entry to ``textprefbench_methods.json`` and pass its results in the schema of the
+Extra example users for the landing page go in ``site/data/example-users.json`` (optional, checked by
+``check_users``). To add a model, append an entry to ``textprefbench_methods.json`` and pass its results in the schema of the
 benchmark's ``reference_results.json``. ``--results`` can be repeated; each takes a path or a URL::
 
     python scripts/tools/build_site_data.py --results reference_results.json --results new_model.json
 
-Set ``cost_usd`` to the cost of the run, as scored. The script scales it to the full benchmark. Without
+Set ``cost_usd`` to the cost of the run, as scored. The page shows the price per million recommendations, so runs
+on a subsample compare directly with full runs. Without
 ``--results`` the script uses the public reference results. ``--pack-only`` only repacks the figure data.
 """
 
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import urllib.request
@@ -23,6 +26,7 @@ from pathlib import Path
 
 REFERENCE_RESULTS = "https://huggingface.co/datasets/acruz/preferences-as-text/resolve/main/reference_results.json"
 METHODS = Path(__file__).with_name("textprefbench_methods.json")
+EXAMPLE_DATASETS = ("MOV", "MUS", "TOY", "MYS", "FAN", "HIS")
 SITE_DATA = Path(__file__).resolve().parents[2] / "site" / "data"
 METRICS = {"ndcg@10": ("ndcg10", "NDCG@10"), "auc": ("auc", "AUC"), "mrr": ("mrr", "MRR")}
 
@@ -67,7 +71,7 @@ def summarise(method: dict, entry: dict, datasets: list[dict]) -> dict:
             overall["ci95"] = [round(overall["mean"] - half, 6), round(overall["mean"] + half, 6)]
         scores[key] = {"overall": overall, "datasets": {d["key"]: c for d, c in zip(datasets, cells)}}
 
-    kept = ("key", "name", "variant", "variant_of", "kind", "maker", "glyph", "detail_only", "description", "footnote")
+    kept = ("key", "name", "subtitle", "kind", "maker", "glyph", "description", "details", "footnote")
     out = {k: method[k] for k in kept if method.get(k) is not None}
     out["n_users"] = [tests[d["key"]]["n_users"] for d in datasets]
     out["scores"] = scores
@@ -77,7 +81,7 @@ def summarise(method: dict, entry: dict, datasets: list[dict]) -> dict:
 
 
 def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
-    """Price per 1,000 scored pairs, and the cost of scoring every test pair at that price."""
+    """Price per million recommendations (scored pairs), and of scoring every test pair at that price."""
     if method.get("cost_usd") is None:
         return None
     full = sum(d["test_pairs"] for d in datasets)
@@ -87,10 +91,45 @@ def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
     return {
         "run_usd": method["cost_usd"],
         "n_scored": scored,
-        "per_1000_usd": round(per_pair * 1000, 6),
-        "total_usd": round(per_pair * full, 4),
-        "extrapolated": scored < full,
+        "per_million_usd": round(per_pair * 1_000_000, 4),
+        "benchmark_usd": round(per_pair * full, 4),
     }
+
+
+def rank_agreement(rows: list[dict], datasets: list[dict]) -> dict:
+    """Range of Spearman correlations between datasets in how they order the methods, by NDCG@10."""
+
+    def ranks(dataset: str) -> list[int]:
+        scores = [row["scores"]["ndcg10"]["datasets"][dataset]["mean"] for row in rows]
+        return [sorted(scores).index(score) for score in scores]
+
+    found: dict = {"within": [], "across": []}
+    for a, b in itertools.combinations(datasets, 2):
+        gaps = sum((x - y) ** 2 for x, y in zip(ranks(a["key"]), ranks(b["key"])))
+        found["within" if a["source"] == b["source"] else "across"].append(1 - 6 * gaps / (len(rows) ** 3 - len(rows)))
+    return {pairs: [round(min(values), 3), round(max(values), 3)] for pairs, values in found.items()}
+
+
+def check_users(path: Path) -> None:
+    """Check the extra example users: ``{"MOV": [user, ...], "MUS": ..., "TOY", "MYS", "FAN", "HIS"}``.
+
+    A user has ``history`` (``id``, ``title``, ``tip`` and, for music, ``artist``), ``tags``, ``profile`` (a list of
+    paragraphs), ``dislikes`` (tags or exact passages of the profile) and 20 ``candidates``. A candidate has
+    ``title``, ``tip``, ``artist`` for music, ``picked`` (true for the 10 real picks) and ``ranks``: its rank by
+    Text, Tags and Interactions, each from 1 to 20. The users already on the page stay first.
+    """
+    for dataset, users in json.loads(path.read_text()).items():
+        for i, user in enumerate(users):
+            name, candidates = f"{path.name}: {dataset} user {i + 1}", user["candidates"]
+            if dataset not in EXAMPLE_DATASETS:
+                raise SystemExit(f"{name}: unknown dataset")
+            if len(candidates) != 20 or sum(c.get("picked", False) for c in candidates) != 10:
+                raise SystemExit(f"{name}: needs 20 candidates, 10 of them picked")
+            if any(sorted(ranks) != list(range(1, 21)) for ranks in zip(*(c["ranks"] for c in candidates))):
+                raise SystemExit(f"{name}: each model must rank the candidates from 1 to 20")
+            for dislike in user.get("dislikes", []):
+                if dislike not in user["tags"] and not any(dislike in text for text in user["profile"]):
+                    raise SystemExit(f"{name}: dislike not found in the tags or profile: {dislike!r}")
 
 
 def build_leaderboard(methods: dict, results: dict) -> dict:
@@ -112,6 +151,7 @@ def build_leaderboard(methods: dict, results: dict) -> dict:
         "metrics": [{"key": key, "label": label} for key, label in METRICS.values()],
         "datasets": datasets,
         "n_pairs": sum(d["test_pairs"] for d in datasets),
+        "agreement": rank_agreement(rows, datasets),
         "methods": rows,
     }
 
@@ -141,6 +181,9 @@ def main() -> None:
         leaderboard = build_leaderboard(json.loads(args.methods.read_text()), results)
         text = json.dumps(leaderboard, indent=1, ensure_ascii=False)
         (args.site_data / "leaderboard.json").write_text(text + "\n")
+    users = args.site_data / "example-users.json"
+    if users.exists():
+        check_users(users)
     pack(args.site_data)
 
 

@@ -29,11 +29,10 @@
   };
   var GLYPHS = {
     // baselines: simple outline marks in the text colour
-    interactions: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/><path fill="currentColor" d="M9.3 9.3h5.4v5.4H9.3z"/>',
+    clicks: '<path d="M9.5 9.5 13 20.5l2.3-4.7 4.7-2.3z"/><path d="M9 3v2.5M3 9h2.5M4.8 4.8l1.8 1.8M13.2 4.8l-1.8 1.8M4.8 13.2l1.8-1.8"/>',
     tags: '<path d="M3.5 4.5h8l9 9-7.5 7.5-9.5-9z"/><circle cx="8" cy="9" r="1.3"/>',
     overlap: '<circle cx="9" cy="12" r="5.8"/><circle cx="15" cy="12" r="5.8"/>',
-    popularity: '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/>',
-    random: '<rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></g>'
+    popularity: '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/>'
   };
   var OTHER = '#6B5B95';
   function maker(key) {
