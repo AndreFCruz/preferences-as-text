@@ -192,6 +192,7 @@
    when the text + tags line starts to sweep in (class is-on); without JavaScript it simply shows */
 .pf-note { transition: opacity .5s ease; }
 .pf-note:not(.is-on) { opacity: 0; }
+.pf-tip .pf-note { opacity: 1; }   /* the notes inside tooltips always show */
 @media (prefers-reduced-motion: reduce) { .pf-note { transition: none; } }
 
 .pf-tip .pf-lad-score { margin-top: 5px; font-variant-numeric: tabular-nums; }
@@ -208,3 +209,8 @@
 .pf-win-key .datasets { border-top:1px solid currentColor; }
 .pf-win-key .crossovers { font-size:1.1em; }
 .pf:is(.pf-fig4,.pf-fig4tt) .pf-uihint { white-space:normal; }
+
+/* leaderboard: the hover card of a method */
+.pf-tip .pf-lbcard .pf-th { font-size: 14px; gap: 8px; }
+.pf-tip .pf-lbcard .pf-th svg { width: 20px; height: 20px; flex: none; }
+.pf-tip .pf-lbcard p { margin: 0 0 6px; white-space: normal; }

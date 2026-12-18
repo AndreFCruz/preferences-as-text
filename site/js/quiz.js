@@ -67,7 +67,7 @@ function initQuiz(quiz) {
       tab.dataset.model = label;
       tab.setAttribute('aria-pressed', 'false');
       tab.textContent = label;
-      if (label === 'Text') tab.title = 'Qwen3.5-9B';
+      if (label === 'Text') tab.title = 'GPT-5';
       if (label === 'Tags') tab.title = 'Categorical MLP';
       if (label === 'Interactions') tab.title = 'Collaborative filtering at 1M interactions';
       const hits = score(picks);
