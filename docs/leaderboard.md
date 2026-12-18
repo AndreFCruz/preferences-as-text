@@ -4,17 +4,19 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
 
 ## Add a model
 
-1. **Get its results** as JSON in the schema of the benchmark's [`reference_results.json`](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/reference_results.json), with `test` scores for all six datasets. If the run covers only part of the test set, include `settings.n_pairs`. The cost per recommendation is worked out from it.
+1. **Get its results** as JSON in the schema of the benchmark's [`reference_results.json`](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/reference_results.json), with `test` scores for all six datasets. If the run covers only part of the test set, include `settings.n_pairs`, the number of scored pairs per dataset. The cost per recommendation is worked out from it, and the page marks the row with a star and gives it no rank.
 2. **Add an entry** to `methods` in [`textprefbench_methods.json`](../scripts/tools/textprefbench_methods.json). Use the same `key` as in the results file. One row per model.
 
    | Field | Value |
    |---|---|
-   | `name`, `subtitle` | Name on the chart, and the short line below it in the table |
-   | `kind` | `llm` (ranked, in colour) or `baseline` (unranked, striped) |
+   | `name`, `subtitle` | Name on the chart, and the short line below it in the table. Say whether the weights are open and whether the model is zero-shot |
+   | `kind` | `llm` (ranked if it ran on the full test set, in colour) or `baseline` (unranked, striped) |
    | `maker` | For an LLM, its key in [`logos.js`](../site/js/logos.js) |
    | `description`, `details` | Text and extra rows of the hover card |
    | `footnote` | Only for an unusual run, such as a subsample. It also appears in the grey note below the table |
-   | `cost_usd` | Cost of the run as scored, or `null`: its tokens at the public list price of the model developer's own API |
+   | `cost_usd` | Cost of the run as scored, or `null`: its tokens at the public list price of the model developer's own API. Count every request, retries included. Reasoning counts as output. No discount for cached input |
+   | `cost_off_peak_usd` | Only if the developer has a cheaper off-peak price: the same run at that price. Shown on hover, focus and tap |
+   | `cost_note` | The price used, shown on hover. Without a `cost_usd`, the reason why there is no price |
 
 3. **Rebuild.** Pass every results file, because each build starts from scratch.
 
@@ -31,11 +33,13 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
 - Cost per million recommendations, so a run on a subsample compares with a full run
 - The rank correlation between datasets, in the grey note below the table
 - The footnotes in that note
+- The star of a run on part of the test set
 
 ## Check by hand
 
-- [ ] **Logo.** A maker missing from `logos.js` gets a badge with its first letter. Add its logo and colour there.
-- [ ] **Footnotes.** Remove a model's `footnote` when its full run replaces a subsample, as for GPT-6 Luna.
+- [ ] **Logo.** A maker missing from `logos.js` gets a badge with its first letter. Add its logo and colour there, from the developer's own site if possible, and its source and terms to [`logos.md`](../site/js/logos.md).
+- [ ] **Footnotes.** Remove a model's `footnote` when its full run replaces a subsample, as for GPT-6 Luna. The star and the missing rank follow `settings.n_pairs` by themselves.
+- [ ] **Retries.** The grey note says how open-weight models were retried. Check that it holds for a new model.
 - [ ] **Rank correlation.** Read the sentence again. It covers every row, baselines included, and is coarse with few rows.
 - [ ] **Baseline text.** If a baseline is refitted, update its `description` and `details`.
 - [ ] **1M Clicks (CF).** Its scores are the `clicks_1m` entry of `reference_results.json`. Versions of that file without the entry stop the build with "No results for 'clicks_1m'". In that case, pass the results as one more `--results` file. To get them, run `python examples/interactions_als.py --max-interactions 1000000 --seed 0 --out clicks_1m.json` in a [full local copy](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/LINKING.md#rebuild-the-full-benchmark) of the benchmark, then move each dataset's `metrics` to `results` in the schema above.

@@ -11,8 +11,8 @@ benchmark's ``reference_results.json``. ``--results`` can be repeated; each take
     python scripts/tools/build_site_data.py --results reference_results.json --results new_model.json
 
 Set ``cost_usd`` to the cost of the run, as scored. The page shows the price per million recommendations, so runs
-on a subsample compare directly with full runs. Without
-``--results`` the script uses the public reference results. ``--pack-only`` only repacks the figure data.
+on a subsample compare directly with full runs. Their scores do not: the page marks these rows and gives them no rank.
+Without ``--results`` the script uses the public reference results. ``--pack-only`` only repacks the figure data.
 """
 
 from __future__ import annotations
@@ -71,13 +71,21 @@ def summarise(method: dict, entry: dict, datasets: list[dict]) -> dict:
             overall["ci95"] = [round(overall["mean"] - half, 6), round(overall["mean"] + half, 6)]
         scores[key] = {"overall": overall, "datasets": {d["key"]: c for d, c in zip(datasets, cells)}}
 
-    kept = ("key", "name", "subtitle", "kind", "maker", "glyph", "description", "details", "footnote")
+    kept = ("key", "name", "subtitle", "kind", "maker", "glyph", "description", "details", "footnote", "cost_note")
     out = {k: method[k] for k in kept if method.get(k) is not None}
     out["n_users"] = [tests[d["key"]]["n_users"] for d in datasets]
     out["scores"] = scores
     if method["kind"] == "llm":
         out["cost"] = cost(method, entry, datasets)
+    if pairs_scored(entry, datasets) < sum(d["test_pairs"] for d in datasets):
+        out["subsample"] = True
     return out
+
+
+def pairs_scored(entry: dict, datasets: list[dict]) -> int:
+    """Number of scored pairs; without ``settings.n_pairs`` the run covers the full test set."""
+    pairs = entry.get("settings", {}).get("n_pairs")
+    return sum(pairs[d["key"]] if pairs else d["test_pairs"] for d in datasets)
 
 
 def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
@@ -85,15 +93,17 @@ def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
     if method.get("cost_usd") is None:
         return None
     full = sum(d["test_pairs"] for d in datasets)
-    pairs = entry.get("settings", {}).get("n_pairs")
-    scored = sum(pairs[d["key"]] for d in datasets) if pairs else full
+    scored = pairs_scored(entry, datasets)
     per_pair = method["cost_usd"] / scored
-    return {
+    out = {
         "run_usd": method["cost_usd"],
         "n_scored": scored,
         "per_million_usd": round(per_pair * 1_000_000, 4),
         "benchmark_usd": round(per_pair * full, 4),
     }
+    if method.get("cost_off_peak_usd") is not None:
+        out["off_peak_per_million_usd"] = round(method["cost_off_peak_usd"] / scored * 1_000_000, 4)
+    return out
 
 
 def rank_agreement(rows: list[dict], datasets: list[dict]) -> dict:

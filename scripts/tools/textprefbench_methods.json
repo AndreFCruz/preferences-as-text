@@ -45,8 +45,9 @@
       "maker": "openai",
       "subtitle": "Zero-shot, reads the written profile",
       "description": "Reads the user's profile and an item description, then scores the match. No training.",
-      "footnote": "GPT-6 Luna ran on a 10% subsample of the test set, hence the wider confidence interval.",
-      "cost_usd": 5.27
+      "footnote": "GPT-6 Luna ran on 100 test users per dataset, not on the full test set, so its confidence interval is wider and it has no rank.",
+      "cost_usd": 5.27,
+      "cost_note": "List price: $0.10 per 1M input and $0.50 per 1M output tokens."
     },
     {
       "key": "clicks_1m",
@@ -67,7 +68,7 @@
       "name": "Tags (MLP)",
       "kind": "baseline",
       "glyph": "tags",
-      "subtitle": "Tags derived by GPT-5 from user text",
+      "subtitle": "Trained on user choices, tags by GPT-5",
       "description": "A small neural network that learns which user tags go with which item tags.",
       "details": [
         ["User tags", "Written by GPT-5 (GPT-5 mini for training users)"],

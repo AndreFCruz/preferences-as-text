@@ -1,0 +1,18 @@
+# Logos on the leaderboard
+
+The artwork is in [`logos.js`](logos.js), without scripts or links to other sites. The logos are trademarks of their owners. They name the developer of each model and imply no endorsement. Shapes are unaltered, only scaled. Sources read on 19 December 2026.
+
+| Developer | Source of the artwork | Terms |
+|---|---|---|
+| OpenAI | Lobe Icons, same mark as in OpenAI's [logo files](https://openai.com/brand/). Black, or light on the dark theme | [Brand guidelines](https://openai.com/brand/): only as provided, no implied endorsement |
+| DeepSeek | Lobe Icons, same mark and colour as DeepSeek's [logo.svg](https://github.com/deepseek-ai/DeepSeek-V2/blob/main/figures/logo.svg) | No brand terms found |
+| NVIDIA | The eye of NVIDIA's own [nvidia-logo-vert.svg](https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/logo-and-brand/nvidia-logo-vert.svg), without the wordmark | [Brand guidelines](https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/): use needs NVIDIA's authorization; eye and wordmark belong together |
+| Qwen (Alibaba) | Lobe Icons, same mark and colour as the icon of [qwen.ai](https://qwen.ai/). A little lighter on the dark theme | No brand terms found |
+| Mistral AI | Lobe Icons, same mark as in Mistral's [brand page](https://mistral.ai/brand/), in its colours | [Brand page](https://mistral.ai/brand/): partners and collaborators may use it; no changes |
+| Thinking Machines | `thinking-machines-logo-black.svg` from the [logo kit](https://thinkingmachines.ai/brand/). Black, or light on the dark theme | [Brand toolkit](https://thinkingmachines.ai/brand/): only to represent Thinking Machines; no changes |
+| Z.ai | Lobe Icons, same mark as in Z.ai's [logo.svg](https://z-cdn.chatglm.cn/z-ai/static/logo.svg), without its tile | No brand terms found |
+| MiniMax | Lobe Icons, same mark as in MiniMax's [minimax.svg](https://github.com/MiniMax-AI/MiniMax-01/blob/main/figures/minimax.svg) | No brand terms found |
+| Xiaomi MiMo | Lobe Icons, same mark as the icon of [mimo.mi.com](https://mimo.mi.com/). Black, or light on the dark theme | No brand terms found |
+| Others in `logos.js` | Lobe Icons, not in use yet. Check against the developer's own logo before use | |
+
+Lobe Icons is [`@lobehub/icons-static-svg`](https://github.com/lobehub/lobe-icons) 1.107.0, MIT License, Copyright (c) LobeHub.

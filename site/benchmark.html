@@ -143,6 +143,7 @@ table.ref td b{font-weight:500}
 .lb-table .is-llm .lb-name{font-weight:600}
 .lb-name{display:flex;align-items:center;gap:11px;min-height:32px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:help}
 .lb-name svg{flex:none;width:24px;height:24px}
+.lb-name svg.wide{width:38px;margin:0 -7px}
 .lb-name small{display:block;font-size:.76rem;font-weight:400;color:var(--ink3)}
 .lb-name:focus-visible,.lb-cost-b:focus-visible,.sort:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .lb-overall .lb-ndcg10{width:38%}
@@ -161,10 +162,10 @@ table.ref td b{font-weight:500}
   table.ref th,table.ref td,table.ref thead th{padding-left:5px;padding-right:5px}
   table.ref th:last-child,table.ref td:last-child{padding-right:0}
   .lb-table .lb-rank{width:1.5rem}
-  .lb-name{gap:8px;min-height:44px} .lb-name svg{width:20px;height:20px}
+  .lb-name{gap:8px;min-height:44px} .lb-name svg{width:20px;height:20px} .lb-name svg.wide{width:28px;margin:0 -4px}
   .lb-overall .pm,  .lb-overall .lb-ndcg10{width:auto}
   .lb-overall{font-size:.8rem!important}
-  .lb-overall .lb-name{gap:6px} .lb-overall .lb-name svg{width:18px;height:18px}
+  .lb-overall .lb-name{gap:6px} .lb-overall .lb-name svg{width:18px;height:18px} .lb-overall .lb-name svg.wide{width:24px;margin:0 -3px}
   .lb-overall .lb-rank{width:1.25rem!important;font-size:.9rem!important}
   .lb-overall .arrow{display:none}
   .lb-overall .lb-name{white-space:normal;line-height:1.25}
@@ -176,6 +177,7 @@ table.ref td b{font-weight:500}
   .lb-datasets .lb-rank{display:none}
   .lb-datasets .lb-m{position:sticky;left:0;z-index:1;background:var(--panel);padding-left:0!important}
   .lb-datasets .lb-name{white-space:normal;max-width:7.6rem}
+  .lb-datasets .lb-name svg.wide{width:22px;margin:0 -2px 0 0}
 }
 .notes{margin:14px 0 0;max-width:62rem;font-size:.78rem;line-height:1.6;color:var(--ink3)}
 .notes a{color:inherit}
@@ -275,7 +277,7 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
       <h2 class="sr" id="h-leaderboard">Leaderboard</h2>
       <div class="pfmount" data-paperfig="leaderboard" data-caption="false" data-controls="false" data-footer="false"><p class="mf-nojs">Scores: <a href="data/leaderboard.json">data/leaderboard.json</a>.</p></div>
       <div id="reference" class="lb-box" data-leaderboard><p class="source">Results for each dataset: <a href="data/leaderboard.json">data/leaderboard.json</a>.</p></div>
-      <p class="notes">Mean NDCG@10 over six datasets, with 95% confidence intervals. Striped bars are baselines. <span data-agreement></span> <span data-run-notes></span></p>
+      <p class="notes">Mean NDCG@10 over six datasets, with 95% confidence intervals. Striped bars are baselines. Open-weight models: a reply without a readable score was requested again, up to five attempts in total, and pairs still without a score count as 0.5. <span data-agreement></span> <span data-run-notes></span></p>
     </div>
   </div>
  </div>
@@ -337,7 +339,7 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
 <footer id="licence">
   <div class="wrap">
     <span>Benchmark: CC BY 4.0. Code: MIT. Source datasets keep their own terms.</span>
-    <span>Logos: Lobe Icons (MIT), trademarks of their owners. Type: IBM Plex (OFL 1.1), Special Elite (Apache 2.0).</span>
+    <span>Logos: <a href="https://github.com/socialfoundations/preferences-as-text/blob/main/site/js/logos.md" target="_blank" rel="noopener">sources and terms</a>, trademarks of their owners. Type: IBM Plex (OFL 1.1), Special Elite (Apache 2.0).</span>
   </div>
 </footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle"),k="preferences-as-text:theme";function show(){b.setAttribute("aria-pressed",r.getAttribute("data-theme")==="dark"?"true":"false")}show();b.addEventListener("click",function(){var dark=r.getAttribute("data-theme")!=="dark";if(dark)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem(k,dark?"dark":"light")}catch(e){}show()});window.addEventListener("pageshow",function(e){if(!e.persisted)return;var t=null;try{t=localStorage.getItem(k)}catch(x){}if(t==="dark")r.setAttribute("data-theme","dark");else if(t==="light")r.removeAttribute("data-theme");show()})})();</script>

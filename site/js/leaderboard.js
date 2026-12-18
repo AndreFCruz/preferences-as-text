@@ -5,7 +5,7 @@
   if (!box || !PF || !data) return;
   var U = PF._util, card = PF._R.leaderboard.card, HEAD = 'ndcg10';
   var state = { view: 'overall', metric: HEAD, sort: 'ndcg10', desc: true };
-  var models = data.methods.filter(function (m) { return m.kind === 'llm'; }).sort(by(HEAD, true));
+  var models = data.methods.filter(function (m) { return m.kind === 'llm' && !m.subsample; }).sort(by(HEAD, true));
 
   function el(tag, cls, parent, text) {
     var e = D.createElement(tag);
@@ -40,7 +40,11 @@
     e.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') U.hideTip(); });
   }
   function costTip(m) {
-    return '<b>' + U.usd(m.cost.per_million_usd) + '</b> per 1M recommendations<div class="pf-note">About ' + U.usd(m.cost.benchmark_usd) + ' for the full benchmark.</div>';
+    var c = m.cost, note = m.cost_note ? '<div class="pf-note">' + U.esc(m.cost_note) + '</div>' : '';
+    if (!c) return note;
+    return '<b>' + U.usd(c.per_million_usd) + '</b> per 1M recommendations. ' +
+      (c.off_peak_per_million_usd ? '<br>Off-peak: <b>' + U.usd(c.off_peak_per_million_usd) + '</b>. ' : '') +
+      '<div class="pf-note">About ' + U.usd(c.benchmark_usd) + ' for the full benchmark. </div>' + note;
   }
 
   function tabs(label, items, pick) {
@@ -96,16 +100,19 @@
       el('td', 'lb-rank', tr, rank < 0 ? '' : rank + 1);
       var th = el('th', 'lb-m', tr), b = el('button', 'lb-name', th);
       th.scope = 'row'; b.type = 'button';
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + window.ModelLogos.icon(m, dark() ? U.tone : null) + '</svg>';
-      var name = el('span', '', b, m.name);
+      var maker = window.ModelLogos.label(m);
+      var wide = m.kind === 'llm' && window.ModelLogos.maker(m.maker).wide;
+      b.innerHTML = '<svg ' + (wide ? 'class="wide" viewBox="0 7 24 10" ' : 'viewBox="0 0 24 24" ') + (maker ? 'role="img" aria-label="' + U.esc(maker) + '"' : 'aria-hidden="true"') + '>' + window.ModelLogos.icon(m, dark() ? U.tone : null) + '</svg>';
+      var name = el('span', '', b, m.name + (m.subsample ? '*' : ''));
       if (m.subtitle) el('small', '', name, m.subtitle);
       tipOn(b, function () { return card(data, m); });
       columns().forEach(function (c) {
         var td = el('td', 'lb-' + c.key, tr);
         if (c.key === 'cost') {
-          if (!m.cost) { td.textContent = m.kind === 'llm' ? '–' : ''; return; }
-          var cb = el('button', 'lb-cost-b', td, U.usd(m.cost.per_million_usd));
+          if (!m.cost && !m.cost_note) { td.textContent = m.kind === 'llm' ? '–' : ''; return; }
+          var cb = el('button', 'lb-cost-b', td, m.cost ? U.usd(m.cost.per_million_usd) : '–');
           cb.type = 'button';
+          cb.setAttribute('aria-label', costTip(m).replace(/<[^>]+>/g, '').trim());
           tipOn(cb, function () { return costTip(m); });
           return;
         }
@@ -136,7 +143,7 @@
   var wrap = el('div', 'tablewrap', box), table = el('table', '', wrap), caption = el('caption', 'sr', table), thead = el('thead', '', table), tbody = el('tbody', '', table);
   draw();
   var notes = [];
-  data.methods.forEach(function (m) { if (m.footnote && notes.indexOf(m.footnote) < 0) notes.push(m.footnote); });
+  data.methods.forEach(function (m) { if (m.footnote && notes.indexOf(m.footnote) < 0) notes.push((m.subsample ? '* ' : '') + m.footnote); });
   var run = D.querySelector('[data-run-notes]');
   if (run) run.textContent = notes.join(' ');
 
