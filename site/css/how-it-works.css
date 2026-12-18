@@ -42,11 +42,63 @@
 .hiw-small .hiw-controls {max-width:400px;margin-top:12px;gap:8px}
 .hiw-small .hiw-controls button {font-size:.84rem}
 .hiw-small .hiw-controls .hiw-play {margin-right:0;width:36px;height:36px}
+#model details.mf {
+  --ink:#f3f3ef;--ink3:#c0cbd5;--link:#7fd0cb;--hair:#425365;
+  margin-top:28px;border-top:1px solid var(--hair);
+}
+/* The hint belongs to the clickable summary. Tie it to the player's
+   replay state so pausing or jumping between chapters can't trigger it. */
+#model details.mf>summary {position:relative;align-items:center;padding:8px 6px 8px 2px}
+#model details.mf>summary::after {
+  display:grid;place-items:center;flex:none;width:28px;height:28px;
+  padding:0;border-radius:50%;font-size:1.35rem;
+}
+.diagram-hint,.diagram-short,.diagram-swoop {display:none}
+#model:has(.hiw-replay) .diagram-hint {
+  display:flex;align-items:center;gap:8px;position:absolute;right:40px;
+  color:#ffda82;font:italic 1.05rem/1.2 "Plex Serif",serif;
+}
+#model details[open] .diagram-hint {visibility:hidden}
+.diagram-hint svg {
+  width:90px;fill:none;stroke:currentColor;stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 2px #ffd07890) drop-shadow(0 0 6px #ffbd4955);
+}
+#model:has(.hiw-replay) details:not([open])>summary::after {
+  background:#ffda8220;color:#ffda82;box-shadow:0 0 12px #ffbd492b;
+}
+@media(min-width:1160px) {
+  #model:has(.hiw-replay) .diagram-hint {right:6px;bottom:calc(50% + 15px);align-items:flex-start}
+  .diagram-hint .diagram-swoop {display:block;width:90px}
+  .diagram-curl {display:none}
+}
+@media(max-width:720px) {
+  .diagram-title {display:none}
+  .diagram-short {display:inline}
+}
+@media(max-width:520px) {
+  .diagram-hint span {display:none}
+  .diagram-hint svg {width:clamp(56px,20vw,90px)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .diagram-hint span {animation:diagram-note .4s ease-out both}
+  .diagram-hint path {stroke-dasharray:1;animation:diagram-draw .78s .18s ease-in-out both}
+  .diagram-hint path+path {animation-duration:.2s;animation-delay:.9s}
+  #model:has(.hiw-replay) details>summary::after {animation:diagram-glow 1.35s .92s both}
+  #model details[open]>summary::after {--pulse:transparent}
+}
+@keyframes diagram-note {from {opacity:0;transform:translateY(-5px)}}
+@keyframes diagram-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes diagram-glow {
+  from {color:var(--ink3);background:transparent;box-shadow:none}
+  32% {box-shadow:0 0 18px 5px var(--pulse,#ffbd4980)}
+}
+[data-how-it-works="paper"] .hiw-small .hiw-chapter {flex:auto}
 @media(max-width:390px) {
   .hiw-small .hiw-controls {gap:5px}
   .hiw-small .hiw-controls button {font-size:.8rem}
 }
 @media print {
-  .hiw {display:none}
+  .hiw,#model:has(.hiw-replay) .diagram-hint {display:none}
   .hiw-ready .hiw-fallback {position:static;width:auto;height:auto;clip-path:none;white-space:normal}
 }

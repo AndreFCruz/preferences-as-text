@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/paperfigs.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/how-it-works.css">
 <style>
 /* braid separators, section rail, reading-progress line */
 :root{--int-on:#5fbdb7;--cat-on:#f0b040;--txt-on:#e2726c;--rail-tick:rgba(20,32,45,.36);--rail-cur:var(--ink);--rail-ink:var(--ink2);--rail-chip:var(--panel);--rail-chip-line:var(--line)}
@@ -607,10 +608,32 @@ main>.braid+.band{border-top-color:transparent}
       <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and item description.</p></div>
     </article>
     <div class="wide" style="margin-top:18px">
-      <figure class="fig" id="fig2">
-        <div class="pfmount" data-paperfig="fig2" data-caption="false" data-ground="none"><div class="plate"><img src="img/fig2.png" width="4875" height="1300" alt="Diagram: a dataset of interactions, user reviews and item synopses feeds three parallel pipelines. Interactions become a user-item matrix; an LLM summarizer turns reviews into a text profile; the same LLM emits tags, and an embedding model places items among the users' tags."></div></div>
-        <figcaption><b>Deriving three parallel preference representations from a shared dataset.</b> Interactions train collaborative filtering; an LLM summarizes a user's past reviews into a free-form text profile and emits short preference tags; each item gets its 5 nearest tags. <a href="img/fig2.png">Full-size figure</a>.</figcaption>
-      </figure>
+      <div data-how-it-works="paper">
+        <div class="hiw-fallback">
+          <p>We record which books each reader read and rated in a user–book interaction matrix. A one-star review counts as much as a five-star review. An LLM uses the reviews to produce both a first-person profile and a set of preference tags.</p>
+          <p>For example, the profile “I like witchy mysteries with big twists and very little romance” comes with the tags “witches”, “mystery” and “twists”.</p>
+        </div>
+      </div>
+      <details class="mf">
+        <summary>
+          <span class="mf-name">Figure 2 · <span class="diagram-title">How we build the three representations</span><span class="diagram-short">Full diagram</span></span>
+          <span class="diagram-hint" aria-hidden="true">
+            <span>More details here</span>
+            <svg viewBox="0 0 104 80" class="diagram-swoop" focusable="false">
+              <path pathLength="1" d="M4 13C28 2 72 8 68 33C65 54 35 48 43 34C52 18 90 30 88 74"/>
+              <path pathLength="1" d="M77 62Q85 69 88 74Q92 65 98 60"/>
+            </svg>
+            <svg viewBox="0 0 92 32" class="diagram-curl" focusable="false">
+              <path pathLength="1" d="M4 13C18 27 49 30 49 12C49-2 26 6 36 18C47 31 72 24 87 12"/>
+              <path pathLength="1" d="M74 11Q81 13 87 12L82 24"/>
+            </svg>
+          </span>
+        </summary>
+        <figure class="fig" id="fig2">
+          <div class="pfmount" data-pf="fig2" data-caption="false" data-ground="none"><div class="plate"><img loading="lazy" src="img/fig2.png" width="4875" height="1300" alt="Diagram: a dataset of interactions, user reviews and item synopses feeds three parallel pipelines. Interactions become a user-item matrix; an LLM summarizer turns reviews into a text profile; the same LLM emits tags, and an embedding model places items among the users' tags."></div></div>
+          <figcaption><b>Deriving three parallel preference representations from a shared dataset.</b> Interactions train collaborative filtering; an LLM summarizes a user's past reviews into a free-form text profile and emits short preference tags; each item gets its 5 nearest tags. <a href="img/fig2.png">Full-size figure</a>.</figcaption>
+        </figure>
+      </details>
     </div>
   </div>
  </div>
@@ -758,6 +781,8 @@ main>.braid+.band{border-top-color:transparent}
 <script src="js/quiz.js"></script>
 <script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
+<script src="js/illustration.js"></script>
+<script src="js/paper-experiment.js"></script>
 <script>
 (function(){
   var D=document,W=window,root=D.documentElement,PF=W.PaperFigs;
@@ -770,7 +795,7 @@ main>.braid+.band{border-top-color:transparent}
     if(!PF||!d.open)return;
     each("[data-pf]",function(el){
       if(el.__pf)return;
-      try{PF.render(el,el.getAttribute("data-pf"),{animate:"inview",caption:false})}catch(e){if(W.console)console.warn(e)}
+      try{PF.render(el,el.getAttribute("data-pf"),{animate:"inview",caption:false,ground:el.dataset.ground})}catch(e){if(W.console)console.warn(e)}
     },d);
   }
   each("details.mf",function(d){d.addEventListener("toggle",function(){mount(d)})});

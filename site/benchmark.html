@@ -279,9 +279,9 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
     <div class="wide r1">
       <div data-how-it-works>
         <div class="hiw-fallback">
-          <p>When a reader rates a book, its ID goes into their interaction history. An LLM summarizes their past reviews as a text profile and a set of tags.</p>
-          <p>In this example, we mix ten books the reader picked with 40 randomly sampled books. An LLM scores each book description separately against the reader’s profile and recommends the top ten.</p>
-          <p>We compare the recommendations with the books the reader actually chose.</p>
+          <p>A reader marks a book as read and writes a review. The book counts as one interaction regardless of the rating. An LLM summarizes the reader’s past reviews as a text profile and a set of tags.</p>
+          <p>The benchmark mixes up to ten books the reader picked with 40 sampled books. This illustration shows five candidates. An LLM scores each book description against the reader’s profile and ranks the books by score.</p>
+          <p>Checkmarks identify books the reader actually read among the recommendations.</p>
         </div>
       </div>
     </div>
@@ -334,6 +334,7 @@ th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
 <script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
 <script src="js/leaderboard.js"></script>
+<script src="js/illustration.js"></script>
 <script src="js/how-it-works.js"></script>
 <script>
 (function(){
