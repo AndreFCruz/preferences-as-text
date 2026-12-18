@@ -58,6 +58,7 @@ main>.braid+.band{border-top-color:transparent}
 .ks-fig .ks-and{display:block}
 .ks-fig [data-pf-count],.ks-fig .ks-nb{white-space:nowrap}
 .ks-fig .ks-h{font-size:clamp(.79rem,3.54vw,.84rem)}
+@media(min-width:921px){.ks-fig .ks-h{font-size:.98rem}}
 @media(max-width:355px){.ks-fig .ks-and{display:inline}}
 :root[data-theme="dark"] .ks-fig .ks-h{--int:#67cccc;--txt:#cd8682;--cat:#ffbc48}
 .ks-fig .ks-cf{font-weight:600;color:var(--int)}
@@ -70,8 +71,8 @@ main>.braid+.band{border-top-color:transparent}
 <header class="topbar" id="top">
  <div class="tb">
   <a class="tb-name" href="index.html">A Description is Worth a Million Clicks</a>
-  <nav class="tb-anchors" aria-label="Sections"><a href="#summary">Summary</a><a href="#examples">Example users</a><a href="#model">Models</a><a href="#findings">Results</a><a href="#code">Code and data</a><a href="#cite">Citation</a></nav>
-  <nav class="tb-pages" aria-label="Site"><a href="index.html" aria-current="page">Paper</a><a href="benchmark.html">Benchmark</a><a href="notebooks.html">Notebooks</a></nav>
+  <nav class="tb-anchors" aria-label="Sections"><a href="#summary">Summary</a><a href="#examples">Example users</a><a href="#model">Models</a><a href="#findings">Results</a><a href="#textprefbench">Benchmark</a><a href="#code">Code and data</a><a href="#cite">Citation</a></nav>
+  <nav class="tb-pages" aria-label="Site"><a href="index.html" aria-current="page">Paper</a><a href="benchmark.html">TextPrefBench</a></nav>
   <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><span class="to-dark"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a7.9 7.9 0 1 0 10.2 10.2Z"/></svg></span><span class="to-light"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 7.9a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5"/></svg></span></button>
  </div>
 </header>
@@ -696,13 +697,26 @@ main>.braid+.band{border-top-color:transparent}
  </div>
 </section>
 
+<!-- ======================= 4. TEXTPREFBENCH ======================= -->
+<section class="band" id="textprefbench" aria-labelledby="h-tpb">
+ <div class="wrap tpb">
+  <div class="tpb-text">
+    <h2 class="band-label" id="h-tpb">TextPrefBench</h2>
+    <p>Given a written profile of a user, can a model pick out the items they actually chose?</p>
+    <p class="tpb-note">Benchmark results, mean NDCG@10 over six datasets. The candidate lists differ from the paper’s, so the scores do too. Striped bars are baselines, and the dashed line is a random ranking.<br>* Run on a 10% subsample of test users.</p>
+    <p class="toplinks"><a href="benchmark.html">See the leaderboard</a></p>
+  </div>
+  <div class="pfmount" data-paperfig="leaderboard" data-compact data-caption="false" data-footer="false"><p class="mf-nojs">See the <a href="benchmark.html">leaderboard</a>.</p></div>
+ </div>
+</section>
+
 <!-- ======================= 5. DELIVERABLES ======================= -->
 <section class="band deliv" id="code" aria-labelledby="h-code">
  <div class="wrap">
   <div class="tri" style="--rows:2">
     <div class="gutter"><h2 class="band-label" id="h-code">Code and data</h2><span></span></div>
-    <article class="col c-neu"><div class="cell colhead"><span class="h">Benchmark</span></div>
-      <div class="cell small"><p><a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">Hugging Face</a></p><p>User histories, tags and profiles, with candidate lists, an evaluator and reference models. See the <a href="benchmark.html">Benchmark page</a>.</p><p class="what">CC BY 4.0 (benchmark content), MIT (code)</p></div></article>
+    <article class="col c-neu"><div class="cell colhead"><span class="h">TextPrefBench</span></div>
+      <div class="cell small"><p><a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">Hugging Face</a></p><p>User histories, tags and profiles, with candidate lists, an evaluator and reference models. See the <a href="benchmark.html">leaderboard</a>.</p><p class="what">CC BY 4.0 (benchmark content), MIT (code)</p></div></article>
     <article class="col c-neu"><div class="cell colhead"><span class="h">Code</span></div>
       <div class="cell small"><p><a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener">GitHub</a></p><p>Pipeline: profiles, tags, training pairs, evaluation of every model; approximate end-to-end reproduction.</p><p class="what">MIT</p></div></article>
     <article class="col c-neu"><div class="cell colhead"><span class="h">Replication data</span></div>
@@ -733,14 +747,15 @@ main>.braid+.band{border-top-color:transparent}
 
 <footer>
   <div class="wrap">
-    <span>Page code: MIT. Example data: CC BY 4.0; titles and other source content under the terms of their sources. Type: IBM Plex (SIL Open Font License 1.1).</span>
+    <span>Page code: MIT. Example data: CC BY 4.0; titles and other source content under the terms of their sources. Model logos: Lobe Icons (MIT), trademarks of their owners. Type: IBM Plex (SIL Open Font License 1.1).</span>
   </div>
 </footer>
-<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#summary"><span>Summary</span></a><a href="#examples"><span>Example users</span></a><a href="#model"><span>Models</span></a><a href="#findings"><span>Results</span></a><a href="#code"><span>Code and data</span></a><a href="#cite"><span>Citation</span></a></nav>
+<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#summary"><span>Summary</span></a><a href="#examples"><span>Example users</span></a><a href="#model"><span>Models</span></a><a href="#findings"><span>Results</span></a><a href="#textprefbench"><span>TextPrefBench</span></a><a href="#code"><span>Code and data</span></a><a href="#cite"><span>Citation</span></a></nav>
 <div class="progress" aria-hidden="true"></div>
 <script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle"),k="preferences-as-text:theme";function show(){b.setAttribute("aria-pressed",r.getAttribute("data-theme")==="dark"?"true":"false")}show();b.addEventListener("click",function(){var dark=r.getAttribute("data-theme")!=="dark";if(dark)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem(k,dark?"dark":"light")}catch(e){}show()});window.addEventListener("pageshow",function(e){if(!e.persisted)return;var t=null;try{t=localStorage.getItem(k)}catch(x){}if(t==="dark")r.setAttribute("data-theme","dark");else if(t==="light")r.removeAttribute("data-theme");show()})})();</script>
 <script src="js/quiz.js"></script>
 <script src="data/paperfigs-data.js"></script>
+<script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
 <script>
 (function(){
