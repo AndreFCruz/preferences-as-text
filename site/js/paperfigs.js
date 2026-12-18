@@ -1,5 +1,5 @@
 /*! PaperFigs: the paper's figures rebuilt in the browser from aggregate data (SVG, no dependencies).
- *  API: see lib/README.md. Data: window.PAPERFIGS_DATA (data/paperfigs-data.js). */
+ *  API: see lib/README.md. Data: window.PAPERFIGS_DATA (data/paperfigs-data.js, packed by scripts/tools/build_site_data.py). */
 (function (W) {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', DOC = W.document, uid = 0, all = [];
@@ -563,7 +563,7 @@
     if (this.mode === 'scrub') { this._scroll(); return this; }
     if (RM.matches) { this.apply(this.steps); return this; }
     this._rbShow(false);
-    this.apply(0); this.play(null, { quick: this.mode === 'view', scale: (ro && ro.scale) || this.R.replayScale });
+    this.apply(0); this.play(null, { quick: this.mode === 'view', scale: (ro && ro.scale) || this.R.replayScale || 1.8 });   // a Replay takes ~3.5 s
     return this;
   };
 
@@ -1554,7 +1554,7 @@
 
   RENDER.fig2 = {
     buildFactor: 1.8,         // the diagram builds slower than the charts: ~3.5 s with the default build scale 1.3 (each lane ~0.9 s)
-    replayScale: 0.57,        // its Replay is quicker: ~2 s
+    replayScale: 1,           // its Replay takes the same ~3.5 s
     steps: 4, dur: [800, 1100, 1100, 1200],
     draw: function (F, C, svg) {
       // opts.ground 'none' (data-ground="none"): no white backdrop and no panel of its own; it sits on the page's ground
@@ -1660,8 +1660,8 @@
       var D = F.data, mk = this.metric(F), M = D.metrics[mk], panels = M.panels, W_ = C.W;
       C.setScale(1, 9);
       var INT = C.col('#2F8C8C'), TXT = C.col('#AA4A44'), CAT = C.col('#E08E00'), DD = '6 2.5 1.6 2.5';
-      var fsT = clamp(W_ / 34, 9.5, 11), fsH = clamp(W_ / 30, 10.5, 12.5), fsL = clamp(W_ / 29, 10.5, 12.5), gap = tw('0.6', fsT, false, C.fam) + 16, left = fsT * 2.2 + 4, right = 10;
-      var pw = (W_ - left - right - gap) / 2, ph = clamp(pw * 0.78, 90, 110), top = fsH + 8, root = S('g', null, svg);
+      var fsT = clamp(W_ / 38, 9.5, 13), fsH = clamp(W_ / 33, 10.5, 15), fsL = clamp(W_ / 32, 10.5, 15), gap = tw('0.6', fsT, false, C.fam) + 16, left = fsT * 2.2 + 4, right = 10;
+      var pw = (W_ - left - right - gap) / 2, ph = clamp(pw * 0.76, Math.min(pw * 0.9, 130), 220), top = fsH + 8, root = S('g', null, svg);
       F.stage.style.cursor = F.o.href === null || F.o.href === '' ? '' : 'pointer';
       // Text + tags level per domain and metric: the appendix table's Text + Categorical row (PAPERFIGS_DATA.ensembles)
       var EN = (W.PAPERFIGS_DATA || {}).ensembles, ens = {};
@@ -1726,7 +1726,7 @@
           var sx = X(mcr.x), sy = Y(mcr.y), g3 = S('g', null, root);
           S('path', { d: starPath(sx, sy, 17), fill: INT, stroke: C.edge, 'stroke-width': 1.3 }, g3);
           var lab = '≈ ' + fmtN(mcr.x), lw = tw(lab, fsH, true, C.fam), lx = Math.max(b.x + 2, Math.min(sx + 6, b.x + b.w - lw - 3));
-          halo(T(g3, lx, sy + fsH + (lx < sx ? 7 : 3), lab, { fs: fsH, bold: 1, fill: INT }));
+          halo(T(g3, lx, sy + fsH + (lx < sx ? fsH * 1.9 : 3), lab, { fs: fsH, bold: 1, fill: INT }));
           F.anim(g3, 3, 'pop', { cx: sx, cy: sy, t0: i * 0.1, t1: 0.75 + i * 0.1 });
         }
         // 4. after a pause: "text + tags from text" sweeps in (red -> amber), with a thin bracket grouping the text lines
@@ -2175,6 +2175,90 @@
     }
   };
 
+  /* =====================================================================
+   * leaderboard: TextPrefBench at a glance. One bar per LLM in its maker's colour, striped grey bars for baselines,
+   * 95% whiskers, the score on top, logo and name below. opts.compact (data-compact): a shorter version.
+   * ===================================================================== */
+  function lbPm(s) { return s && s.ci95 ? ' ± ' + fmtV((s.ci95[1] - s.ci95[0]) / 2) : ''; }
+  function usd(v) { return v == null ? '–' : '$' + (v >= 100 ? fmtInt(v) : v >= 0.1 || v === 0 ? v.toFixed(2) : String(+v.toPrecision(2))); }
+  function lbTone(h) { // maker colours on a dark ground: a little lighter, the same hue
+    return rgb2hex(hex2rgb(h).map(function (v) { return v + (1 - v) * 0.2; }));
+  }
+  function lbIcon(m, dark) { return W.ModelLogos ? W.ModelLogos.icon(m, dark ? lbTone : null) : ''; }
+  function lbSplit(name, max, fs, C) { // wrap a name into lines no wider than max; null when a word does not fit
+    var lines = [], cur = '';
+    name.split(' ').forEach(function (w) {
+      var next = cur ? cur + ' ' + w : w;
+      if (cur && tw(next, fs, false, C.fam) > max) { lines.push(cur); cur = w; } else cur = next;
+    });
+    lines.push(cur);
+    return lines.length < 4 && lines.every(function (l) { return tw(l, fs, false, C.fam) <= max; }) ? lines : null;
+  }
+  RENDER.leaderboard = {
+    steps: 1, dur: [1000], quick: [1000], replayScale: 2.2,
+    // a method's hover card; also used by the table on benchmark.html
+    card: function (D, m) { // the tooltip is always dark
+      var many = m.n_users.reduce(function (a, b) { return a + b; }, 0);
+      var rows = D.metrics.map(function (k) { var s = m.scores[k.key].overall; return [k.label, '<b>' + fmtV(s.mean) + '</b>' + lbPm(s)]; });
+      rows.push(['Test users', fmtInt(many)]);
+      if (m.cost) rows.push(['Cost', usd(m.cost.per_million_usd) + ' per 1M recommendations']);
+      (m.details || []).forEach(function (d) { rows.push([d[0], esc(d[1])]); });
+      return '<div class="pf-lbcard"><div class="pf-th"><svg viewBox="0 0 24 24" aria-hidden="true">' + lbIcon(m, true) + '</svg>' + esc(m.name) + '</div><p>' + esc(m.description) + '</p>' +
+        tipHTML({ title: '', rows: rows, note: m.footnote }).replace(/^<div class="pf-th"><\/div>/, '') + '</div>';
+    },
+    draw: function (F, C, svg) {
+      var D = F.data, cp = !!F.o.compact, W_ = C.W, key = 'ndcg10', narrow = W_ < 620;
+      var L = D.methods.slice().sort(function (a, b) { return b.scores[key].overall.mean - a.scores[key].overall.mean; });
+      C.setScale(1, 9);
+      var n = L.length, step = Math.min(W_ / n, cp ? 112 : 138), bw = Math.min(step * 0.6, cp ? 54 : 66), left = (W_ - step * n) / 2;
+      var fsV = clamp(bw * 0.3, 9, cp ? 14.5 : 17), fsN = clamp(step * 0.12, 11, cp ? 12.5 : 13.5), ic = clamp(bw * 0.5, 14, cp ? 22 : 26);
+      var labs = L.map(function (m) { return lbSplit(m.name, step - 6, fsN, C); }), slant = labs.some(function (l) { return !l; });
+      if (slant) { // many bars: steep names, with room at the left for the first ones
+        fsN = 11.5;
+        var cut = Math.max.apply(0, L.map(function (m, i) { return tw(m.name, fsN, false, C.fam) * 0.5 + 6 - step * (i + 0.5); }));
+        if (cut > 0) { step = (W_ - cut) / n; left = cut; bw = step * 0.66; ic = clamp(step - 5, 12, 26); }
+      }
+      while (fsV > 10 && tw('0.000', fsV, true, C.fam) > step - 2) fsV -= 0.5;
+      var stand = tw('0.000', fsV, true, C.fam) > step - 2, vh = stand ? tw('0.000', fsV, true, C.fam) : fsV;   // scores stand upright when they do not fit
+      var top = vh + 12, h = cp ? 120 : narrow ? 130 : 160, base = top + h;
+      var ymax = Math.max.apply(0, L.map(function (m) { var s = m.scores[key].overall; return s.ci95 ? s.ci95[1] : s.mean; }));
+      var Y = scale(false, [0, ymax], base, top), root = S('g', null, svg);
+      var nameH = slant ? Math.max.apply(0, L.map(function (m) { return tw(m.name, fsN, false, C.fam); })) * 0.87 + fsN : Math.max.apply(0, labs.map(function (l) { return l.length; })) * fsN * 1.25;
+      var bottom = base + 12 + ic + 8 + nameH + 4;
+      // baselines: grey with stripes, so they differ from the models without colour
+      var pid = C.id + 'stripe', pat = S('pattern', { id: pid, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, F.defs);
+      S('rect', { width: 7, height: 7, fill: C.dark ? '#2b3641' : '#d6d6ce' }, pat);
+      S('rect', { width: 2.6, height: 7, fill: C.dark ? '#4b5965' : '#b3b4ae' }, pat);
+      S('line', { x1: r2(left), x2: r2(left + step * n), y1: r2(base), y2: r2(base), stroke: 'var(--pf-frame)', 'stroke-width': 1 }, root);
+      L.forEach(function (m, i) {
+        var s = m.scores[key].overall, cx = left + step * (i + 0.5), x = cx - bw / 2, y = Y(s.mean), llm = m.kind === 'llm';
+        var mk = llm && W.ModelLogos ? W.ModelLogos.maker(m.maker) : null, col = mk ? mk.color : '#6B5B95', fill = llm ? (C.dark ? lbTone(col) : col) : 'url(#' + pid + ')';
+        var t0 = n > 1 ? 0.4 * i / (n - 1) : 0, rr = Math.min(4, bw / 5), bar = 'M' + r2(x) + ' ' + r2(base) + 'V' + r2(y + rr) + 'q0 ' + -rr + ' ' + rr + ' ' + -rr + 'H' + r2(x + bw - rr) + 'q' + rr + ' 0 ' + rr + ' ' + rr + 'V' + r2(base) + 'Z';
+        F.anim(S('path', { d: bar, fill: fill }, root), 1, 'grow', { base: base, t0: t0, t1: t0 + 0.5 });
+        var ga = F.anims.length - 1, hi = s.ci95 ? Y(s.ci95[1]) : y, over = S('g', null, root);
+        if (s.ci95) {
+          whisker(C, over, cx, hi, Y(s.ci95[0]), { c: 'var(--pf-bg)', lw: 4, cap: Math.min(6, bw * 0.16) });
+          whisker(C, over, cx, hi, Y(s.ci95[0]), { c: 'var(--pf-ink)', lw: 1.5, cap: Math.min(6, bw * 0.16) });
+        }
+        var vt = stand ? T(over, cx + fsV * 0.36, hi - 6, fmtV(s.mean), { fs: fsV, bold: 1, rot: -90, cls: llm ? 'pf-ink' : 'pf-mute' })
+          : T(over, cx, hi - 7, fmtV(s.mean), { fs: fsV, bold: 1, anchor: 'middle', cls: llm ? 'pf-ink' : 'pf-mute' });
+        F.anim(over, 1, 'fade', { t0: t0 + 0.4, t1: t0 + 0.6 });
+        vt.setAttribute('style', 'font-variant-numeric:tabular-nums');
+        // logo and name
+        var g = S('g', { 'class': llm ? 'pf-ink' : 'pf-mute', transform: 'translate(' + r2(cx - ic / 2) + ' ' + r2(base + 12) + ') scale(' + r2(ic / 24) + ')', style: 'color:var(' + (llm ? '--pf-ink' : '--pf-mute') + ')' }, root);
+        g.innerHTML = lbIcon(m, C.dark);
+        var ny = base + 12 + ic + 8 + fsN * 0.8;
+        if (slant) T(root, cx + 4, ny - 2, m.name, { fs: fsN, anchor: 'end', rot: -60, cls: llm ? 'pf-ink' : 'pf-mute' });
+        else labs[i].forEach(function (l, k) { T(root, cx, ny + k * fsN * 1.25, l, { fs: fsN, anchor: 'middle', cls: llm ? 'pf-ink' : 'pf-mute' }); });
+        F.addTarget({ a: F.anims[ga], rx0: cx - step / 2, rx1: cx + step / 2, ry0: hi - vh - 8, ry1: bottom, x: cx, y: hi - vh - 4,
+          fx: function (o) { S('path', { d: bar, fill: 'none', stroke: 'var(--pf-ink)', 'stroke-width': 1.5 }, o); },
+          tip: function () { return RENDER.leaderboard.card(D, m); } });
+      });
+      F.stage.setAttribute('aria-label', 'Bar chart of mean NDCG@10 over six datasets. ' + L.map(function (m) { return m.name + ' ' + fmtV(m.scores[key].overall.mean); }).join(', ') + '. Use the arrow keys for details.');
+      return { h: bottom };
+    }
+  };
+
   /* ---------- public API ---------- */
   function render(el, id, opts) {
     if (typeof el === 'string') el = DOC.querySelector(el);
@@ -2203,6 +2287,7 @@
       if ('href' in d) o.href = d.href || null;
       if (d.ensemble === 'false') o.ensemble = false;
       if (d.ground) o.ground = d.ground;
+      if ('compact' in d) o.compact = d.compact !== 'false';
       if (d.note != null) o.note = d.note === 'false' ? false : d.note;
       if (d.footer === 'false') o.footer = false;
       if (d.labels) o.labels = d.labels.split(',').map(function (x) { return x.trim(); });
@@ -2222,5 +2307,5 @@
     return { theme: CFG.theme, buildScale: CFG.build };
   }
   W.PaperFigs = { render: render, autoMount: autoMount, redrawAll: redrawAll, config: config, figures: function () { return Object.keys(RENDER); },
-    version: '0.8.0', _util: { fmtN: fmtN, lift: lift, tickFmt: tickFmt }, _R: RENDER };
+    version: '0.9.0', _util: { fmtN: fmtN, lift: lift, tickFmt: tickFmt, fmtV: fmtV, usd: usd, tone: lbTone, showTip: showTip, hideTip: hideTip }, _R: RENDER };
 })(window);

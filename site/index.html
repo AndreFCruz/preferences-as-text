@@ -11,6 +11,9 @@
 <meta property="og:description" content="A zero-shot LLM given item descriptions and a user's past reviews is competitive with collaborative filtering trained on around one million interactions.">
 <meta property="og:image" content="https://andrefcruz.github.io/preferences-as-text/img/og_fig1.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/paperfigs.css">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -28,7 +31,6 @@ main>.braid+.band{border-top-color:transparent}
   .js .braid svg{clip-path:inset(0 100% 0 0)}
   .js .braid.in svg{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.4,0,.2,1)}
 }
-.ks-fig .ks-link svg{width:.72em;height:.72em;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .rail,.progress{display:none}
 @media (min-width:1240px){
   /* the braids fade out before the window's edges, so the rail's ticks stay on clear ground */
@@ -58,6 +60,7 @@ main>.braid+.band{border-top-color:transparent}
 .ks-fig .ks-and{display:block}
 .ks-fig [data-pf-count],.ks-fig .ks-nb{white-space:nowrap}
 .ks-fig .ks-h{font-size:clamp(.79rem,3.54vw,.84rem)}
+@media(min-width:921px){.ks-fig .ks-h{font-size:.98rem}}
 @media(max-width:355px){.ks-fig .ks-and{display:inline}}
 :root[data-theme="dark"] .ks-fig .ks-h{--int:#67cccc;--txt:#cd8682;--cat:#ffbc48}
 .ks-fig .ks-cf{font-weight:600;color:var(--int)}
@@ -69,9 +72,9 @@ main>.braid+.band{border-top-color:transparent}
 
 <header class="topbar" id="top">
  <div class="tb">
-  <a class="tb-name" href="index.html">A Description is Worth a Million Clicks</a>
-  <nav class="tb-anchors" aria-label="Sections"><a href="#summary">Summary</a><a href="#examples">Example users</a><a href="#model">Models</a><a href="#findings">Results</a><a href="#code">Code and data</a><a href="#cite">Citation</a></nav>
-  <nav class="tb-pages" aria-label="Site"><a href="index.html" aria-current="page">Paper</a><a href="benchmark.html">Benchmark</a><a href="notebooks.html">Notebooks</a></nav>
+  <a class="tb-name" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 1h16a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><g><path d="M7 8.5h17"/><path d="M7 15h7"/><path d="M7 21.5h5"/></g><path class="pointer" transform="translate(16.5 11.5) scale(1.05)" d="M0 0V14.6L3.5 11.2 5.9 16.3 8.7 15 6.3 10 11 9.7Z"/></svg><span>A Description is Worth a Million Clicks</span></a>
+  <nav class="tb-anchors" aria-label="Sections"><a href="#summary">Summary</a><a href="#examples">Example users</a><a href="#model">Representations</a><a href="#findings">Results</a><a href="#textprefbench">Benchmark</a><a href="#code">Code and data</a><a href="#cite">Citation</a></nav>
+  <nav class="tb-pages" aria-label="Site"><a href="index.html" aria-current="page">Paper</a><a href="benchmark.html">TextPrefBench</a></nav>
   <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><span class="to-dark"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a7.9 7.9 0 1 0 10.2 10.2Z"/></svg></span><span class="to-light"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 7.9a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5"/></svg></span></button>
  </div>
 </header>
@@ -105,7 +108,6 @@ main>.braid+.band{border-top-color:transparent}
     <p class="ks-h"><span class="ks-cf">CF</span> matches a <span class="ks-nb">zero-shot <span class="ks-llm">LLM</span></span> at <b>≈1M interactions</b>.
       <span class="ks-and" data-pf-note="ensemble"><span class="ks-llm">Text</span> + <span class="ks-tags">tags from users’ text</span> is unbeaten on <span data-pf-count>5 of 6</span> datasets.</span></p>
     <div class="ks-mount" data-paperfig="fig1mini" data-href="#findings"></div>
-    <a class="ks-link" href="#findings">Results<svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M6 1.5v8.4M2.6 6.6 6 10l3.4-3.4"/></svg></a>
   </aside>
   <ul>
     <li><b>Text is competitive with abundant interaction data.</b> The zero-shot text model outperforms collaborative filtering until it reaches approximately one million training interactions (<a href="#fig4">Fig. 4</a>).</li>
@@ -589,20 +591,20 @@ main>.braid+.band{border-top-color:transparent}
  <div class="wrap">
   <div class="tri" style="--rows:2">
     <div class="gutter">
-      <h2 class="band-label" id="h-model">Models</h2>
+      <h2 class="band-label" id="h-model">Preference representations</h2>
       <span></span>
     </div>
     <article class="col c-int" aria-label="Interactions model">
       <div class="cell colhead"><span class="h">Interactions</span></div>
-      <div class="cell small"><p class="mname">Collaborative filtering (implicit ALS)</p><p>Interactions of up to millions of other users.</p></div>
+      <div class="cell small"><p class="mname">Collaborative filtering (implicit ALS)</p><p>Up to a million interactions from other users.</p></div>
     </article>
     <article class="col c-cat" aria-label="Categorical model">
       <div class="cell colhead"><span class="h">Categorical</span></div>
-      <div class="cell small"><p class="mname">MLP on tags</p><p>The user's LLM-written tags and each item's nearest tags.</p></div>
+      <div class="cell small"><p class="mname">MLP on tags</p><p>LLM-written user tags and items' nearest tags.</p></div>
     </article>
     <article class="col c-txt" aria-label="Text model">
       <div class="cell colhead"><span class="h">Text</span></div>
-      <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and the item description.</p></div>
+      <div class="cell small"><p class="mname">Zero-shot LLM (GPT-5)</p><p>The user's text profile and item description.</p></div>
     </article>
     <div class="wide" style="margin-top:18px">
       <figure class="fig" id="fig2">
@@ -696,13 +698,26 @@ main>.braid+.band{border-top-color:transparent}
  </div>
 </section>
 
+<!-- ======================= 4. TEXTPREFBENCH ======================= -->
+<section class="band" id="textprefbench" aria-labelledby="h-tpb">
+ <div class="wrap tpb">
+  <div class="tpb-text">
+    <h2 class="band-label typed" id="h-tpb">TextPrefBench</h2>
+    <p>Predict user choices from text profiles.</p>
+    <p class="tpb-note">Benchmark results, mean NDCG@10 over six datasets. The candidate lists differ from the paper’s, so the scores do too.</p>
+    <p class="toplinks"><a href="benchmark.html">See the leaderboard</a></p>
+  </div>
+  <div class="pfmount" data-paperfig="leaderboard" data-compact data-caption="false" data-controls="false" data-footer="false"><p class="mf-nojs">See the <a href="benchmark.html">leaderboard</a>.</p></div>
+ </div>
+</section>
+
 <!-- ======================= 5. DELIVERABLES ======================= -->
 <section class="band deliv" id="code" aria-labelledby="h-code">
  <div class="wrap">
   <div class="tri" style="--rows:2">
     <div class="gutter"><h2 class="band-label" id="h-code">Code and data</h2><span></span></div>
-    <article class="col c-neu"><div class="cell colhead"><span class="h">Benchmark</span></div>
-      <div class="cell small"><p><a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">Hugging Face</a></p><p>User histories, tags and profiles, with candidate lists, an evaluator and reference models. See the <a href="benchmark.html">Benchmark page</a>.</p><p class="what">CC BY 4.0 (benchmark content), MIT (code)</p></div></article>
+    <article class="col c-neu"><div class="cell colhead"><span class="h">TextPrefBench</span></div>
+      <div class="cell small"><p><a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">Hugging Face</a></p><p>User histories, tags and profiles, with candidate lists, an evaluator and reference models. See the <a href="benchmark.html">leaderboard</a>.</p><p class="what">CC BY 4.0 (benchmark content), MIT (code)</p></div></article>
     <article class="col c-neu"><div class="cell colhead"><span class="h">Code</span></div>
       <div class="cell small"><p><a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener">GitHub</a></p><p>Pipeline: profiles, tags, training pairs, evaluation of every model; approximate end-to-end reproduction.</p><p class="what">MIT</p></div></article>
     <article class="col c-neu"><div class="cell colhead"><span class="h">Replication data</span></div>
@@ -733,14 +748,15 @@ main>.braid+.band{border-top-color:transparent}
 
 <footer>
   <div class="wrap">
-    <span>Page code: MIT. Example data: CC BY 4.0; titles and other source content under the terms of their sources. Type: IBM Plex (SIL Open Font License 1.1).</span>
+    <span>Page code: MIT. Example data: CC BY 4.0; titles and other source content under the terms of their sources. Model logos: Lobe Icons (MIT), trademarks of their owners. Type: IBM Plex (SIL Open Font License 1.1) and Special Elite (Apache License 2.0).</span>
   </div>
 </footer>
-<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#summary"><span>Summary</span></a><a href="#examples"><span>Example users</span></a><a href="#model"><span>Models</span></a><a href="#findings"><span>Results</span></a><a href="#code"><span>Code and data</span></a><a href="#cite"><span>Citation</span></a></nav>
+<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#summary"><span>Summary</span></a><a href="#examples"><span>Example users</span></a><a href="#model"><span>Preference representations</span></a><a href="#findings"><span>Results</span></a><a href="#textprefbench"><span>TextPrefBench</span></a><a href="#code"><span>Code and data</span></a><a href="#cite"><span>Citation</span></a></nav>
 <div class="progress" aria-hidden="true"></div>
 <script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle"),k="preferences-as-text:theme";function show(){b.setAttribute("aria-pressed",r.getAttribute("data-theme")==="dark"?"true":"false")}show();b.addEventListener("click",function(){var dark=r.getAttribute("data-theme")!=="dark";if(dark)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem(k,dark?"dark":"light")}catch(e){}show()});window.addEventListener("pageshow",function(e){if(!e.persisted)return;var t=null;try{t=localStorage.getItem(k)}catch(x){}if(t==="dark")r.setAttribute("data-theme","dark");else if(t==="light")r.removeAttribute("data-theme");show()})})();</script>
-<script src="js/quiz.js"></script>
 <script src="data/paperfigs-data.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
 <script>
 (function(){

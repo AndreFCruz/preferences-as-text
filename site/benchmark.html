@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benchmark · A Description is Worth a Million Clicks</title>
-<meta name="description" content="A Description is Worth a Million Clicks and its benchmark for ranking items from interactions, tags and text.">
+<title>TextPrefBench · Predict user choices from text profiles</title>
+<meta name="description" content="TextPrefBench: predict user choices from text profiles. A leaderboard over six Amazon and Goodreads datasets.">
 <meta name="color-scheme" content="light">
 <script>try{if(localStorage.getItem("preferences-as-text:theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}document.documentElement.classList.add("js")</script>
-<meta property="og:title" content="A Description is Worth a Million Clicks">
-<meta property="og:description" content="A zero-shot LLM given item descriptions and a user's past reviews is competitive with collaborative filtering trained on around one million interactions.">
+<meta property="og:title" content="TextPrefBench">
+<meta property="og:description" content="Predict user choices from text profiles.">
 <meta property="og:image" content="https://andrefcruz.github.io/preferences-as-text/img/og_fig1.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/paperfigs.css">
+<link rel="preload" href="fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/how-it-works.css">
 <style>
 /* braid separators, section rail, reading-progress line: as on index.html */
 :root{--int-on:#5fbdb7;--cat-on:#f0b040;--txt-on:#e2726c;--rail-tick:rgba(20,32,45,.36);--rail-cur:var(--ink);--rail-ink:var(--ink2);--rail-chip:var(--panel);--rail-chip-line:var(--line)}
@@ -97,153 +102,134 @@ main>.braid+.band{border-top-color:transparent}
 .qtabs button:focus-visible,.copy:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 @media (pointer:coarse){ .qtabs{gap:0 22px} .qtabs button,.copy{min-height:44px;padding:0 10px;margin:0 -10px;font-size:.84rem} .cb-bar .copy{margin-right:-10px} }
 
-/* code: a tonal panel with a slim bar (label, Copy), the code, then the output on the page's ground */
-.codebox,.nb-cell{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.cb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px;padding:4px 16px 0}
-.cb-bar .codehead{margin:0;font-size:.8rem;line-height:1.4;color:var(--ink2)}
-.cb-bar .copy{flex:none;margin-left:auto}
-.codebox pre,.nb-cell pre.nb-in{display:block;margin:0;padding:6px 16px 16px;background:transparent;border:0;border-radius:0;overflow-x:auto;font-size:.8rem;line-height:1.62;color:var(--ink);-moz-tab-size:4;tab-size:4}
-.codebox pre:focus-visible,.nb-cell pre:focus-visible,.nb-df:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
-.py .k,.nb-in .k{color:var(--hl-k);font-weight:500}
-.py .s,.nb-in .s{color:var(--hl-s)}
-.py .m,.nb-in .m{color:var(--hl-m)}
-.py .b,.nb-in .b{color:var(--hl-b)}
-.py .c,.nb-in .c{color:var(--hl-c)}
-@media (max-width:820px){ .cb-bar{padding:2px 12px 0} .codebox pre,.nb-cell pre.nb-in{padding:6px 12px 14px;font-size:.74rem} }
-@media (pointer:coarse){ .cb-bar{min-height:44px;padding-top:0} .codebox pre,.nb-cell pre.nb-in{padding-top:2px} }
-
 footer{padding:22px 0 44px}
 @media print{ .copy,.qtabs{display:none!important} }
 
-/* the one dark band: Task, with the diagram on the band's own ground */
+/* page header, then the chart in the first screen */
+.masthead.sub{padding-top:40px;padding-bottom:30px}
+.masthead.sub .lede{margin-top:.9rem;font-size:1.3rem;line-height:1.45;color:var(--ink2)}
+main>#leaderboard{padding-top:34px}
+#leaderboard .gutter{margin-bottom:18px}
+#leaderboard .band-label small{display:block;margin:8px 0 0}
+
+/* leaderboard table */
+.lb-box{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 20px 12px}
+.lb-box>.source:first-child{margin:8px 0 4px}
+.lb-tabs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
+.lb-tabs [hidden]{display:none}
+.qtabs button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.lb-box .tablewrap{margin:2px 0 0}
+table.ref{font-size:.92rem;min-width:0;font-variant-numeric:tabular-nums}
+table.ref th,table.ref td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+table.ref thead th{padding:6px 10px;font-size:.8rem;border-bottom:1px solid var(--ink);vertical-align:bottom}
+table.ref tbody tr:last-child>*{border-bottom:0}
+table.ref tbody th .note{font-size:.76rem;margin-top:1px}
+table.ref td b{font-weight:500}
+.lb-table thead .lb-m{text-align:left}
+.lb-table .lb-rank{width:2.4rem;padding-left:0;padding-right:4px;text-align:left;color:var(--ink3)}
+.lb-table .is-llm .lb-rank{font-size:1.1rem;font-weight:600;color:var(--ink)}
+.lb-table .is-base td,.lb-table .is-base .lb-name{color:var(--ink3)}
+.lb-table .is-llm .lb-name{font-weight:600}
+.lb-name{display:flex;align-items:center;gap:11px;min-height:32px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:help}
+.lb-name svg{flex:none;width:24px;height:24px}
+.lb-name small{display:block;font-size:.76rem;font-weight:400;color:var(--ink3)}
+.lb-name:focus-visible,.lb-cost-b:focus-visible,.sort:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.lb-overall .lb-ndcg10{width:38%}
+.lb-overall td.lb-ndcg10{white-space:nowrap}
+.lb-overall td.lb-ndcg10 b{font-weight:600}
+.lb-cost-b{margin:0;padding:0 0 1px;border:0;border-bottom:1px dotted var(--ink3);background:none;color:inherit;font:inherit;cursor:help}
+.lb-datasets{font-size:.86rem!important}
+.lb-datasets th,.lb-datasets td{padding-left:8px!important;padding-right:8px!important}
+.lb-datasets .pm{display:block;line-height:1.2;font-size:.8em}
+.sort{display:flex;align-items:flex-end;justify-content:flex-end;gap:4px;width:100%;min-height:28px;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.sort .arrow{color:var(--ink3);line-height:1.2}
+.sort:hover,th[aria-sort] .sort,th[aria-sort] .arrow{color:var(--link)}
+@media (max-width:820px){
+  .lb-box{padding:4px 12px 10px}
+  table.ref{font-size:.84rem}
+  table.ref th,table.ref td,table.ref thead th{padding-left:5px;padding-right:5px}
+  table.ref th:last-child,table.ref td:last-child{padding-right:0}
+  .lb-table .lb-rank{width:1.5rem}
+  .lb-name{gap:8px;min-height:44px} .lb-name svg{width:20px;height:20px}
+  .lb-overall .pm,  .lb-overall .lb-ndcg10{width:auto}
+  .lb-overall{font-size:.8rem!important}
+  .lb-overall .lb-name{gap:6px} .lb-overall .lb-name svg{width:18px;height:18px}
+  .lb-overall .lb-rank{width:1.25rem!important;font-size:.9rem!important}
+  .lb-overall .arrow{display:none}
+  .lb-overall .lb-name{white-space:normal;line-height:1.25}
+  .lb-overall th,.lb-overall td{padding-left:3px!important;padding-right:3px!important}
+  .lb-overall td:last-child,.lb-overall th:last-child{padding-right:0!important}
+  .lb-overall .lb-rank{padding-left:0!important}
+  /* datasets scroll sideways, the model names stay */
+  .lb-datasets{min-width:640px!important}
+  .lb-datasets .lb-rank{display:none}
+  .lb-datasets .lb-m{position:sticky;left:0;z-index:1;background:var(--panel);padding-left:0!important}
+  .lb-datasets .lb-name{white-space:normal;max-width:7.6rem}
+}
+.notes{margin:14px 0 0;max-width:62rem;font-size:.78rem;line-height:1.6;color:var(--ink3)}
+.notes a{color:inherit}
+
+/* hover card */
+.pf-lbcard{max-width:280px}
+
+/* how it works: the navy band */
 .band.navy{background:var(--navy);color:var(--navy-ink2);border-top-color:var(--navy)}
 .band.navy + .band{border-top-color:transparent}
 .navy .gutter .band-label{color:var(--navy-ink)}
-.navy .prose p{color:var(--navy-ink2)}
-.navy a{color:var(--navy-link)}
-.navy code{color:var(--navy-ink)}
-.navy a:focus-visible,.navy button:focus-visible{outline-color:var(--navy-link)}
-.task-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);column-gap:56px;align-items:start}
-.task-top .prose{max-width:none}
-.task-top .prose p:last-child{margin-bottom:0}
-.navy .rule{margin:.35rem 0 0;padding:14px 18px 16px;background:var(--navy-panel);border:1px solid var(--navy-line);border-top:4px solid var(--navy-ink);border-radius:var(--r);font-size:.94rem;line-height:1.55;color:var(--navy-ink2)}
-.navy .rule b{margin-bottom:6px;font-size:.72rem;font-weight:600;letter-spacing:.13em;color:var(--navy-ink)}
-.fig2-bench{max-width:none;margin:46px 0 0}
-.navy .fig figcaption{max-width:50rem;color:var(--navy-ink3)}
-.navy .fig figcaption b{color:var(--navy-ink)}
-.fig2-bench .pf .pf-foot{margin-top:12px}
-/* the diagram's one-line tooltip: a light chip, so it stands off the dark band */
-.pf-tip,.pf-tip.pf-dark{background:#f3f3ef;color:#14202d;border:1px solid #d3d3cb;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-@media (max-width:1040px){ .task-top{grid-template-columns:minmax(0,1fr);row-gap:22px} .navy .rule{max-width:50rem} }
-@media (max-width:820px){ .fig2-bench{margin-top:30px} }
 
-/* tables: one panel, hairlines, tabular figures */
-.tpanel,#datasets .tablewrap,#datasets .refcards,.mt{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
-#datasets .tablewrap{margin:0;padding:2px 20px 4px}
-table.ref{font-size:.88rem;min-width:0;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-table.ref th,table.ref td{padding:10px 10px;border-bottom:1px solid var(--line)}
-table.ref th:first-child{padding-left:0}
-table.ref th:last-child,table.ref td:last-child{padding-right:0}
-table.ref thead th{padding:13px 10px 9px;font-size:.8rem;color:var(--ink);border-bottom:1px solid var(--ink);vertical-align:bottom}
-table.ref thead code{display:inline;margin:0;font-size:.74rem;color:var(--ink3)}
-table.ref tbody th{color:var(--ink)}
-table.ref tbody th .note{margin-top:1px;font-size:.76rem;line-height:1.4}
-table.ref td{color:var(--ink)}
-table.ref tbody tr:last-child>*{border-bottom:0}
-table.ref.stats{min-width:640px}
-table.ref.stats tbody th .note code{font-size:.72rem}
-table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--ink);text-align:left}
+.dblock{margin-top:34px;scroll-margin-top:16px}
+.dblock h3{margin:0 0 10px;font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.dblock .tablewrap{margin:0;padding:6px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.dblock th:first-child{padding-left:0}.dblock th:last-child,.dblock td:last-child{padding-right:0}
+.dblock p{margin:12px 0 0;max-width:62rem;font-size:.8rem;line-height:1.6;color:var(--ink3)}
+.dblock p + p{margin-top:4px}
+table.reps td,table.reps thead th{text-align:left!important}
+@media (max-width:820px){
+
+
+
+  .dblock .tablewrap{padding:4px 12px}
+  .dblock table.ref{font-size:.78rem;min-width:0!important}
+  .dblock table.ref :is(th,td){padding-left:4px;padding-right:4px;white-space:normal}
+  .dblock table.ref thead th{font-size:.72rem}
+  .dblock table.ref code{font-size:.68rem;overflow-wrap:break-word}
+  .dblock th:first-child{padding-left:0!important}.dblock :is(th,td):last-child{padding-right:0!important}
+  .dblock table.ref tbody th .note{font-size:.68rem}
+}
 .mk{border-radius:1px}
-.source{margin:12px 0 0;font-size:.8rem;line-height:1.5;max-width:60rem}
-.source + .source{margin-top:4px}
-.source code{font-size:.92em}
 
-/* reference results: one table, the metric chosen with quiet tabs; without the script the three tables are stacked */
-.mt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:28px;padding:8px 20px 4px}
-.mt>.qtabs{grid-area:1/1}
-.mt>.mt-key{grid-area:1/2;display:flex;flex-wrap:wrap;gap:2px 16px;min-height:30px;align-items:center;margin:0;font-family:var(--sans);font-size:.76rem;line-height:1.3;color:var(--ink3);letter-spacing:.02em}
-.mt>.mt-panels{grid-column:1/-1;min-width:0}
-.mt-key .mk{margin-right:6px}
-.mt .tablewrap{margin:0}
-.mt table.ref{min-width:716px;border-collapse:separate;border-spacing:0}
-.mt table.ref tbody tr:last-child>*{border-bottom:1px solid transparent}
-.mt-on .mt-panels{display:grid}
-.mt-on .mt-panel{grid-area:1/1;min-width:0}
-.mt-on .mt-panel:not(.on){visibility:hidden}
-.mt-on .mt-panel:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
-.mt-on table.ref caption,.mt-on .refcards .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;margin:0}
-.mt-on table.ref thead th{padding-top:6px}
-@media (max-width:1040px){
-  .mt table.ref{font-size:.82rem;min-width:0}
-  .mt table.ref th,.mt table.ref td{padding-left:6px;padding-right:6px}
-  .mt table.ref th:first-child{padding-left:0}
-  .mt table.ref th:last-child,.mt table.ref td:last-child{padding-right:0}
-  .mt table.ref .pm{font-size:.86em}
-}
-
-@media (min-width:821px) and (max-width:910px){
-  .mt table.ref th,.mt table.ref td{padding-left:4px;padding-right:4px}
-}
-
-.sort{display:flex;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-height:28px;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
-.sort .arrow{color:var(--ink3);font-size:1.05em;line-height:1}
-.sort:hover,.sort:focus-visible,th[aria-sort] .sort,th[aria-sort] .arrow{color:var(--link)}
-.sort:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.refcards .sort{justify-content:space-between;min-height:34px}
-.mt .refcards dl{grid-auto-rows:1fr}
-.refcards .note{display:block;color:var(--ink3);font-size:.76rem;line-height:1.4;margin-left:16px}
-
-/* phones: one block per dataset */
-.refcards{font-family:var(--sans)}
-#datasets .refcards{padding:0 14px}
-.refcards .cap{margin:12px 0 0;font-size:.8rem;font-weight:600;color:var(--ink);letter-spacing:0}
-.refcards section{border-top:1px solid var(--line);padding:12px 0 13px}
-.refcards section:first-of-type{border-top:0}
-.mt .refcards section:first-of-type{border-top:1px solid var(--ink)}
-.refcards h4{margin:0 0 6px;font-size:.92rem;font-weight:600;line-height:1.35}
-.refcards h4 code{display:block;margin:1px 0 0;font-size:.72rem;color:var(--ink3)}
-.refcards dl{font-size:.88rem;row-gap:5px;column-gap:14px;font-feature-settings:"tnum" 1}
-.refcards dt{min-width:0}
-.refcards dt code{font-size:.8rem}
-@media (max-width:820px){
-  .mt{grid-template-columns:minmax(0,1fr);padding:0 14px 2px}
-  /* the tabs stay in reach while the dataset blocks scroll under them */
-  .mt>.qtabs{position:sticky;top:0;z-index:3;margin:0 -14px;padding:2px 14px 0;background:var(--panel);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
-  .mt>.mt-key{grid-area:auto;padding:8px 0}
-  .mt:not(.mt-on)>.mt-key{padding-bottom:0}
-}
-
-/* the benchmark's tables by representation: a panel with a row label at the left */
-.t3{display:grid;grid-template-columns:8.5rem repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:28px;padding:22px 24px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
-.t3>*{grid-row:1/span 4;display:grid;grid-template-rows:subgrid;align-content:start}
-.t3 .col>.cell{padding:12px 0 13px}
-.t3 .col>.colhead{padding-bottom:12px}
-.t3 .col>.cell .dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.t3 .cell code{padding:0;background:none;font-size:.84rem;overflow-wrap:anywhere}
-.t3 .cell ul.plain li{margin:0 0 4px}
-.t3 .cell ul.plain li:last-child{margin-bottom:0}
-.t3-labs span{padding-top:15px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
-.t3-labs span + span{border-top:1px solid var(--line)}
-.t3-labs span:first-child{border-top:4px solid transparent}
-.tables-note{margin:14px 0 0;font-size:.84rem;line-height:1.55;max-width:60rem}
-@media (max-width:1040px){ .t3{grid-template-columns:6.4rem repeat(3,minmax(0,1fr));column-gap:20px;padding:18px 18px 12px} }
-@media (max-width:820px){
-  .t3{display:block;padding:4px 16px 14px}
-  .t3>*{display:block}
-  .t3 .t3-labs{display:none}
-  .t3 .col{margin-top:16px}
-  .t3 .col>.cell{padding:9px 0 0}
-  .t3 .col>.cell+.cell{border-top:0}
-  .t3 .col>.cell .dt{position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal}
-}
-
-/* load and evaluate */
-.snippet{margin-top:0}
-.codebox .see{margin:0;padding:11px 16px 13px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg)}
-.codebox .see b{margin-bottom:3px;font-size:.7rem;letter-spacing:.1em;color:var(--ink3)}
-.codebox .see code{font-size:.78rem;line-height:1.55;color:var(--ink2)}
-@media (max-width:820px){ .codebox .see{padding:10px 12px 12px} .codebox .see code{font-size:.74rem} }
-.oneline{max-width:50rem}
+/* a quiet, centred page: title, one line, chart, table */
+.masthead.sub{display:block;padding-top:46px;padding-bottom:8px;text-align:center}
+.masthead.sub .lede{margin:.7rem auto 0;font-size:1.12rem;text-wrap:balance}
+.masthead.sub .toplinks.quiet{justify-content:center;gap:4px 24px;margin:12px 0 0;max-width:none}
+.toplinks.quiet a,.toplinks.quiet a:first-child{min-height:32px;padding:0;gap:7px;border:0;background:none;color:var(--ink3);font-size:.84rem;font-weight:400}
+.toplinks.quiet a:hover,.toplinks.quiet a:first-child:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+main>#leaderboard{border-top:0;padding-top:26px}
+.tri>.gutter{text-align:center;margin-bottom:26px}
+.gutter .band-label{font-size:1.6rem;letter-spacing:-.02em}
+main>.band{padding-top:56px;padding-bottom:64px}
+.lb-box{margin-top:30px;padding:0;background:none;border:0}
+.lb-tabs{justify-content:flex-end}
+.lb-tabs .qtabs:last-child{order:-1;margin-right:auto}
+.lb-overall .lb-ndcg10{width:auto}
+.sort .arrow{visibility:hidden}
+th[aria-sort] .arrow,.sort:is(:hover,:focus-visible) .arrow{visibility:visible}
+.notes{max-width:none;text-align:center;text-wrap:balance}
+.uses{margin:0 auto;max-width:44rem;text-align:center;font-size:.98rem;line-height:1.6;color:var(--ink2);text-wrap:balance}
+.dblock h3{font-size:1rem;letter-spacing:-.005em;margin-bottom:2px}
+.dblock .tablewrap{padding:0;background:none;border:0}
+.lb-datasets .lb-m{background:var(--bg)}
+@media (max-width:820px){ .masthead.sub{padding-top:26px} .masthead.sub .lede{font-size:1rem} .lb-datasets .lb-m{background:var(--bg)!important} .dblock .tablewrap{padding:0} }
+@media (max-width:820px){ .lb-overall .pm{display:none} .dblock table.reps tbody th{white-space:nowrap} .mk{margin-right:5px} }
+.nbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;list-style:none;margin:0;padding:0}
+.nbs a{display:block;height:100%;padding:12px 0 14px;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.nbs b{display:block;font-size:.95rem;font-weight:500}
+.nbs b::after{content:" \2197";color:var(--ink3)}
+.nbs span{font-size:.8rem;color:var(--ink3)}
+.nbs a:hover b{color:var(--link);text-decoration:underline;text-underline-offset:.25em}
+.dblock h3 + .nbs{margin-top:8px}
+@media (max-width:820px){ .nbs{grid-template-columns:minmax(0,1fr)} .nbs li + li a{border-top-color:var(--line)} }
+.sort small{display:block;white-space:nowrap;font-size:.88em;font-weight:400;line-height:1.2;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -251,18 +237,18 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
 
 <header class="topbar" id="top">
  <div class="tb">
-  <a class="tb-name" href="index.html">A Description is Worth a Million Clicks</a>
-  <nav class="tb-anchors" aria-label="Sections"><a href="#task">Task</a><a href="#datasets">Datasets</a><a href="#tables">Tables</a><a href="#evaluate">Load and evaluate</a><a href="#reference">Reference results</a><a href="#licence">Licence</a></nav>
-  <nav class="tb-pages" aria-label="Site"><a href="index.html">Paper</a><a href="benchmark.html" aria-current="page">Benchmark</a><a href="notebooks.html">Notebooks</a></nav>
+  <a class="tb-name" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 1h16a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><g><path d="M7 8.5h17"/><path d="M7 15h7"/><path d="M7 21.5h5"/></g><path class="pointer" transform="translate(16.5 11.5) scale(1.05)" d="M0 0V14.6L3.5 11.2 5.9 16.3 8.7 15 6.3 10 11 9.7Z"/></svg><span>A Description is Worth a Million Clicks</span></a>
+  <nav class="tb-pages" aria-label="Site"><a href="index.html">Paper</a><a href="benchmark.html" aria-current="page">TextPrefBench</a></nav>
   <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><span class="to-dark"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a7.9 7.9 0 1 0 10.2 10.2Z"/></svg></span><span class="to-light"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 7.9a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5"/></svg></span></button>
  </div>
 </header>
 <header class="wrap masthead sub">
   <div class="mh-main">
     <p class="kicker"><a href="index.html">A Description is Worth a <em>Million Clicks</em></a></p>
-    <h1>Benchmark</h1>
+    <h1 class="typed">TextPrefBench</h1>
   </div>
-    <p class="toplinks">
+  <p class="lede">Predict user choices from text profiles.</p>
+    <p class="toplinks quiet">
       <a href="https://ssrn.com/abstract=7733660" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M14 2.9H6.6A1.7 1.7 0 0 0 4.9 4.6v14.8a1.7 1.7 0 0 0 1.7 1.7h10.8a1.7 1.7 0 0 0 1.7-1.7V8L14 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M14 2.9V8h5.1"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.6 12.6h6.8M8.6 16.3h6.8"/></svg>Paper</a>
       <a href="https://github.com/AndreFCruz/preferences-as-text" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
       <a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg>Hugging Face</a>
@@ -270,358 +256,85 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
 </header>
 
 <main>
-<!-- ======================= TASK ======================= -->
-<div class="braid to-navy" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
-<section class="band navy" id="task" aria-labelledby="h-task">
+<!-- ======================= LEADERBOARD ======================= -->
+<section class="band" id="leaderboard" aria-labelledby="h-leaderboard">
  <div class="wrap">
   <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-task">Task</h2></div>
     <div class="wide r1">
-      <div class="task-top">
-        <div class="prose">
-        <p>Rank items from a user’s interactions, tags or text profile. GPT-5 wrote the tags and profiles for <code>test</code> users and GPT-5 mini for <code>train</code> users. See the <a href="index.html#examples">examples</a>.</p>
-        <p>Each list contains 3 to 10 held-out items the user interacted with and 40 sampled items with no recorded interaction. Fit and tune on <code>train</code>. Report AUC, NDCG@10 and MRR on <code>test</code>, averaged over users.</p>
+      <h2 class="sr" id="h-leaderboard">Leaderboard</h2>
+      <div class="pfmount" data-paperfig="leaderboard" data-caption="false" data-controls="false" data-footer="false"><p class="mf-nojs">Scores: <a href="data/leaderboard.json">data/leaderboard.json</a>.</p></div>
+      <div id="reference" class="lb-box" data-leaderboard><p class="source">Results for each dataset: <a href="data/leaderboard.json">data/leaderboard.json</a>.</p></div>
+      <p class="notes">Mean NDCG@10 over six datasets, with 95% confidence intervals. Striped bars are baselines. <span data-agreement></span> <span data-run-notes></span></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<div class="braid to-navy" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
+<section class="band navy" id="how" aria-labelledby="h-how">
+ <div class="wrap">
+  <div class="tri" style="--rows:1">
+    <div class="gutter"><h2 class="band-label" id="h-how">How it works</h2></div>
+    <div class="wide r1">
+      <div data-how-it-works>
+        <div class="hiw-fallback">
+          <p>When a reader rates a book, its ID goes into their interaction history. An LLM summarizes their past reviews as a text profile and a set of tags.</p>
+          <p>In this example, we mix ten books the reader picked with 40 randomly sampled books. An LLM scores each book description separately against the reader’s profile and recommends the top ten.</p>
+          <p>We compare the recommendations with the books the reader actually chose.</p>
         </div>
-        <p class="rule"><b>Rule</b>Score each user–item pair independently of the other candidates. The composition of a list can reveal its labels.</p>
       </div>
     </div>
   </div>
  </div>
 </section>
 
-<!-- ======================= DATASETS ======================= -->
+<!-- ======================= USE IT ======================= -->
 <div class="braid from-navy" aria-hidden="true"><svg focusable="false"><use href="#bd-s" class="b-int" x="-180"/><use href="#bd-s" class="b-cat" x="-120"/><use href="#bd-s" class="b-txt" x="-60"/></svg></div>
-<section class="band" id="datasets" aria-labelledby="h-datasets">
- <div class="wrap">
-  <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-datasets">Datasets</h2></div>
-    <div class="wide r1">
-      <!-- generated:stats:begin -->
-<div class="tablewrap only-wide"><table class="ref stats"><thead><tr><th scope="col">Dataset</th><th scope="col">Users <code>test</code></th><th scope="col">Users <code>train</code></th><th scope="col">Test pairs</th><th scope="col">Train pairs</th><th scope="col">Items</th></tr></thead><tbody><tr><th scope="row">Movies &amp; TV<span class="note">Amazon Reviews 2023 · <code>amazon_movies_tv</code></span></th><td>990</td><td>992</td><td>49,462</td><td>49,560</td><td>72,568</td></tr><tr><th scope="row">Toys &amp; Games<span class="note">Amazon Reviews 2023 · <code>amazon_toys_games</code></span></th><td>995</td><td>992</td><td>49,742</td><td>49,593</td><td>73,638</td></tr><tr><th scope="row">Digital Music<span class="note">Amazon Reviews 2023 · <code>amazon_digital_music</code></span></th><td>985</td><td>986</td><td>49,193</td><td>49,256</td><td>103,806</td></tr><tr><th scope="row">Fantasy &amp; Paranormal<span class="note">Goodreads · <code>goodreads_fantasy_paranormal</code></span></th><td>997</td><td>994</td><td>49,826</td><td>49,668</td><td>42,303</td></tr><tr><th scope="row">History &amp; Biography<span class="note">Goodreads · <code>goodreads_history_biography</code></span></th><td>986</td><td>992</td><td>49,280</td><td>49,561</td><td>51,573</td></tr><tr><th scope="row">Mystery, Thriller &amp; Crime<span class="note">Goodreads · <code>goodreads_mystery_thriller_crime</code></span></th><td>999</td><td>999</td><td>49,931</td><td>49,919</td><td>49,289</td></tr></tbody></table></div>
-<div class="refcards only-phone"><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl><dt>Users <code>test</code></dt><dd>990</dd><dt>Users <code>train</code></dt><dd>992</dd><dt>Test pairs</dt><dd>49,462</dd><dt>Train pairs</dt><dd>49,560</dd><dt>Items</dt><dd>72,568</dd></dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl><dt>Users <code>test</code></dt><dd>995</dd><dt>Users <code>train</code></dt><dd>992</dd><dt>Test pairs</dt><dd>49,742</dd><dt>Train pairs</dt><dd>49,593</dd><dt>Items</dt><dd>73,638</dd></dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl><dt>Users <code>test</code></dt><dd>985</dd><dt>Users <code>train</code></dt><dd>986</dd><dt>Test pairs</dt><dd>49,193</dd><dt>Train pairs</dt><dd>49,256</dd><dt>Items</dt><dd>103,806</dd></dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl><dt>Users <code>test</code></dt><dd>997</dd><dt>Users <code>train</code></dt><dd>994</dd><dt>Test pairs</dt><dd>49,826</dd><dt>Train pairs</dt><dd>49,668</dd><dt>Items</dt><dd>42,303</dd></dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl><dt>Users <code>test</code></dt><dd>986</dd><dt>Users <code>train</code></dt><dd>992</dd><dt>Test pairs</dt><dd>49,280</dd><dt>Train pairs</dt><dd>49,561</dd><dt>Items</dt><dd>51,573</dd></dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl><dt>Users <code>test</code></dt><dd>999</dd><dt>Users <code>train</code></dt><dd>999</dd><dt>Test pairs</dt><dd>49,931</dd><dt>Train pairs</dt><dd>49,919</dd><dt>Items</dt><dd>49,289</dd></dl></section></div>
-<p class="source">Each pair is one user and one candidate item. Users can appear in more than one category. Evaluate each dataset independently.</p>
-<!-- generated:stats:end -->
-    </div>
-  </div>
- </div>
-</section>
-
-<!-- ======================= TABLES ======================= -->
-<section class="band" id="tables" aria-labelledby="h-tables">
- <div class="wrap">
-  <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-tables">Tables</h2></div>
-    <div class="wide r1">
-     <div class="t3">
-      <div class="t3-labs" aria-hidden="true"><span></span><span>User</span><span>Items</span><span>Model</span></div>
-    <article class="col c-int" aria-label="Interactions">
-      <div class="cell colhead"><span class="h">Interactions</span></div>
-      <div class="cell small"><span class="dt">User</span><code>history</code></div>
-      <div class="cell small"><span class="dt">Items</span><code>cooccurrences</code></div>
-      <div class="cell small"><span class="dt">Model</span><code>item_als.py</code></div>
-    </article>
-    <article class="col c-cat" aria-label="Categorical">
-      <div class="cell colhead"><span class="h">Categorical</span></div>
-      <div class="cell small"><span class="dt">User</span><code>profiles.tags</code></div>
-      <div class="cell small"><span class="dt">Items</span><code>item_tags</code></div>
-      <div class="cell small"><span class="dt">Model</span><code>categorical_mlp.py</code></div>
-    </article>
-    <article class="col c-txt" aria-label="Text">
-      <div class="cell colhead"><span class="h">Text</span></div>
-      <div class="cell small"><span class="dt">User</span><code>profiles.profile_text</code></div>
-      <div class="cell small"><span class="dt">Items</span><code>item_descriptions</code></div>
-      <div class="cell small"><span class="dt">Model</span><code>text_llm.py</code></div>
-    </article>
-     </div>
-     <p class="tables-note">The <code>candidates</code> table lists <code>user_id</code>, <code>item_id</code> and <code>label</code>. A label of 1 marks a held-out interaction. Each dataset and table has its own configuration, such as <code>amazon_movies_tv.candidates</code>.</p>
-     <p class="tables-note">All three models run with the benchmark files. <code>als.py</code> scores the fitted reference factors. The <a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">dataset card</a> explains how to add community reviews to the text model.</p>
-    </div>
-  </div>
- </div>
-</section>
-
-<!-- ======================= LOAD AND EVALUATE ======================= -->
 <section class="band" id="evaluate" aria-labelledby="h-evaluate">
  <div class="wrap">
   <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-evaluate">Load and evaluate</h2></div>
+    <div class="gutter"><h2 class="band-label" id="h-evaluate">The data</h2></div>
     <div class="wide r1">
-      <div class="snippet codebox">
-          <div class="cb-bar"><p class="codehead">Tag overlap on Movies &amp; TV. Install datasets, pandas, NumPy and PyArrow.</p></div>
-<pre class="py" tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">evaluate</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>  <span class="c1"># evaluate.py of this repository</span>
-
-<span class="n">repo</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()),</span> <span class="s2">&quot;amazon_movies_tv&quot;</span>
-<span class="n">cand</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.candidates&quot;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
-<span class="n">prof</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.profiles&quot;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
-<span class="n">tags</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.item_tags&quot;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">&quot;items&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
-<span class="n">tags</span> <span class="o">=</span> <span class="n">tags</span><span class="p">[</span><span class="n">tags</span><span class="o">.</span><span class="n">vocabulary</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span><span class="p">]</span>
-<span class="n">user_tags</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">prof</span><span class="o">.</span><span class="n">user_id</span><span class="p">,</span> <span class="n">prof</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">set</span><span class="p">)))</span>
-<span class="n">item_tags</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">item_id</span><span class="p">,</span> <span class="n">tags</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">set</span><span class="p">)))</span>
-<span class="n">cand</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">user_tags</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">item_tags</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cand</span><span class="o">.</span><span class="n">user_id</span><span class="p">,</span> <span class="n">cand</span><span class="o">.</span><span class="n">item_id</span><span class="p">)]</span>
-<span class="n">per_user</span><span class="p">,</span> <span class="n">means</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">cand</span><span class="p">[[</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;item_id&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">]])</span>
-<span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">means</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span></code></pre>
-          <!-- generated:snippet-output:begin -->
-<div class="see"><b>Output</b><code>{&#x27;auc&#x27;: 0.5776, &#x27;ndcg@10&#x27;: 0.3618, &#x27;mrr&#x27;: 0.6911, &#x27;n_users&#x27;: 990}</code></div>
-<!-- generated:snippet-output:end -->
-      </div>
-    </div>
-  </div>
- </div>
-</section>
-
-<!-- ======================= REFERENCE RESULTS ======================= -->
-<section class="band" id="reference" aria-labelledby="h-reference">
- <div class="wrap">
-  <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-reference">Reference results</h2></div>
-    <div class="wide r1">
-      <p class="source" style="margin:0 0 12px">The benchmark uses different candidate lists and tie handling from the paper.</p>
-      <div class="mt" id="ref-metrics" data-label="Metric">
-        <p class="mt-key"><span><i class="mk mk-int" aria-hidden="true"></i>uses interactions</span><span><i class="mk mk-cat" aria-hidden="true"></i>uses tags</span><span><i class="mk mk-txt" aria-hidden="true"></i>uses text</span></p>
-        <div class="mt-panels">
-        <div class="mt-panel" id="ref-ndcg" data-tab="NDCG@10">
-<!-- generated:ref-ndcg:begin -->
-<div class="tablewrap only-wide"><table class="ref"><caption>NDCG@10, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.549<span class="pm"> ± 0.043</span></td><td>0.574<span class="pm"> ± 0.049</span></td><td>0.630<span class="pm"> ± 0.038</span></td><td>0.443<span class="pm"> ± 0.042</span></td><td>0.451<span class="pm"> ± 0.033</span></td><td>0.425<span class="pm"> ± 0.042</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.538<span class="pm"> ± 0.042</span></td><td>0.559<span class="pm"> ± 0.048</span></td><td>0.679<span class="pm"> ± 0.035</span></td><td>0.468<span class="pm"> ± 0.037</span></td><td>0.438<span class="pm"> ± 0.036</span></td><td>0.446<span class="pm"> ± 0.038</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.535<span class="pm"> ± 0.013</span></td><td>0.569<span class="pm"> ± 0.016</span></td><td>0.602<span class="pm"> ± 0.013</span></td><td>0.478<span class="pm"> ± 0.013</span></td><td>0.465<span class="pm"> ± 0.013</span></td><td>0.482<span class="pm"> ± 0.013</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></th><td>0.519<span class="pm"> ± 0.013</span></td><td>0.510<span class="pm"> ± 0.013</span></td><td>0.500<span class="pm"> ± 0.014</span></td><td>0.551<span class="pm"> ± 0.013</span></td><td>0.516<span class="pm"> ± 0.013</span></td><td>0.565<span class="pm"> ± 0.014</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.362<span class="pm"> ± 0.012</span></td><td>0.382<span class="pm"> ± 0.013</span></td><td>0.413<span class="pm"> ± 0.012</span></td><td>0.242<span class="pm"> ± 0.007</span></td><td>0.267<span class="pm"> ± 0.008</span></td><td>0.254<span class="pm"> ± 0.009</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></th><td>0.306<span class="pm"> ± 0.012</span></td><td>0.235<span class="pm"> ± 0.012</span></td><td>0.292<span class="pm"> ± 0.014</span></td><td>0.368<span class="pm"> ± 0.014</span></td><td>0.360<span class="pm"> ± 0.014</span></td><td>0.385<span class="pm"> ± 0.014</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.192<span class="pm"> ± 0.010</span></td><td>0.199<span class="pm"> ± 0.011</span></td><td>0.195<span class="pm"> ± 0.011</span></td><td>0.225<span class="pm"> ± 0.012</span></td><td>0.220<span class="pm"> ± 0.012</span></td><td>0.210<span class="pm"> ± 0.012</span></td></tr>
-</tbody></table></div>
-<div class="refcards only-phone"><p class="cap">NDCG@10, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.549<span class="pm"> ± 0.043</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.538<span class="pm"> ± 0.042</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.535<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.519<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.362<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.306<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.192<span class="pm"> ± 0.010</span></dd>
-</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.574<span class="pm"> ± 0.049</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.569<span class="pm"> ± 0.016</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.559<span class="pm"> ± 0.048</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.510<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.382<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.235<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.199<span class="pm"> ± 0.011</span></dd>
-</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.679<span class="pm"> ± 0.035</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.630<span class="pm"> ± 0.038</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.602<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.500<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.413<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.292<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.195<span class="pm"> ± 0.011</span></dd>
-</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.551<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.478<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.468<span class="pm"> ± 0.037</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.443<span class="pm"> ± 0.042</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.368<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.242<span class="pm"> ± 0.007</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.225<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.516<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.465<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.451<span class="pm"> ± 0.033</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.438<span class="pm"> ± 0.036</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.360<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.267<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.220<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.565<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.482<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.446<span class="pm"> ± 0.038</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.425<span class="pm"> ± 0.042</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.385<span class="pm"> ± 0.014</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.254<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.210<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.200</dd>
-</dl></section></div>
-<!-- generated:ref-ndcg:end -->
-        </div>
-        <div class="mt-panel" id="auc-mrr" data-tab="AUC">
-<!-- generated:ref-auc:begin -->
-<div class="tablewrap only-wide"><table class="ref"><caption>AUC, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.785<span class="pm"> ± 0.025</span></td><td>0.794<span class="pm"> ± 0.028</span></td><td>0.842<span class="pm"> ± 0.022</span></td><td>0.702<span class="pm"> ± 0.027</span></td><td>0.720<span class="pm"> ± 0.022</span></td><td>0.682<span class="pm"> ± 0.028</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.784<span class="pm"> ± 0.024</span></td><td>0.783<span class="pm"> ± 0.029</span></td><td>0.871<span class="pm"> ± 0.020</span></td><td>0.724<span class="pm"> ± 0.027</span></td><td>0.707<span class="pm"> ± 0.024</span></td><td>0.704<span class="pm"> ± 0.027</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.775<span class="pm"> ± 0.008</span></td><td>0.785<span class="pm"> ± 0.010</span></td><td>0.830<span class="pm"> ± 0.007</span></td><td>0.751<span class="pm"> ± 0.008</span></td><td data-score="0.737877">0.738<span class="pm"> ± 0.009</span></td><td>0.741<span class="pm"> ± 0.008</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></th><td>0.769<span class="pm"> ± 0.008</span></td><td>0.748<span class="pm"> ± 0.008</span></td><td>0.743<span class="pm"> ± 0.009</span></td><td>0.755<span class="pm"> ± 0.008</span></td><td data-score="0.738025">0.738<span class="pm"> ± 0.009</span></td><td>0.759<span class="pm"> ± 0.009</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></th><td>0.605<span class="pm"> ± 0.010</span></td><td>0.546<span class="pm"> ± 0.011</span></td><td>0.590<span class="pm"> ± 0.011</span></td><td>0.640<span class="pm"> ± 0.008</span></td><td>0.645<span class="pm"> ± 0.009</span></td><td>0.666<span class="pm"> ± 0.009</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.578<span class="pm"> ± 0.006</span></td><td>0.592<span class="pm"> ± 0.007</span></td><td>0.611<span class="pm"> ± 0.007</span></td><td>0.518<span class="pm"> ± 0.003</span></td><td>0.530<span class="pm"> ± 0.004</span></td><td>0.525<span class="pm"> ± 0.004</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.503<span class="pm"> ± 0.010</span></td><td>0.507<span class="pm"> ± 0.011</span></td><td>0.505<span class="pm"> ± 0.011</span></td><td>0.504<span class="pm"> ± 0.013</span></td><td>0.521<span class="pm"> ± 0.011</span></td><td>0.513<span class="pm"> ± 0.012</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td><td>0.500</td></tr>
-</tbody></table></div>
-<div class="refcards only-phone"><p class="cap">AUC, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.785<span class="pm"> ± 0.025</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.784<span class="pm"> ± 0.024</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.775<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.769<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.605<span class="pm"> ± 0.010</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.578<span class="pm"> ± 0.006</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.503<span class="pm"> ± 0.010</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.794<span class="pm"> ± 0.028</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.785<span class="pm"> ± 0.010</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.783<span class="pm"> ± 0.029</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.748<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.592<span class="pm"> ± 0.007</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.546<span class="pm"> ± 0.011</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.507<span class="pm"> ± 0.011</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.871<span class="pm"> ± 0.020</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.842<span class="pm"> ± 0.022</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.830<span class="pm"> ± 0.007</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.743<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.611<span class="pm"> ± 0.007</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.590<span class="pm"> ± 0.011</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.505<span class="pm"> ± 0.011</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.755<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.751<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.724<span class="pm"> ± 0.027</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.702<span class="pm"> ± 0.027</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.640<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.518<span class="pm"> ± 0.003</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.504<span class="pm"> ± 0.013</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.738<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.738<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.720<span class="pm"> ± 0.022</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.707<span class="pm"> ± 0.024</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.645<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.530<span class="pm"> ± 0.004</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.521<span class="pm"> ± 0.011</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.759<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.741<span class="pm"> ± 0.008</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.704<span class="pm"> ± 0.027</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.682<span class="pm"> ± 0.028</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.666<span class="pm"> ± 0.009</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.525<span class="pm"> ± 0.004</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.513<span class="pm"> ± 0.012</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.500</dd>
-</dl></section></div>
-<!-- generated:ref-auc:end -->
-        </div>
-        <div class="mt-panel" id="ref-mrr" data-tab="MRR">
-<!-- generated:ref-mrr:begin -->
-<div class="tablewrap only-wide"><table class="ref"><caption>MRR, <code>test</code> users</caption><thead><tr><th scope="col">Method</th><th scope="col"><span class="ds">Movies &amp; TV</span></th><th scope="col"><span class="ds">Toys &amp; Games</span></th><th scope="col"><span class="ds">Digital Music</span></th><th scope="col"><span class="ds">Fantasy &amp; Paranormal</span></th><th scope="col"><span class="ds">History &amp; Biography</span></th><th scope="col"><span class="ds">Mystery, Thriller &amp; Crime</span></th></tr></thead><tbody>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></th><td>0.796<span class="pm"> ± 0.056</span></td><td>0.804<span class="pm"> ± 0.050</span></td><td>0.861<span class="pm"> ± 0.044</span></td><td>0.743<span class="pm"> ± 0.059</span></td><td>0.746<span class="pm"> ± 0.052</span></td><td>0.694<span class="pm"> ± 0.061</span></td></tr>
-<tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></th><td>0.782<span class="pm"> ± 0.054</span></td><td>0.811<span class="pm"> ± 0.053</span></td><td>0.917<span class="pm"> ± 0.033</span></td><td>0.778<span class="pm"> ± 0.052</span></td><td>0.736<span class="pm"> ± 0.050</span></td><td>0.727<span class="pm"> ± 0.057</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></th><td>0.772<span class="pm"> ± 0.019</span></td><td>0.789<span class="pm"> ± 0.019</span></td><td>0.815<span class="pm"> ± 0.018</span></td><td>0.728<span class="pm"> ± 0.020</span></td><td>0.725<span class="pm"> ± 0.021</span></td><td>0.739<span class="pm"> ± 0.020</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></th><td>0.769<span class="pm"> ± 0.020</span></td><td>0.771<span class="pm"> ± 0.019</span></td><td>0.748<span class="pm"> ± 0.021</span></td><td>0.838<span class="pm"> ± 0.018</span></td><td>0.779<span class="pm"> ± 0.020</span></td><td>0.829<span class="pm"> ± 0.018</span></td></tr>
-<tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></th><td>0.691<span class="pm"> ± 0.018</span></td><td>0.700<span class="pm"> ± 0.018</span></td><td>0.734<span class="pm"> ± 0.017</span></td><td>0.507<span class="pm"> ± 0.016</span></td><td>0.550<span class="pm"> ± 0.017</span></td><td>0.513<span class="pm"> ± 0.018</span></td></tr>
-<tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></th><td>0.534<span class="pm"> ± 0.022</span></td><td>0.422<span class="pm"> ± 0.022</span></td><td>0.496<span class="pm"> ± 0.023</span></td><td>0.653<span class="pm"> ± 0.023</span></td><td>0.620<span class="pm"> ± 0.023</span></td><td>0.645<span class="pm"> ± 0.023</span></td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></th><td>0.407</td><td>0.407</td><td>0.406</td><td>0.407</td><td>0.407</td><td>0.407</td></tr>
-<tr><th scope="row"><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></th><td>0.373<span class="pm"> ± 0.020</span></td><td>0.385<span class="pm"> ± 0.022</span></td><td>0.364<span class="pm"> ± 0.021</span></td><td>0.445<span class="pm"> ± 0.024</span></td><td>0.421<span class="pm"> ± 0.023</span></td><td>0.403<span class="pm"> ± 0.023</span></td></tr>
-</tbody></table></div>
-<div class="refcards only-phone"><p class="cap">MRR, <code>test</code> users</p><section><h4>Movies &amp; TV <code>amazon_movies_tv</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.796<span class="pm"> ± 0.056</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.782<span class="pm"> ± 0.054</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.772<span class="pm"> ± 0.019</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.769<span class="pm"> ± 0.020</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.691<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.534<span class="pm"> ± 0.022</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.407</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.373<span class="pm"> ± 0.020</span></dd>
-</dl></section><section><h4>Toys &amp; Games <code>amazon_toys_games</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.811<span class="pm"> ± 0.053</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.804<span class="pm"> ± 0.050</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.789<span class="pm"> ± 0.019</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.771<span class="pm"> ± 0.019</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.700<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.422<span class="pm"> ± 0.022</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.407</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.385<span class="pm"> ± 0.022</span></dd>
-</dl></section><section><h4>Digital Music <code>amazon_digital_music</code></h4><dl>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.917<span class="pm"> ± 0.033</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.861<span class="pm"> ± 0.044</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.815<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.748<span class="pm"> ± 0.021</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.734<span class="pm"> ± 0.017</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.496<span class="pm"> ± 0.023</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.406</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.364<span class="pm"> ± 0.021</span></dd>
-</dl></section><section><h4>Fantasy &amp; Paranormal <code>goodreads_fantasy_paranormal</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.838<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.778<span class="pm"> ± 0.052</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.743<span class="pm"> ± 0.059</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.728<span class="pm"> ± 0.020</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.653<span class="pm"> ± 0.023</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.507<span class="pm"> ± 0.016</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.445<span class="pm"> ± 0.024</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.407</dd>
-</dl></section><section><h4>History &amp; Biography <code>goodreads_history_biography</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.779<span class="pm"> ± 0.020</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.746<span class="pm"> ± 0.052</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.736<span class="pm"> ± 0.050</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.725<span class="pm"> ± 0.021</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.620<span class="pm"> ± 0.023</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.550<span class="pm"> ± 0.017</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.421<span class="pm"> ± 0.023</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.407</dd>
-</dl></section><section><h4>Mystery, Thriller &amp; Crime <code>goodreads_mystery_thriller_crime</code></h4><dl>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, tuned<span class="note">tuned per dataset</span></dt><dd>0.829<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Categorical MLP<span class="note">paper-tuned settings</span></dt><dd>0.739<span class="pm"> ± 0.020</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">with community reviews</span></dt><dd>0.727<span class="pm"> ± 0.057</span></dd>
-<dt><i class="mk mk-txt" aria-hidden="true"></i>Text, GPT-6 Luna<span class="note">Hugging Face data</span></dt><dd>0.694<span class="pm"> ± 0.061</span></dd>
-<dt><i class="mk mk-int" aria-hidden="true"></i>ALS, default<span class="note">100 factors, α = 1</span></dt><dd>0.645<span class="pm"> ± 0.023</span></dd>
-<dt><i class="mk mk-cat" aria-hidden="true"></i>Tag overlap<span class="note">shared user and item tags</span></dt><dd>0.513<span class="pm"> ± 0.018</span></dd>
-<dt><i class="mk" aria-hidden="true"></i>Random<span class="note">expected value</span></dt><dd>0.407</dd>
-<dt><i class="mk" aria-hidden="true"></i>Popularity<span class="note">score = rating_count</span></dt><dd>0.403<span class="pm"> ± 0.023</span></dd>
-</dl></section></div>
-<!-- generated:ref-mrr:end -->
-        </div>
-        </div>
-      </div>
-      <p class="source">Mean score ± half the 95% confidence interval. All methods except GPT-6 Luna use the full test set (about 1,000 users per dataset).</p>
-      <p class="source">To limit inference costs, both Luna runs use the same random sample of 100 test users per dataset (about 10%), giving wider intervals.</p>
-      <p class="source">The community review run uses catalogue descriptions and up to five reviews per item. The Hugging Face run uses tags and catalogue terms. Reviews inform the tags, but the prompt contains no review text.</p>
-      <p class="source">Tuned ALS uses <a href="https://huggingface.co/datasets/acruz/preferences-as-text/blob/main/BASELINES.md#interactions" target="_blank" rel="noopener">hyperparameters selected per dataset</a> on the paper’s validation users.</p>
-    </div>
-  </div>
- </div>
-</section>
-
-<!-- ======================= LICENCE ======================= -->
-<section class="band" id="licence" aria-labelledby="h-licence">
- <div class="wrap">
-  <div class="tri" style="--rows:1">
-    <div class="gutter"><h2 class="band-label" id="h-licence">Licence</h2></div>
-    <div class="wide r1">
-      <p class="oneline">The authors license their benchmark contributions under CC BY 4.0 and the code under MIT. The source datasets retain their own terms. See the <a href="https://huggingface.co/datasets/acruz/preferences-as-text" target="_blank" rel="noopener">dataset card</a> for details on privacy and reuse.</p>
+      <p class="uses">Each user has about 50 items to rank: up to 10 real picks and 40 sampled ones. Tune on <code>train</code>, report on <code>test</code>, and score each item on its own: the rest of the list can give the answer away.</p>
+      <section class="dblock" id="datasets" aria-labelledby="h-datasets">
+        <h3 id="h-datasets">Dataset sizes</h3>
+        <div class="tablewrap"><table class="ref stats"><thead><tr><th scope="col">Dataset</th><th scope="col">Users <code>test</code></th><th scope="col">Users <code>train</code></th><th scope="col">Test pairs</th><th scope="col">Train pairs</th><th scope="col">Items</th></tr></thead><tbody><tr><th scope="row">Movies &amp; TV<span class="note">Amazon Reviews 2023 · <code>amazon_<wbr>movies_<wbr>tv</code></span></th><td>990</td><td>992</td><td>49,462</td><td>49,560</td><td>72,568</td></tr><tr><th scope="row">Toys &amp; Games<span class="note">Amazon Reviews 2023 · <code>amazon_<wbr>toys_<wbr>games</code></span></th><td>995</td><td>992</td><td>49,742</td><td>49,593</td><td>73,638</td></tr><tr><th scope="row">Digital Music<span class="note">Amazon Reviews 2023 · <code>amazon_<wbr>digital_<wbr>music</code></span></th><td>985</td><td>986</td><td>49,193</td><td>49,256</td><td>103,806</td></tr><tr><th scope="row">Fantasy &amp; Paranormal<span class="note">Goodreads · <code>goodreads_<wbr>fantasy_<wbr>paranormal</code></span></th><td>997</td><td>994</td><td>49,826</td><td>49,668</td><td>42,303</td></tr><tr><th scope="row">History &amp; Biography<span class="note">Goodreads · <code>goodreads_<wbr>history_<wbr>biography</code></span></th><td>986</td><td>992</td><td>49,280</td><td>49,561</td><td>51,573</td></tr><tr><th scope="row">Mystery, Thriller &amp; Crime<span class="note">Goodreads · <code>goodreads_<wbr>mystery_<wbr>thriller_<wbr>crime</code></span></th><td>999</td><td>999</td><td>49,931</td><td>49,919</td><td>49,289</td></tr></tbody></table></div>
+      </section>
+      <section class="dblock" id="tables" aria-labelledby="h-tables">
+        <h3 id="h-tables">What is in the files</h3>
+        <div class="tablewrap"><table class="ref reps"><thead><tr><th scope="col">Input</th><th scope="col">User</th><th scope="col">Items</th><th scope="col">Reference model</th></tr></thead><tbody>
+            <tr><th scope="row"><i class="mk mk-txt" aria-hidden="true"></i>Text</th><td><code>profiles.<wbr>profile_<wbr>text</code></td><td><code>item_<wbr>descriptions</code></td><td><code>text_<wbr>llm.<wbr>py</code></td></tr>
+            <tr><th scope="row"><i class="mk mk-cat" aria-hidden="true"></i>Tags</th><td><code>profiles.<wbr>tags</code></td><td><code>item_<wbr>tags</code></td><td><code>categorical_<wbr>mlp.<wbr>py</code></td></tr>
+            <tr><th scope="row"><i class="mk mk-int" aria-hidden="true"></i>Clicks</th><td><code>history</code></td><td><code>cooccurrences</code></td><td><code>item_<wbr>als.<wbr>py</code></td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="dblock" id="notebooks" aria-labelledby="h-notebooks">
+        <h3 id="h-notebooks">Example notebooks</h3>
+        <ul class="nbs">
+          <li><a href="https://github.com/AndreFCruz/preferences-as-text/blob/main/notebooks/examples/popularity.ipynb" target="_blank" rel="noopener"><b>Popularity</b><span>Rank items by their number of ratings</span></a></li>
+          <li><a href="https://github.com/AndreFCruz/preferences-as-text/blob/main/notebooks/examples/tag_overlap.ipynb" target="_blank" rel="noopener"><b>Tag overlap</b><span>Count the tags shared by user and item</span></a></li>
+          <li><a href="https://github.com/AndreFCruz/preferences-as-text/blob/main/notebooks/examples/profiles.ipynb" target="_blank" rel="noopener"><b>Profiles</b><span>Explore the text profiles and tags</span></a></li>
+        </ul>
+      </section>
     </div>
   </div>
  </div>
 </section>
 </main>
 
-<footer>
+<footer id="licence">
   <div class="wrap">
-    <span>Page code: MIT. Type: IBM Plex (SIL Open Font License 1.1).</span>
+    <span>Benchmark: CC BY 4.0. Code: MIT. Source datasets keep their own terms.</span>
+    <span>Logos: Lobe Icons (MIT), trademarks of their owners. Type: IBM Plex (OFL 1.1), Special Elite (Apache 2.0).</span>
   </div>
 </footer>
-<nav class="rail" aria-label="Sections"><a href="#top"><span>Top</span></a><a href="#task"><span>Task</span></a><a href="#datasets"><span>Datasets</span></a><a href="#tables"><span>Tables</span></a><a href="#evaluate"><span>Load and evaluate</span></a><a href="#reference"><span>Reference results</span></a><a href="#licence"><span>Licence</span></a></nav>
-<div class="progress" aria-hidden="true"></div>
 <script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle"),k="preferences-as-text:theme";function show(){b.setAttribute("aria-pressed",r.getAttribute("data-theme")==="dark"?"true":"false")}show();b.addEventListener("click",function(){var dark=r.getAttribute("data-theme")!=="dark";if(dark)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem(k,dark?"dark":"light")}catch(e){}show()});window.addEventListener("pageshow",function(e){if(!e.persisted)return;var t=null;try{t=localStorage.getItem(k)}catch(x){}if(t==="dark")r.setAttribute("data-theme","dark");else if(t==="light")r.removeAttribute("data-theme");show()})})();</script>
 <script src="data/paperfigs-data.js"></script>
+<script src="js/logos.js"></script>
 <script src="js/paperfigs.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/how-it-works.js"></script>
 <script>
 (function(){
   var D=document,W=window,root=D.documentElement;
@@ -629,114 +342,9 @@ table.ref caption{padding:14px 0 0;font-size:.8rem;font-weight:600;color:var(--i
   function each(sel,fn,scope){[].forEach.call((scope||D).querySelectorAll(sel),fn)}
   if(W.PaperFigs)W.PaperFigs.autoMount();
 
-  /* metric tabs: one table on show, the others keep their place in the same grid cell (no jump); arrow keys move */
-  each(".mt",function(mt){
-    var panels=[].slice.call(mt.querySelectorAll(".mt-panel"));
-    if(panels.length<2)return;
-    var list=D.createElement("div"),tabs=[],start=0;
-    list.className="qtabs";list.setAttribute("role","tablist");list.setAttribute("aria-label",mt.getAttribute("data-label")||"Metric");
-    function pick(i,focus){
-      tabs.forEach(function(b,k){
-        var on=k===i;
-        b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;
-        panels[k].classList.toggle("on",on);
-        if(on)panels[k].tabIndex=0;else panels[k].removeAttribute("tabindex");
-      });
-      if(focus)tabs[i].focus();
-    }
-    panels.forEach(function(p,i){
-      var b=D.createElement("button");
-      if(!p.id)p.id=(mt.id||"mt")+"-"+i;
-      b.type="button";b.id=p.id+"-tab";b.textContent=p.getAttribute("data-tab");
-      b.setAttribute("role","tab");b.setAttribute("aria-controls",p.id);
-      p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id);
-      b.addEventListener("click",function(){pick(i,false)});
-      if(location.hash==="#"+p.id)start=i;
-      list.appendChild(b);tabs.push(b);
-    });
-    list.addEventListener("keydown",function(e){
-      var i=tabs.indexOf(D.activeElement),n=tabs.length,j=-1;
-      if(i<0)return;
-      if(e.key==="ArrowRight")j=(i+1)%n;else if(e.key==="ArrowLeft")j=(i+n-1)%n;else if(e.key==="Home")j=0;else if(e.key==="End")j=n-1;
-      if(j>=0){e.preventDefault();pick(j,true)}
-    });
-    mt.insertBefore(list,mt.firstChild);
-    mt.classList.add("mt-on");
-    pick(start,false);
-  });
-
-  /* Each metric starts in descending order by Movies & TV. */
-  function sortButton(label,change){
-    var button=D.createElement("button"),arrow=D.createElement("span");
-    button.type="button";button.className="sort";
-    arrow.className="arrow";arrow.setAttribute("aria-hidden","true");
-    button.append(label,arrow);
-    button.addEventListener("click",change);
-    return button;
-  }
-  function indicate(button,direction){
-    button.lastChild.textContent=direction==="descending"?"↓":direction==="ascending"?"↑":"↕";
-    button.title=direction==="descending"?"Sort lowest first":"Sort highest first";
-    button.setAttribute("aria-label",button.firstChild.textContent.trim()+", "+button.title.toLowerCase());
-  }
-  each("#ref-metrics table",function(table){
-    var body=table.tBodies[0],rows=Array.from(body.rows);
-    var headers=Array.from(table.tHead.rows[0].cells).slice(1);
-    headers.forEach(function(th,i){
-      var button=sortButton(th.firstElementChild,function(){
-        var desc=th.getAttribute("aria-sort")!=="descending";
-        headers.forEach(function(h){
-          h.removeAttribute("aria-sort");
-          indicate(h.firstElementChild,null);
-        });
-        th.setAttribute("aria-sort",desc?"descending":"ascending");
-        indicate(button,th.getAttribute("aria-sort"));
-        function score(row){
-          var cell=row.cells[i+1];
-          return parseFloat(cell.dataset.score || cell.textContent);
-        }
-        rows.sort(function(a,b){return desc?score(b)-score(a):score(a)-score(b)});
-        body.append(...rows);
-      });
-      th.appendChild(button);
-      if(i===0)th.setAttribute("aria-sort","descending");
-      indicate(button,th.getAttribute("aria-sort"));
-    });
-  });
-  /* On phones each dataset has its own ranked list. Keep labels and scores paired. */
-  each("#ref-metrics .refcards section",function(section){
-    var heading=section.querySelector("h4"),list=section.querySelector("dl"),desc=true;
-    var pairs=Array.from(list.querySelectorAll("dt"),function(dt){return [dt,dt.nextElementSibling]});
-    var button=sortButton(heading.firstChild,function(){
-      desc=!desc;
-      pairs.reverse().forEach(function(pair){list.append(...pair)});
-      indicate(button,desc?"descending":"ascending");
-    });
-    heading.prepend(button);
-    indicate(button,"descending");
-  });
-
-  /* Copy: a quiet text control in each code block's bar */
-  each(".cb-bar",function(bar){
-    var pre=bar.parentNode.querySelector("pre"),b=D.createElement("button"),t=0;
-    if(!pre)return;
-    b.type="button";b.className="copy";b.textContent="Copy";b.setAttribute("aria-live","polite");
-    function say(s){b.textContent=s;clearTimeout(t);t=setTimeout(function(){b.textContent="Copy"},1600)}
-    function byHand(text){
-      var ta=D.createElement("textarea"),ok=false;
-      ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
-      D.body.appendChild(ta);ta.select();
-      try{ok=D.execCommand("copy")}catch(e){}
-      D.body.removeChild(ta);b.focus();
-      say(ok?"Copied":"Not copied");
-    }
-    b.addEventListener("click",function(){
-      var text=(pre.querySelector("code")||pre).textContent;
-      if(W.navigator.clipboard&&W.navigator.clipboard.writeText)W.navigator.clipboard.writeText(text).then(function(){say("Copied")},function(){byHand(text)});
-      else byHand(text);
-    });
-    bar.appendChild(b);
-  });
+  /* links to a closed section open it */
+  function openHash(){var d=location.hash.length>1?D.getElementById(location.hash.slice(1)):null;if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
+  W.addEventListener("hashchange",openHash);openHash();
 
   /* braids draw themselves in once, when they come into view */
   if(W.IntersectionObserver&&!RM.matches){
