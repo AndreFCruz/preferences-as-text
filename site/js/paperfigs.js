@@ -2199,40 +2199,37 @@
     // a method's hover card; also used by the table on benchmark.html
     card: function (D, m) { // the tooltip is always dark
       var many = m.n_users.reduce(function (a, b) { return a + b; }, 0);
-      var v = D.methods.filter(function (x) { return x.variant_of === m.key; })[0];
       var rows = D.metrics.map(function (k) { var s = m.scores[k.key].overall; return [k.label, '<b>' + fmtV(s.mean) + '</b>' + lbPm(s)]; });
-      if (v) rows.push([esc(v.variant || v.name), fmtV(v.scores.ndcg10.overall.mean) + lbPm(v.scores.ndcg10.overall) + ' NDCG@10']);
-      if (m.kind !== 'reference') rows.push(['Test users', fmtInt(many)]);
-      if (m.cost) rows.push(['Cost', usd(m.cost.total_usd) + ' · ' + usd(m.cost.per_1000_usd) + ' per 1,000']);
-      return '<div class="pf-lbcard"><div class="pf-th"><svg viewBox="0 0 24 24" aria-hidden="true">' + lbIcon(m, true) + '</svg>' + esc(m.name + (m.variant ? ', ' + m.variant : '')) + '</div><p>' + esc(m.description) + '</p>' +
+      rows.push(['Test users', fmtInt(many)]);
+      if (m.cost) rows.push(['Cost', usd(m.cost.per_million_usd) + ' per 1M recommendations']);
+      (m.details || []).forEach(function (d) { rows.push([d[0], esc(d[1])]); });
+      return '<div class="pf-lbcard"><div class="pf-th"><svg viewBox="0 0 24 24" aria-hidden="true">' + lbIcon(m, true) + '</svg>' + esc(m.name) + '</div><p>' + esc(m.description) + '</p>' +
         tipHTML({ title: '', rows: rows, note: m.footnote }).replace(/^<div class="pf-th"><\/div>/, '') + '</div>';
     },
     draw: function (F, C, svg) {
       var D = F.data, cp = !!F.o.compact, W_ = C.W, key = 'ndcg10', narrow = W_ < 620;
-      var L = D.methods.filter(function (m) { return m.kind !== 'reference' && !m.variant_of && !m.detail_only; })
-        .sort(function (a, b) { return b.scores[key].overall.mean - a.scores[key].overall.mean; });
-      var rnd = D.methods.filter(function (m) { return m.kind === 'reference'; })[0], rv = rnd ? rnd.scores[key].overall.mean : null;
+      var L = D.methods.slice().sort(function (a, b) { return b.scores[key].overall.mean - a.scores[key].overall.mean; });
       C.setScale(1, 9);
-      var n = L.length, step = Math.min(W_ / n, cp ? 150 : 190), bw = Math.min(step * 0.66, cp ? 74 : 96), left = (W_ - step * n) / 2;
-      var fsV = clamp(bw * 0.3, 9, cp ? 16 : 21), fsN = clamp(step * 0.12, 11, cp ? 13.5 : 15), ic = clamp(bw * 0.5, 14, cp ? 26 : 32);
+      var n = L.length, step = Math.min(W_ / n, cp ? 112 : 138), bw = Math.min(step * 0.6, cp ? 54 : 66), left = (W_ - step * n) / 2;
+      var fsV = clamp(bw * 0.3, 9, cp ? 14.5 : 17), fsN = clamp(step * 0.12, 11, cp ? 12.5 : 13.5), ic = clamp(bw * 0.5, 14, cp ? 22 : 26);
       var labs = L.map(function (m) { return lbSplit(m.name, step - 6, fsN, C); }), slant = labs.some(function (l) { return !l; });
       if (slant) { // many bars: steep names, with room at the left for the first ones
         fsN = 11.5;
         var cut = Math.max.apply(0, L.map(function (m, i) { return tw(m.name, fsN, false, C.fam) * 0.5 + 6 - step * (i + 0.5); }));
         if (cut > 0) { step = (W_ - cut) / n; left = cut; bw = step * 0.66; ic = clamp(step - 5, 12, 26); }
       }
-      while (fsV > 10 && tw('0.000*', fsV, true, C.fam) > step - 2) fsV -= 0.5;
-      var stand = tw('0.000*', fsV, true, C.fam) > step - 2, vh = stand ? tw('0.000*', fsV, true, C.fam) : fsV;   // scores stand upright when they do not fit
-      var top = vh + 12, h = cp ? (narrow ? 150 : 170) : narrow ? 220 : 280, base = top + h;
+      while (fsV > 10 && tw('0.000', fsV, true, C.fam) > step - 2) fsV -= 0.5;
+      var stand = tw('0.000', fsV, true, C.fam) > step - 2, vh = stand ? tw('0.000', fsV, true, C.fam) : fsV;   // scores stand upright when they do not fit
+      var top = vh + 12, h = cp ? 120 : narrow ? 130 : 160, base = top + h;
       var ymax = Math.max.apply(0, L.map(function (m) { var s = m.scores[key].overall; return s.ci95 ? s.ci95[1] : s.mean; }));
       var Y = scale(false, [0, ymax], base, top), root = S('g', null, svg);
       var nameH = slant ? Math.max.apply(0, L.map(function (m) { return tw(m.name, fsN, false, C.fam); })) * 0.87 + fsN : Math.max.apply(0, labs.map(function (l) { return l.length; })) * fsN * 1.25;
       var bottom = base + 12 + ic + 8 + nameH + 4;
       // baselines: grey with stripes, so they differ from the models without colour
       var pid = C.id + 'stripe', pat = S('pattern', { id: pid, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, F.defs);
-      S('rect', { width: 7, height: 7, fill: C.dark ? '#36424f' : '#dcdcd5' }, pat);
-      S('rect', { width: 2.6, height: 7, fill: C.dark ? '#55636f' : '#b9bab5' }, pat);
-      S('line', { x1: 0, x2: W_, y1: r2(base), y2: r2(base), stroke: 'var(--pf-frame)', 'stroke-width': 1 }, root);
+      S('rect', { width: 7, height: 7, fill: C.dark ? '#2b3641' : '#d6d6ce' }, pat);
+      S('rect', { width: 2.6, height: 7, fill: C.dark ? '#4b5965' : '#b3b4ae' }, pat);
+      S('line', { x1: r2(left), x2: r2(left + step * n), y1: r2(base), y2: r2(base), stroke: 'var(--pf-frame)', 'stroke-width': 1 }, root);
       L.forEach(function (m, i) {
         var s = m.scores[key].overall, cx = left + step * (i + 0.5), x = cx - bw / 2, y = Y(s.mean), llm = m.kind === 'llm';
         var mk = llm && W.ModelLogos ? W.ModelLogos.maker(m.maker) : null, col = mk ? mk.color : '#6B5B95', fill = llm ? (C.dark ? lbTone(col) : col) : 'url(#' + pid + ')';
@@ -2243,9 +2240,8 @@
           whisker(C, over, cx, hi, Y(s.ci95[0]), { c: 'var(--pf-bg)', lw: 4, cap: Math.min(6, bw * 0.16) });
           whisker(C, over, cx, hi, Y(s.ci95[0]), { c: 'var(--pf-ink)', lw: 1.5, cap: Math.min(6, bw * 0.16) });
         }
-        var vt = stand ? T(over, cx + fsV * 0.36, hi - 6, fmtV(s.mean) + (m.footnote ? '*' : ''), { fs: fsV, bold: 1, rot: -90, cls: llm ? 'pf-ink' : 'pf-mute' })
+        var vt = stand ? T(over, cx + fsV * 0.36, hi - 6, fmtV(s.mean), { fs: fsV, bold: 1, rot: -90, cls: llm ? 'pf-ink' : 'pf-mute' })
           : T(over, cx, hi - 7, fmtV(s.mean), { fs: fsV, bold: 1, anchor: 'middle', cls: llm ? 'pf-ink' : 'pf-mute' });
-        if (m.footnote && !stand) T(over, cx + tw(fmtV(s.mean), fsV, true, C.fam) / 2 + 1, hi - 7, '*', { fs: fsV, bold: 1, cls: 'pf-ink' });
         F.anim(over, 1, 'fade', { t0: t0 + 0.4, t1: t0 + 0.6 });
         vt.setAttribute('style', 'font-variant-numeric:tabular-nums');
         // logo and name
@@ -2258,15 +2254,7 @@
           fx: function (o) { S('path', { d: bar, fill: 'none', stroke: 'var(--pf-ink)', 'stroke-width': 1.5 }, o); },
           tip: function () { return RENDER.leaderboard.card(D, m); } });
       });
-      if (rv != null) {
-        var yr = Y(rv), gr = S('g', null, root), lab = 'random ' + fmtV(rv), fsR = cp || narrow ? 10.5 : 12;
-        // labelled right of the last bar when there is room; the caption names the line too
-        var lw = tw(lab, fsR, false, C.fam), room = W_ - (left + step * (n - 0.5) + bw / 2) > lw + 10;
-        S('line', { x1: 0, x2: W_, y1: r2(yr), y2: r2(yr), stroke: 'var(--pf-ink)', 'stroke-width': 1.2, 'stroke-dasharray': '5 4', 'stroke-opacity': 0.75 }, gr);
-        if (room) T(gr, W_, yr - 6, lab, { fs: fsR, anchor: 'end', cls: 'pf-ink' });
-        F.anim(gr, 1, 'fade', { t0: 0.8, t1: 1 });
-      }
-      F.stage.setAttribute('aria-label', 'Bar chart of mean NDCG@10 over six datasets. ' + L.map(function (m) { return m.name + ' ' + fmtV(m.scores[key].overall.mean); }).join(', ') + (rv != null ? ', random ' + fmtV(rv) : '') + '. Use the arrow keys for details.');
+      F.stage.setAttribute('aria-label', 'Bar chart of mean NDCG@10 over six datasets. ' + L.map(function (m) { return m.name + ' ' + fmtV(m.scores[key].overall.mean); }).join(', ') + '. Use the arrow keys for details.');
       return { h: bottom };
     }
   };

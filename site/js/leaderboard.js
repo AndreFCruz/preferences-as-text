@@ -5,8 +5,7 @@
   if (!box || !PF || !data) return;
   var U = PF._util, card = PF._R.leaderboard.card, HEAD = 'ndcg10';
   var state = { view: 'overall', metric: HEAD, sort: 'ndcg10', desc: true };
-  var models = data.methods.filter(function (m) { return m.kind === 'llm' && !m.variant_of; }).sort(by(HEAD, true));
-  var top = Math.max.apply(0, data.methods.map(function (m) { return m.scores[HEAD].overall.mean; }));
+  var models = data.methods.filter(function (m) { return m.kind === 'llm'; }).sort(by(HEAD, true));
 
   function el(tag, cls, parent, text) {
     var e = D.createElement(tag);
@@ -16,7 +15,7 @@
     return e;
   }
   function value(m, col) { // a column is a metric, a dataset or the cost
-    if (col === 'cost') return m.cost ? m.cost.total_usd : null;
+    if (col === 'cost') return m.cost ? m.cost.per_million_usd : null;
     if (state.view === 'datasets') return m.scores[state.metric].datasets[col].mean;
     return m.scores[col].overall.mean;
   }
@@ -41,9 +40,7 @@
     e.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') U.hideTip(); });
   }
   function costTip(m) {
-    var c = m.cost;
-    return '<b>' + U.usd(c.per_1000_usd) + '</b> per 1,000 recommendations<div class="pf-note">One recommendation is one scored user–item pair.' +
-      (c.extrapolated ? ' Total scaled up from a run on ' + c.n_scored.toLocaleString('en') + ' pairs.' : '') + '</div>';
+    return '<b>' + U.usd(m.cost.per_million_usd) + '</b> per 1M recommendations<div class="pf-note">About ' + U.usd(m.cost.benchmark_usd) + ' for the full benchmark.</div>';
   }
 
   function tabs(label, items, pick) {
@@ -61,7 +58,7 @@
 
   function columns() {
     if (state.view === 'datasets') return data.datasets.map(function (d) { return { key: d.key, label: d.label }; });
-    return data.metrics.map(function (m) { return { key: m.key, label: m.label }; }).concat({ key: 'cost', label: 'Cost' });
+    return data.metrics.map(function (m) { return { key: m.key, label: m.label }; }).concat({ key: 'cost', label: 'Cost', unit: 'per 1M' });
   }
   function head() {
     thead.textContent = '';
@@ -73,7 +70,8 @@
       var th = el('th', 'lb-' + c.key, tr), b = el('button', 'sort', th);
       th.scope = 'col'; th.dataset.col = c.key;
       b.type = 'button';
-      el('span', '', b, c.label);
+      var lab = el('span', '', b, c.label);
+      if (c.unit) el('small', '', lab, c.unit);
       el('span', 'arrow', b).setAttribute('aria-hidden', 'true');
       b.addEventListener('click', function () {
         state.desc = state.sort === c.key ? !state.desc : c.key !== 'cost';
@@ -81,7 +79,7 @@
         body();
       });
       if (c.key === 'cost') tipOn(b, function () {
-        return 'Full benchmark: ' + data.n_pairs.toLocaleString('en') + ' recommendations<div class="pf-note">6 datasets, about 1,000 users each, about 50 items per user.</div>';
+        return 'Cost of 1 million recommendations<div class="pf-note">One recommendation is one scored user–item pair. The full benchmark has ' + data.n_pairs.toLocaleString('en') + '.</div>';
       });
     });
   }
@@ -93,34 +91,26 @@
       th.querySelector('.arrow').textContent = on ? (state.desc ? '↓' : '↑') : '↕';
     });
     var all = state.view === 'datasets';
-    data.methods.filter(function (m) { return all || (!m.variant_of && !m.detail_only); }).sort(by(state.sort, state.desc)).forEach(function (m) {
+    data.methods.slice().sort(by(state.sort, state.desc)).forEach(function (m) {
       var tr = el('tr', m.kind === 'llm' ? 'is-llm' : 'is-base', tbody), rank = models.indexOf(m);
       el('td', 'lb-rank', tr, rank < 0 ? '' : rank + 1);
       var th = el('th', 'lb-m', tr), b = el('button', 'lb-name', th);
       th.scope = 'row'; b.type = 'button';
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + window.ModelLogos.icon(m, dark() ? U.tone : null) + '</svg>';
-      var name = el('span', '', b, m.name + (m.footnote ? '*' : ''));
-      if (m.variant) el('small', '', name, m.variant);
+      var name = el('span', '', b, m.name);
+      if (m.subtitle) el('small', '', name, m.subtitle);
       tipOn(b, function () { return card(data, m); });
       columns().forEach(function (c) {
         var td = el('td', 'lb-' + c.key, tr);
         if (c.key === 'cost') {
           if (!m.cost) { td.textContent = m.kind === 'llm' ? '–' : ''; return; }
-          var cb = el('button', 'lb-cost-b', td, U.usd(m.cost.total_usd) + (m.cost.extrapolated ? '*' : ''));
+          var cb = el('button', 'lb-cost-b', td, U.usd(m.cost.per_million_usd));
           cb.type = 'button';
           tipOn(cb, function () { return costTip(m); });
           return;
         }
         var s = all ? m.scores[state.metric].datasets[c.key] : m.scores[c.key].overall;
         score(td, s);
-        if (!all && c.key === HEAD) {
-          var i = el('i', 'lb-bar', el('span', 'lb-track', td));
-          i.style.width = (100 * s.mean / top).toFixed(1) + '%';
-          if (m.kind === 'llm') {
-            var color = window.ModelLogos.maker(m.maker).color;
-            i.style.background = dark() ? U.tone(color) : color;
-          }
-        }
       });
     });
   }
@@ -146,8 +136,14 @@
   var wrap = el('div', 'tablewrap', box), table = el('table', '', wrap), caption = el('caption', 'sr', table), thead = el('thead', '', table), tbody = el('tbody', '', table);
   draw();
   var notes = [];
-  data.methods.forEach(function (m) { if (m.footnote && !m.variant_of && notes.indexOf(m.footnote) < 0) notes.push(m.footnote); });
-  notes.forEach(function (n) { el('p', 'source', box, '* ' + n); });
+  data.methods.forEach(function (m) { if (m.footnote && notes.indexOf(m.footnote) < 0) notes.push(m.footnote); });
+  var run = D.querySelector('[data-run-notes]');
+  if (run) run.textContent = notes.join(' ');
+
+  // how similarly the datasets order the methods; updates as models are added
+  function range(r) { return r[0].toFixed(2) === r[1].toFixed(2) ? r[0].toFixed(2) : r[0].toFixed(2) + ' to ' + r[1].toFixed(2); }
+  var agree = D.querySelector('[data-agreement]');
+  if (agree) agree.textContent = 'The order of methods correlates at ' + range(data.agreement.within) + ' within Amazon or Goodreads, and at ' + range(data.agreement.across) + ' across them.';
 
   // the dataset card links to #reference: the per-dataset scores
   function hash() { if (location.hash === '#reference') setView('datasets'); }

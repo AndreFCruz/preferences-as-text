@@ -48,7 +48,7 @@ Figs. 2 and 3 are diagrams in `paper/reference/paper_figures/`. See the [reprodu
 
 ## TextPrefBench
 
-Given a written profile of a user, can a model pick out the items they actually chose? See the [leaderboard](https://andrefcruz.github.io/preferences-as-text/benchmark.html) and get the files from [Hugging Face](https://huggingface.co/datasets/acruz/preferences-as-text). Three example notebooks run on those files.
+Predict user choices from text profiles. See the [leaderboard](https://andrefcruz.github.io/preferences-as-text/benchmark.html) and get the files from [Hugging Face](https://huggingface.co/datasets/acruz/preferences-as-text). Three example notebooks run on those files.
 
 | Notebook | What it does |
 |---|---|
@@ -56,7 +56,7 @@ Given a written profile of a user, can a model pick out the items they actually 
 | [tag_overlap.ipynb](notebooks/examples/tag_overlap.ipynb) | Counts the tags shared by user and item |
 | [profiles.ipynb](notebooks/examples/profiles.ipynb) | Explores profile length and tag counts |
 
-To add a model to the leaderboard, see [`scripts/tools/build_site_data.py`](scripts/tools/build_site_data.py).
+To add a model, follow [Update the leaderboard](docs/leaderboard.md).
 
 ## Run new experiments
 
