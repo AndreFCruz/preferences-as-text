@@ -143,6 +143,21 @@
       "cost_note": "List price: $0.15 per 1M input and $0.60 per 1M output tokens."
     },
     {
+      "key": "text_mimo-v2.6-flash-mopd",
+      "name": "MiMo V2.6 Flash (MOPD)",
+      "kind": "llm",
+      "maker": "xiaomi",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "XiaomiMiMo/MiMo-V2.6-Flash-MOPD"],
+        ["Reasoning", "On, the default"],
+        ["Reply limit", "32,768 tokens"]
+      ],
+      "cost_usd": 89.4837363,
+      "cost_note": "List price: $0.14 per 1M input and $0.28 per 1M output tokens."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",

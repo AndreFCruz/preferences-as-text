@@ -57,12 +57,12 @@
  "n_pairs": 297434,
  "agreement": {
   "within": [
-   0.909,
-   0.991
+   0.874,
+   0.993
   ],
   "across": [
-   0.445,
-   0.609
+   0.42,
+   0.643
   ]
  },
  "methods": [
@@ -1442,6 +1442,204 @@
     "n_scored": 297434,
     "per_million_usd": 711.6572,
     "benchmark_usd": 211.671
+   }
+  },
+  {
+   "key": "text_mimo-v2.6-flash-mopd",
+   "name": "MiMo V2.6 Flash (MOPD)",
+   "subtitle": "Open weights, zero-shot, reasoning on",
+   "kind": "llm",
+   "maker": "xiaomi",
+   "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+   "details": [
+    [
+     "Weights",
+     "XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+    ],
+    [
+     "Reasoning",
+     "On, the default"
+    ],
+    [
+     "Reply limit",
+     "32,768 tokens"
+    ]
+   ],
+   "cost_note": "List price: $0.14 per 1M input and $0.28 per 1M output tokens.",
+   "n_users": [
+    990,
+    995,
+    985,
+    997,
+    986,
+    999
+   ],
+   "scores": {
+    "ndcg10": {
+     "overall": {
+      "mean": 0.525405,
+      "ci95": [
+       0.520178,
+       0.530632
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.569562,
+       "ci95": [
+        0.556857,
+        0.582268
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.584065,
+       "ci95": [
+        0.568549,
+        0.599581
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.655532,
+       "ci95": [
+        0.644238,
+        0.666826
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.429016,
+       "ci95": [
+        0.416814,
+        0.441217
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.467379,
+       "ci95": [
+        0.455499,
+        0.47926
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.446876,
+       "ci95": [
+        0.43408,
+        0.459673
+       ]
+      }
+     }
+    },
+    "auc": {
+     "overall": {
+      "mean": 0.758591,
+      "ci95": [
+       0.755294,
+       0.761888
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.79383,
+       "ci95": [
+        0.786318,
+        0.801341
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.792268,
+       "ci95": [
+        0.783171,
+        0.801366
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.853575,
+       "ci95": [
+        0.847242,
+        0.859908
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.688027,
+       "ci95": [
+        0.679505,
+        0.696549
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.728077,
+       "ci95": [
+        0.719925,
+        0.73623
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.695768,
+       "ci95": [
+        0.687223,
+        0.704313
+       ]
+      }
+     }
+    },
+    "mrr": {
+     "overall": {
+      "mean": 0.787215,
+      "ci95": [
+       0.780202,
+       0.794228
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.816414,
+       "ci95": [
+        0.800581,
+        0.832247
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.804616,
+       "ci95": [
+        0.787237,
+        0.821995
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.888715,
+       "ci95": [
+        0.875462,
+        0.901968
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.727783,
+       "ci95": [
+        0.708829,
+        0.746737
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.743472,
+       "ci95": [
+        0.725553,
+        0.761391
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.742293,
+       "ci95": [
+        0.723277,
+        0.76131
+       ]
+      }
+     }
+    }
+   },
+   "cost": {
+    "run_usd": 89.48,
+    "n_scored": 297434,
+    "per_million_usd": 300.8524,
+    "benchmark_usd": 89.4837
    }
   },
   {
