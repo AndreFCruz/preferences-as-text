@@ -65,6 +65,16 @@
    0.784
   ]
  },
+ "agreement_ranked": {
+  "within": [
+   0.916,
+   0.986
+  ],
+  "across": [
+   0.895,
+   0.993
+  ]
+ },
  "methods": [
   {
    "key": "text_gpt-6-luna_hub",
@@ -2065,7 +2075,7 @@
     ],
     [
      "Attempts",
-     "Up to 10 per pair, 1.41 on average"
+     "Up to 10 per pair, 1.41 on average; 27.5% of first replies had no score"
     ],
     [
      "No score",

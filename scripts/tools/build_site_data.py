@@ -162,6 +162,7 @@ def build_leaderboard(methods: dict, results: dict) -> dict:
         "datasets": datasets,
         "n_pairs": sum(d["test_pairs"] for d in datasets),
         "agreement": rank_agreement(rows, datasets),
+        "agreement_ranked": rank_agreement([r for r in rows if r["kind"] == "llm" and not r.get("subsample")], datasets),
         "methods": rows,
     }
 

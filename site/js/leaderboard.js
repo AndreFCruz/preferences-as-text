@@ -150,7 +150,7 @@
   // how similarly the datasets order the methods; updates as models are added
   function range(r) { return r[0].toFixed(2) === r[1].toFixed(2) ? r[0].toFixed(2) : r[0].toFixed(2) + ' to ' + r[1].toFixed(2); }
   var agree = D.querySelector('[data-agreement]');
-  if (agree) agree.textContent = 'The order of methods correlates at ' + range(data.agreement.within) + ' within Amazon or Goodreads, and at ' + range(data.agreement.across) + ' across them.';
+  if (agree) agree.textContent = 'The order of all methods, baselines included, correlates at ' + range(data.agreement.within) + ' within Amazon or Goodreads, and at ' + range(data.agreement.across) + ' across them. For the ranked language models alone, it correlates at ' + range(data.agreement_ranked.within) + ' and ' + range(data.agreement_ranked.across) + '.';
 
   // the dataset card links to #reference: the per-dataset scores
   function hash() { if (location.hash === '#reference') setView('datasets'); }

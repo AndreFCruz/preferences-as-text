@@ -200,7 +200,7 @@
         ["Weights", "MiniMaxAI/MiniMax-M3.1-Flash"],
         ["Reasoning", "Maximum effort, adaptive"],
         ["Reply limit", "32,768 tokens"],
-        ["Attempts", "Up to 10 per pair, 1.41 on average"],
+        ["Attempts", "Up to 10 per pair, 1.41 on average; 27.5% of first replies had no score"],
         ["No score", "26 of 297,434 pairs"]
       ],
       "cost_usd": 410.7897354,
