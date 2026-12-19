@@ -1,0 +1,7 @@
+# Inkling-Small. Replies are typed blocks; the answer is the text block. 0.9 is the template's default effort.
+# The release states no sampling values; these are our choice. It has no generation config, so the end-of-sequence token
+# of its config.json is set here as the stop token.
+answer_after = "<|content_text|>"
+template = { reasoning_effort = 0.9 }
+sampling = { temperature = 0.6, top_p = 0.95, top_k = 20, stop_token_ids = [200006] }  # <|content_model_end_sampling|>
+engine = { kernel_config = { moe_backend = "triton" } }  # avoids a very long kernel build

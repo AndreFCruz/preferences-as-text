@@ -56,7 +56,7 @@ Predict user choices from text profiles. See the [leaderboard](https://socialfou
 | [tag_overlap.ipynb](notebooks/examples/tag_overlap.ipynb) | Counts the tags shared by user and item |
 | [profiles.ipynb](notebooks/examples/profiles.ipynb) | Explores profile length and tag counts |
 
-To add a model, follow [Update the leaderboard](docs/leaderboard.md).
+To score an open-weight model on your own GPUs, use [`benchmark_runner/`](benchmark_runner/README.md). To add a model, follow [Update the leaderboard](docs/leaderboard.md).
 
 ## Run new experiments
 

@@ -5,6 +5,22 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
 ## Add a model
 
 1. **Get its results** as JSON in the schema of the benchmark's [`reference_results.json`](https://huggingface.co/datasets/acruz/TextPrefBench/blob/main/reference_results.json), with `test` scores for all six datasets. If the run covers only part of the test set, include `settings.n_pairs`, the number of scored pairs per dataset. The cost per recommendation is worked out from it, and the page marks the row with a star and gives it no rank.
+
+   [`benchmark_runner/`](../benchmark_runner/README.md) scores open-weight models on your own GPUs. After a run, write the file with:
+
+   ```bash
+   prefs-bench evaluate --data benchmark --out runs/my-model --save metrics.json
+   python - <<'EOF'
+   import json
+   metrics = json.load(open("metrics.json"))
+   entry = {"settings": {"n_pairs": {name: row["n_pairs"] for name, row in metrics.items()}},
+            "results": {name: {"test": row} for name, row in metrics.items()}}
+   json.dump({"text_my-model": entry}, open("new_model.json", "w"), indent=1)
+   EOF
+   ```
+
+   The token counts for `cost_usd` are in the `answers.jsonl` files of the run: `prompt_tokens` and `output_tokens`, which include reasoning and retries.
+
 2. **Add an entry** to `methods` in [`textprefbench_methods.json`](../scripts/tools/textprefbench_methods.json). Use the same `key` as in the results file. One row per model.
 
    | Field | Value |

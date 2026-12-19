@@ -1,0 +1,6 @@
+# DeepSeek-V4.1-Flash-1214. vLLM formats the chat itself and reasons at "high" (75 of 100) by default.
+# The release has no generation config; temperature and top_p are from the model card.
+template = { reasoning_effort = "high" }
+sampling = { temperature = 1.0, top_p = 1.0, max_tokens = 65536 }    # at 32,768, 1.4% of V4-Flash's replies were cut off
+# swa_bounded_replay: the default rebuilds part of the cache only approximately after a prefix hit (vLLM issue 64584).
+engine = { max_model_len = 81920, language_model_only = true, swa_bounded_replay = false }

@@ -1,0 +1,2 @@
+# Qwen3.8-Flash-Next. "xhigh" is the template's default effort.
+template = { reasoning_effort = "xhigh" }
