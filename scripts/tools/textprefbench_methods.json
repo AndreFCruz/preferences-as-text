@@ -174,6 +174,22 @@
       "cost_note": "List price: $0.15 per 1M input and $0.47 per 1M output tokens. Price of the related Qwen3.8-Flash, outside China."
     },
     {
+      "key": "text_glm-5.3-flash",
+      "name": "GLM-5.3 Flash",
+      "kind": "llm",
+      "maker": "zai",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "zai-org/GLM-5.3-Flash"],
+        ["Reasoning", "Maximum effort, the default"],
+        ["Reply limit", "32,768 tokens, reached by 0.40% of replies"],
+        ["No score", "30 of 297,434 pairs"]
+      ],
+      "cost_usd": 399.1626858,
+      "cost_note": "List price: $0.15 per 1M input and $0.50 per 1M output tokens."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",
