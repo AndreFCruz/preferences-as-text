@@ -223,6 +223,22 @@
       "cost_note": "List price: $0.21 per 1M input and $0.60 per 1M output tokens. Price of the preview."
     },
     {
+      "key": "text_deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "kind": "llm",
+      "maker": "deepseek",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "deepseek-ai/DeepSeek-V4.1-Flash-1214"],
+        ["Reasoning", "High effort"],
+        ["Reply limit", "65,536 tokens"]
+      ],
+      "cost_usd": 273.3962133,
+      "cost_off_peak_usd": 136.69810665,
+      "cost_note": "Peak price: $0.30 per 1M input and $1.20 per 1M output tokens."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",

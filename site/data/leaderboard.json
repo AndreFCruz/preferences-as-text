@@ -57,12 +57,12 @@
  "n_pairs": 297434,
  "agreement": {
   "within": [
-   0.868,
-   0.988
+   0.858,
+   0.99
   ],
   "across": [
-   0.471,
-   0.741
+   0.49,
+   0.784
   ]
  },
  "methods": [
@@ -2449,6 +2449,205 @@
     "n_scored": 297434,
     "per_million_usd": 1080.6556,
     "benchmark_usd": 321.4237
+   }
+  },
+  {
+   "key": "text_deepseek-v4.1-flash-1214",
+   "name": "DeepSeek V4.1 Flash (1214)",
+   "subtitle": "Open weights, zero-shot, reasoning on",
+   "kind": "llm",
+   "maker": "deepseek",
+   "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+   "details": [
+    [
+     "Weights",
+     "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    ],
+    [
+     "Reasoning",
+     "High effort"
+    ],
+    [
+     "Reply limit",
+     "65,536 tokens"
+    ]
+   ],
+   "cost_note": "Peak price: $0.30 per 1M input and $1.20 per 1M output tokens.",
+   "n_users": [
+    990,
+    995,
+    985,
+    997,
+    986,
+    999
+   ],
+   "scores": {
+    "ndcg10": {
+     "overall": {
+      "mean": 0.550337,
+      "ci95": [
+       0.545051,
+       0.555623
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.590817,
+       "ci95": [
+        0.578115,
+        0.60352
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.592903,
+       "ci95": [
+        0.577632,
+        0.608174
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.679039,
+       "ci95": [
+        0.667931,
+        0.690148
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.46831,
+       "ci95": [
+        0.455985,
+        0.480635
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.492429,
+       "ci95": [
+        0.479935,
+        0.504923
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.478524,
+       "ci95": [
+        0.465105,
+        0.491943
+       ]
+      }
+     }
+    },
+    "auc": {
+     "overall": {
+      "mean": 0.770601,
+      "ci95": [
+       0.767275,
+       0.773927
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.803284,
+       "ci95": [
+        0.795824,
+        0.810744
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.793736,
+       "ci95": [
+        0.784718,
+        0.802753
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.864548,
+       "ci95": [
+        0.858317,
+        0.870779
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.712975,
+       "ci95": [
+        0.704438,
+        0.721511
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.73794,
+       "ci95": [
+        0.729689,
+        0.746192
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.711121,
+       "ci95": [
+        0.702097,
+        0.720145
+       ]
+      }
+     }
+    },
+    "mrr": {
+     "overall": {
+      "mean": 0.810821,
+      "ci95": [
+       0.80415,
+       0.817492
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.830247,
+       "ci95": [
+        0.814996,
+        0.845497
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.82036,
+       "ci95": [
+        0.8034,
+        0.83732
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.902784,
+       "ci95": [
+        0.890966,
+        0.914602
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.772401,
+       "ci95": [
+        0.754588,
+        0.790213
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.767574,
+       "ci95": [
+        0.750539,
+        0.784609
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.771563,
+       "ci95": [
+        0.753265,
+        0.789861
+       ]
+      }
+     }
+    }
+   },
+   "cost": {
+    "run_usd": 273.4,
+    "n_scored": 297434,
+    "per_million_usd": 919.1828,
+    "benchmark_usd": 273.3962,
+    "off_peak_per_million_usd": 459.5914
    }
   },
   {
