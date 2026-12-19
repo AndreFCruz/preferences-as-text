@@ -254,6 +254,22 @@
       "cost_note": "Peak price: $0.30 per 1M input and $1.20 per 1M output tokens."
     },
     {
+      "key": "text_ernie-5.5-flash-preview",
+      "name": "ERNIE 5.5 Flash (preview)",
+      "kind": "llm",
+      "maker": "baidu",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "baidu/ERNIE-5.5-Flash-Preview"],
+        ["Reasoning", "High effort, the default"],
+        ["Reply limit", "32,768 tokens"],
+        ["No score", "5 of 297,434 pairs"]
+      ],
+      "cost_usd": 366.47720519,
+      "cost_note": "List price: $0.28 per 1M input and $1.13 per 1M output tokens. Baidu's price outside China."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",

@@ -57,22 +57,22 @@
  "n_pairs": 297434,
  "agreement": {
   "within": [
-   0.872,
-   0.992
+   0.879,
+   0.989
   ],
   "across": [
-   0.54,
-   0.818
+   0.554,
+   0.821
   ]
  },
  "agreement_ranked": {
   "within": [
-   0.916,
-   0.986
+   0.934,
+   0.978
   ],
   "across": [
-   0.895,
-   0.993
+   0.907,
+   0.989
   ]
  },
  "methods": [
@@ -2856,6 +2856,208 @@
     "per_thousand_usd": 0.9191828,
     "benchmark_usd": 273.3962,
     "off_peak_per_thousand_usd": 0.4595914
+   }
+  },
+  {
+   "key": "text_ernie-5.5-flash-preview",
+   "name": "ERNIE 5.5 Flash (preview)",
+   "subtitle": "Open weights, zero-shot, reasoning on",
+   "kind": "llm",
+   "maker": "baidu",
+   "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+   "details": [
+    [
+     "Weights",
+     "baidu/ERNIE-5.5-Flash-Preview"
+    ],
+    [
+     "Reasoning",
+     "High effort, the default"
+    ],
+    [
+     "Reply limit",
+     "32,768 tokens"
+    ],
+    [
+     "No score",
+     "5 of 297,434 pairs"
+    ]
+   ],
+   "cost_note": "List price: $0.28 per 1M input and $1.13 per 1M output tokens. Baidu's price outside China.",
+   "n_users": [
+    990,
+    995,
+    985,
+    997,
+    986,
+    999
+   ],
+   "scores": {
+    "ndcg10": {
+     "overall": {
+      "mean": 0.538248,
+      "ci95": [
+       0.53297,
+       0.543526
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.581119,
+       "ci95": [
+        0.5684,
+        0.593837
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.589575,
+       "ci95": [
+        0.574397,
+        0.604754
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.66292,
+       "ci95": [
+        0.651333,
+        0.674507
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.45432,
+       "ci95": [
+        0.441979,
+        0.466661
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.474616,
+       "ci95": [
+        0.462517,
+        0.486714
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.466936,
+       "ci95": [
+        0.453596,
+        0.480275
+       ]
+      }
+     }
+    },
+    "auc": {
+     "overall": {
+      "mean": 0.764311,
+      "ci95": [
+       0.760984,
+       0.767638
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.793819,
+       "ci95": [
+        0.786234,
+        0.801405
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.79424,
+       "ci95": [
+        0.785183,
+        0.803297
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.854788,
+       "ci95": [
+        0.848336,
+        0.86124
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.701172,
+       "ci95": [
+        0.692512,
+        0.709832
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.732878,
+       "ci95": [
+        0.724849,
+        0.740908
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.708967,
+       "ci95": [
+        0.700148,
+        0.717786
+       ]
+      }
+     }
+    },
+    "mrr": {
+     "overall": {
+      "mean": 0.800296,
+      "ci95": [
+       0.793495,
+       0.807097
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.838067,
+       "ci95": [
+        0.822515,
+        0.853619
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.820515,
+       "ci95": [
+        0.80387,
+        0.83716
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.89019,
+       "ci95": [
+        0.877121,
+        0.903258
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.753266,
+       "ci95": [
+        0.735257,
+        0.771275
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.750128,
+       "ci95": [
+        0.732804,
+        0.767453
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.749612,
+       "ci95": [
+        0.730884,
+        0.768341
+       ]
+      }
+     }
+    }
+   },
+   "cost": {
+    "run_usd": 366.48,
+    "n_scored": 297434,
+    "per_thousand_usd": 1.2321295,
+    "benchmark_usd": 366.4772
    }
   },
   {

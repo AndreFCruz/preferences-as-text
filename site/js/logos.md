@@ -13,6 +13,8 @@ The artwork is in [`logos.js`](logos.js), without scripts or links to other site
 | Z.ai | Lobe Icons, same mark as in Z.ai's [logo.svg](https://z-cdn.chatglm.cn/z-ai/static/logo.svg), without its tile | No brand terms found |
 | MiniMax | Lobe Icons, same mark as in MiniMax's [minimax.svg](https://github.com/MiniMax-AI/MiniMax-01/blob/main/figures/minimax.svg) | No brand terms found |
 | Xiaomi MiMo | Lobe Icons, same mark as the icon of [mimo.mi.com](https://mimo.mi.com/). Black, or light on the dark theme | No brand terms found |
+| Baidu | The ERNIE mark, [favicon.svg](https://ernie.baidu.com/img/favicon.svg) of [ernie.baidu.com](https://ernie.baidu.com/), as on the [model card](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) | No brand terms found |
+| Tencent | The mark of Tencent Hy, [logo.svg](https://cdn-front.hy.tencent.com/logo.svg) of [hy.tencent.com](https://hy.tencent.com/), as on the [model card](https://huggingface.co/tencent/Hy4-FP8) | No brand terms found for Tencent Hy |
 | Others in `logos.js` | Lobe Icons, not in use yet. Check against the developer's own logo before use | |
 
 Lobe Icons is [`@lobehub/icons-static-svg`](https://github.com/lobehub/lobe-icons) 1.107.0, MIT License, Copyright (c) LobeHub.

@@ -143,7 +143,7 @@
   var wrap = el('div', 'tablewrap', box), table = el('table', '', wrap), caption = el('caption', 'sr', table), thead = el('thead', '', table), tbody = el('tbody', '', table);
   draw();
   var notes = [];
-  data.methods.forEach(function (m) { if (m.footnote && notes.indexOf(m.footnote) < 0) notes.push((m.subsample ? '* ' : '') + m.footnote); });
+  data.methods.forEach(function (m) { var note = m.footnote && (m.subsample ? '* ' : '') + m.footnote; if (note && notes.indexOf(note) < 0) notes.push(note); });
   var run = D.querySelector('[data-run-notes]');
   if (run) run.textContent = notes.join(' ');
 
