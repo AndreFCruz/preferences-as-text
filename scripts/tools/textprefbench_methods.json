@@ -207,6 +207,22 @@
       "cost_note": "List price: $0.15 per 1M input and $0.60 per 1M output tokens."
     },
     {
+      "key": "text_mistral-5-flash-preview",
+      "name": "Mistral 5 Flash (preview)",
+      "kind": "llm",
+      "maker": "mistral",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "mistralai/NemoChonk-Flash-422B-A24B-Preview"],
+        ["Reasoning", "High effort"],
+        ["Reply limit", "32,768 tokens, reached by 0.23% of replies"],
+        ["No score", "3 of 297,434 pairs"]
+      ],
+      "cost_usd": 321.42372648,
+      "cost_note": "List price: $0.21 per 1M input and $0.60 per 1M output tokens. Price of the preview."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",
