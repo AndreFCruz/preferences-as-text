@@ -57,12 +57,12 @@
  "n_pairs": 297434,
  "agreement": {
   "within": [
-   0.858,
-   0.99
+   0.872,
+   0.992
   ],
   "across": [
-   0.49,
-   0.784
+   0.54,
+   0.818
   ]
  },
  "agreement_ranked": {
@@ -83,7 +83,7 @@
    "kind": "llm",
    "maker": "openai",
    "description": "Reads the user's profile and an item description, then scores the match. No training.",
-   "footnote": "GPT-6 Luna ran on 100 test users per dataset, not on the full test set, so its confidence interval is wider and it has no rank.",
+   "footnote": "GPT-6 Luna and GPT-6.3 Astra ran on 100 test users per dataset, not on the full test set, so their confidence intervals are wider and they have no rank.",
    "cost_note": "List price: $0.10 per 1M input and $0.50 per 1M output tokens.",
    "n_users": [
     100,
@@ -259,6 +259,198 @@
     "n_scored": 29978,
     "per_thousand_usd": 0.1756573,
     "benchmark_usd": 52.2464
+   },
+   "subsample": true
+  },
+  {
+   "key": "text_gpt-6.3-astra_hub",
+   "name": "GPT-6.3 Astra",
+   "subtitle": "Zero-shot, reads the written profile",
+   "kind": "llm",
+   "maker": "openai",
+   "description": "Reads the user's profile and an item description, then scores the match. No training.",
+   "details": [
+    [
+     "Reasoning",
+     "Provider default, 19 reasoning tokens per reply on average"
+    ]
+   ],
+   "footnote": "GPT-6 Luna and GPT-6.3 Astra ran on 100 test users per dataset, not on the full test set, so their confidence intervals are wider and they have no rank.",
+   "cost_note": "List price: $8 per 1M input and $40 per 1M output tokens.",
+   "n_users": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "scores": {
+    "ndcg10": {
+     "overall": {
+      "mean": 0.575161,
+      "ci95": [
+       0.558851,
+       0.591471
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.610337,
+       "ci95": [
+        0.570698,
+        0.649975
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.620728,
+       "ci95": [
+        0.574713,
+        0.666744
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.708018,
+       "ci95": [
+        0.674019,
+        0.742017
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.513357,
+       "ci95": [
+        0.473407,
+        0.553308
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.507789,
+       "ci95": [
+        0.4702,
+        0.545378
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.490738,
+       "ci95": [
+        0.449224,
+        0.532252
+       ]
+      }
+     }
+    },
+    "auc": {
+     "overall": {
+      "mean": 0.797761,
+      "ci95": [
+       0.787786,
+       0.807736
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.82401,
+       "ci95": [
+        0.801184,
+        0.846835
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.8165,
+       "ci95": [
+        0.78961,
+        0.84339
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.885436,
+       "ci95": [
+        0.866819,
+        0.904053
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.766825,
+       "ci95": [
+        0.740587,
+        0.793063
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.756399,
+       "ci95": [
+        0.73307,
+        0.779728
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.737398,
+       "ci95": [
+        0.709848,
+        0.764949
+       ]
+      }
+     }
+    },
+    "mrr": {
+     "overall": {
+      "mean": 0.826504,
+      "ci95": [
+       0.806978,
+       0.84603
+      ]
+     },
+     "datasets": {
+      "amazon_movies_tv": {
+       "mean": 0.843007,
+       "ci95": [
+        0.797416,
+        0.888597
+       ]
+      },
+      "amazon_toys_games": {
+       "mean": 0.850766,
+       "ci95": [
+        0.805058,
+        0.896474
+       ]
+      },
+      "amazon_digital_music": {
+       "mean": 0.906127,
+       "ci95": [
+        0.871529,
+        0.940725
+       ]
+      },
+      "goodreads_fantasy_paranormal": {
+       "mean": 0.788279,
+       "ci95": [
+        0.735469,
+        0.84109
+       ]
+      },
+      "goodreads_history_biography": {
+       "mean": 0.804198,
+       "ci95": [
+        0.753375,
+        0.855021
+       ]
+      },
+      "goodreads_mystery_thriller_crime": {
+       "mean": 0.766649,
+       "ci95": [
+        0.711981,
+        0.821317
+       ]
+      }
+     }
+    }
+   },
+   "cost": {
+    "run_usd": 206.57,
+    "n_scored": 29978,
+    "per_thousand_usd": 6.8907199,
+    "benchmark_usd": 2049.5344
    },
    "subsample": true
   },
