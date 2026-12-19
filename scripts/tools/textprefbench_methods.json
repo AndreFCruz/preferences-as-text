@@ -158,6 +158,22 @@
       "cost_note": "List price: $0.14 per 1M input and $0.28 per 1M output tokens."
     },
     {
+      "key": "text_qwen3.8-flash-next",
+      "name": "Qwen3.8 Flash-Next",
+      "kind": "llm",
+      "maker": "qwen",
+      "subtitle": "Open weights, zero-shot, reasoning on",
+      "description": "Reads the user's profile and an item's public description, then scores the match. No training.",
+      "details": [
+        ["Weights", "Qwen/Qwen3.8-Flash-Next"],
+        ["Reasoning", "Extra-high effort, the default"],
+        ["Reply limit", "16,384 tokens, reached by 0.33% of replies"]
+      ],
+      "footnote": "The cost of Qwen3.8 Flash-Next uses the price of the related Qwen3.8-Flash, because the open weights have none.",
+      "cost_usd": 268.07480521,
+      "cost_note": "List price: $0.15 per 1M input and $0.47 per 1M output tokens. Price of the related Qwen3.8-Flash, outside China."
+    },
+    {
       "key": "clicks_1m",
       "name": "1M Clicks (CF)",
       "kind": "baseline",
