@@ -257,7 +257,7 @@
    "cost": {
     "run_usd": 5.27,
     "n_scored": 29978,
-    "per_million_usd": 175.6573,
+    "per_thousand_usd": 0.1756573,
     "benchmark_usd": 52.2464
    },
    "subsample": true
@@ -460,9 +460,9 @@
    "cost": {
     "run_usd": 1441.35,
     "n_scored": 297434,
-    "per_million_usd": 4845.9572,
+    "per_thousand_usd": 4.8459572,
     "benchmark_usd": 1441.3524,
-    "off_peak_per_million_usd": 2422.9786
+    "off_peak_per_thousand_usd": 2.4229786
    }
   },
   {
@@ -486,7 +486,8 @@
      "16,384 tokens"
     ]
    ],
-   "cost_note": "NVIDIA sells no API for this model, so it has no list price.",
+   "footnote": "The cost of Nemotron 3.5 Super VL uses the median price of nine hosts on OpenRouter, because NVIDIA has no list price.",
+   "cost_note": "Market price: $0.15 per 1M input and $0.50 per 1M output tokens. Median of nine paid hosts on OpenRouter; NVIDIA has no list price.",
    "n_users": [
     990,
     995,
@@ -656,7 +657,12 @@
      }
     }
    },
-   "cost": null
+   "cost": {
+    "run_usd": 266.76,
+    "n_scored": 297434,
+    "per_thousand_usd": 0.8968564,
+    "benchmark_usd": 266.7556
+   }
   },
   {
    "key": "text_qwen3.5-122b-a10b",
@@ -856,7 +862,7 @@
    "cost": {
     "run_usd": 3680.63,
     "n_scored": 297434,
-    "per_million_usd": 12374.6169,
+    "per_thousand_usd": 12.3746169,
     "benchmark_usd": 3680.6318
    }
   },
@@ -1054,7 +1060,7 @@
    "cost": {
     "run_usd": 129.52,
     "n_scored": 297434,
-    "per_million_usd": 435.4729,
+    "per_thousand_usd": 0.4354729,
     "benchmark_usd": 129.5245
    }
   },
@@ -1252,7 +1258,7 @@
    "cost": {
     "run_usd": 1043.08,
     "n_scored": 297434,
-    "per_million_usd": 3506.9319,
+    "per_thousand_usd": 3.5069319,
     "benchmark_usd": 1043.0808
    }
   },
@@ -1450,7 +1456,7 @@
    "cost": {
     "run_usd": 211.67,
     "n_scored": 297434,
-    "per_million_usd": 711.6572,
+    "per_thousand_usd": 0.7116572,
     "benchmark_usd": 211.671
    }
   },
@@ -1648,7 +1654,7 @@
    "cost": {
     "run_usd": 89.48,
     "n_scored": 297434,
-    "per_million_usd": 300.8524,
+    "per_thousand_usd": 0.3008524,
     "benchmark_usd": 89.4837
    }
   },
@@ -1847,7 +1853,7 @@
    "cost": {
     "run_usd": 268.07,
     "n_scored": 297434,
-    "per_million_usd": 901.2917,
+    "per_thousand_usd": 0.9012917,
     "benchmark_usd": 268.0748
    }
   },
@@ -2049,7 +2055,7 @@
    "cost": {
     "run_usd": 399.16,
     "n_scored": 297434,
-    "per_million_usd": 1342.021,
+    "per_thousand_usd": 1.342021,
     "benchmark_usd": 399.1627
    }
   },
@@ -2255,7 +2261,7 @@
    "cost": {
     "run_usd": 410.79,
     "n_scored": 297434,
-    "per_million_usd": 1381.1122,
+    "per_thousand_usd": 1.3811122,
     "benchmark_usd": 410.7897
    }
   },
@@ -2457,7 +2463,7 @@
    "cost": {
     "run_usd": 321.42,
     "n_scored": 297434,
-    "per_million_usd": 1080.6556,
+    "per_thousand_usd": 1.0806556,
     "benchmark_usd": 321.4237
    }
   },
@@ -2655,9 +2661,9 @@
    "cost": {
     "run_usd": 273.4,
     "n_scored": 297434,
-    "per_million_usd": 919.1828,
+    "per_thousand_usd": 0.9191828,
     "benchmark_usd": 273.3962,
-    "off_peak_per_million_usd": 459.5914
+    "off_peak_per_thousand_usd": 0.4595914
    }
   },
   {

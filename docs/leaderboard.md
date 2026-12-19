@@ -30,7 +30,7 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
    | `maker` | For an LLM, its key in [`logos.js`](../site/js/logos.js) |
    | `description`, `details` | Text and extra rows of the hover card |
    | `footnote` | Only for an unusual run, such as a subsample. It also appears in the grey note below the table |
-   | `cost_usd` | Cost of the run as scored, or `null`: its tokens at the public list price of the model developer's own API. Count every request, retries included. Reasoning counts as output. No discount for cached input. Do not round it: the build rounds at the end |
+   | `cost_usd` | Cost of the run as scored, or `null`: its tokens at the public list price of the model developer's own API. If the developer has no price, the median of the model's paid hosts on OpenRouter. Count every request, retries included. Reasoning counts as output. No discount for cached input. Do not round it: the build rounds at the end |
    | `cost_off_peak_usd` | Only if the developer has a cheaper off-peak price: the same run at that price. Shown on hover, focus and tap |
    | `cost_note` | The price used and anything unusual about it, shown with the cost and on the model's hover card. Without a `cost_usd`, the reason why there is no price |
 
@@ -46,7 +46,7 @@ The [leaderboard](https://socialfoundations.github.io/preferences-as-text/benchm
 
 - Six-dataset means and confidence intervals. The interval of the mean treats the six datasets as independent. About 130 people are in more than one, so it is slightly too narrow: by less than 0.0001 for the open-weight models
 - Bars, ranks and the order of rows, on both the benchmark page and the landing page
-- Cost per million recommendations, so a run on a subsample compares with a full run
+- Cost per 1,000 recommendations, so a run on a subsample compares with a full run
 - The rank correlation between datasets, in the grey note below the table
 - The footnotes in that note
 - The star of a run on part of the test set

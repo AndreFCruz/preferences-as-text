@@ -15,7 +15,7 @@
     return e;
   }
   function value(m, col) { // a column is a metric, a dataset or the cost
-    if (col === 'cost') return m.cost ? m.cost.per_million_usd : null;
+    if (col === 'cost') return m.cost ? m.cost.per_thousand_usd : null;
     if (state.view === 'datasets') return m.scores[state.metric].datasets[col].mean;
     return m.scores[col].overall.mean;
   }
@@ -42,8 +42,8 @@
   function costTip(m) {
     var c = m.cost, note = m.cost_note ? '<div class="pf-note">' + U.esc(m.cost_note) + '</div>' : '';
     if (!c) return note;
-    return 'About <b>' + U.usd(c.per_million_usd) + '</b> per 1M recommendations. ' +
-      (c.off_peak_per_million_usd ? '<br>Off-peak: <b>' + U.usd(c.off_peak_per_million_usd) + '</b>. ' : '') +
+    return 'About <b>' + U.usd(c.per_thousand_usd) + '</b> per 1,000 recommendations. ' +
+      (c.off_peak_per_thousand_usd ? '<br>Off-peak: <b>' + U.usd(c.off_peak_per_thousand_usd) + '</b>. ' : '') +
       '<div class="pf-note">About ' + U.usd(c.benchmark_usd) + ' for the full benchmark' + (m.subsample ? ', extrapolated from ' + c.n_scored.toLocaleString('en') + ' pairs' : '') + '. </div>' + note;
   }
 
@@ -62,7 +62,7 @@
 
   function columns() {
     if (state.view === 'datasets') return data.datasets.map(function (d) { return { key: d.key, label: d.label }; });
-    return data.metrics.map(function (m) { return { key: m.key, label: m.label }; }).concat({ key: 'cost', label: 'Cost', unit: 'per 1M' });
+    return data.metrics.map(function (m) { return { key: m.key, label: m.label }; }).concat({ key: 'cost', label: 'Cost', unit: 'per 1,000' });
   }
   function head() {
     thead.textContent = '';
@@ -83,7 +83,7 @@
         body();
       });
       if (c.key === 'cost') tipOn(b, function () {
-        return 'Estimated cost of 1 million recommendations<div class="pf-note">One recommendation is one scored user–item pair. The full benchmark has ' + data.n_pairs.toLocaleString('en') + '.</div>';
+        return 'Estimated cost of 1,000 recommendations<div class="pf-note">One recommendation is one scored user–item pair. The full benchmark has ' + data.n_pairs.toLocaleString('en') + '.</div>';
       });
     });
   }
@@ -110,7 +110,7 @@
         var td = el('td', 'lb-' + c.key, tr);
         if (c.key === 'cost') {
           if (!m.cost && !m.cost_note) { td.textContent = m.kind === 'llm' ? '–' : ''; return; }
-          var cb = el('button', 'lb-cost-b', td, m.cost ? U.usd(m.cost.per_million_usd) : '–');
+          var cb = el('button', 'lb-cost-b', td, m.cost ? U.usd(m.cost.per_thousand_usd) : '–');
           cb.type = 'button';
           cb.setAttribute('aria-label', costTip(m).replace(/<[^>]+>/g, '').trim());
           tipOn(cb, function () { return costTip(m); });

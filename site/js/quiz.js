@@ -485,29 +485,59 @@ function userHTML(user) {
   };
 }
 
+// Arrows and one dot per user, at the top of a panel.
+function switcher(panel, count, go) {
+  const bar = document.createElement('div');
+  bar.className = 'sc-users';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Example users of this dataset');
+  const arrow = (name, path) => `<button type="button" class="${name}" aria-label="${name === 'prev' ? 'Previous' : 'Next'} user"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+  bar.innerHTML = '<strong role="status"></strong>' + arrow('prev', 'M15 5l-7 7 7 7') +
+    Array.from({ length: count }, (_, i) => `<button type="button" class="dot" aria-label="User ${i + 1}"><i></i></button>`).join('') + arrow('next', 'M9 5l7 7-7 7');
+  const label = bar.querySelector('strong'), dots = Array.from(bar.querySelectorAll('.dot'));
+  let at = 0;
+  bar.querySelector('.prev').onclick = () => go(at - 1, -1);
+  bar.querySelector('.next').onclick = () => go(at + 1, 1);
+  dots.forEach((dot, i) => { dot.onclick = () => go(i); });
+  bar.mark = user => {
+    at = user;
+    label.textContent = `User ${user + 1} of ${count}`;
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', i === user));
+  };
+  panel.prepend(bar);
+  return bar;
+}
+
 function initPanel(panel, extra) {
   const held = panel.querySelector('.held'), selectors = ['.c-int .field', '.items', '.c-cat .field', '.taglist', '.c-txt .field', '.profile-scroll', '.held'];
   const users = [Object.fromEntries(selectors.map(selector => [selector, panel.querySelector(selector).innerHTML])), ...extra.map(userHTML)];
   let at = 0, busy = false, stop;
-  const begin = () => { stop = initQuiz(held, users.length > 1 && { label: `Next user (${at + 1}/${users.length})`, run: next }); };
-  function next() {
-    if (busy) return;
+  const bar = users.length > 1 && switcher(panel, users.length, go);
+  const begin = () => {
+    stop = initQuiz(held, bar && { label: `Next user (${at + 1}/${users.length})`, run: () => go(at + 1, 1, true) });
+    if (bar) bar.mark(at);
+  };
+  // Slides to another user. side: 1 for the next one, -1 for the previous one.
+  function go(to, side = Math.sign(to - at), fromGame) {
+    to = (to + users.length) % users.length;
+    if (busy || to === at) return;
     busy = true;
-    const body = panel.querySelector('.tri');
+    const moving = [panel.querySelector('.tri'), held];
     const swap = () => {
       stop();
-      at = (at + 1) % users.length;
+      at = to;
       for (const selector of selectors) panel.querySelector(selector).innerHTML = users[at][selector];
       panel.querySelector('.profile-scroll').scrollTop = 0;
       begin();
-      held.querySelector('.next-user').focus({ preventScroll: true });
-      animate(body, [{ opacity: 0, transform: 'translateX(36px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      if (fromGame) held.querySelector('.next-user').focus({ preventScroll: true });
+      for (const part of moving) animate(part, [{ opacity: 0, transform: `translateX(${36 * side}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
       // back to the top of the new profile
       if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
       busy = false;
     };
-    if (calm.matches || !body.animate) return swap();
-    body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-36px)' }], { duration: 200, easing: 'ease-in' }).onfinish = swap;
+    if (calm.matches || !held.animate) return swap();
+    const leaving = moving.map(part => part.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-36 * side}px)` }], { duration: 200, easing: 'ease-in' }));
+    leaving[0].onfinish = swap;
   }
   begin();
 }

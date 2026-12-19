@@ -647,6 +647,19 @@ main>.band{border-top:1px solid var(--rule);padding:64px 0 76px}
   .sc-note{font-size:.8rem}
 }
 .sc-panel{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px 24px}
+.sc-users{display:flex;align-items:center;margin:-8px -8px 12px 0;font:.86rem var(--sans);color:var(--ink2)}
+.sc-users strong{margin-right:auto;font-weight:600;color:var(--ink)}
+.sc-users button{display:grid;place-items:center;height:36px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer}
+.sc-users :is(.prev,.next){width:36px}
+.sc-users .dot{width:24px}
+.sc-users button:hover{color:var(--link)}
+.sc-users button:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:var(--r)}
+.sc-users svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.sc-users i{width:8px;height:8px;border-radius:4px;background:currentColor;opacity:.4;transition:width .3s,opacity .3s}
+.sc-users [aria-current=true]{color:var(--link)}
+.sc-users [aria-current=true] i{width:18px;opacity:1}
+@media(hover:hover){.sc-users .prev:hover svg{transform:translateX(-3px)}.sc-users .next:hover svg{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.sc-users :is(svg,i){transition:none}}
 .sc-label{margin-left:0}
 .col>.cell+.cell{border-top-color:var(--line)}
 .colhead{border-top-width:4px}

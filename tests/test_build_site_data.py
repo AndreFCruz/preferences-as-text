@@ -32,20 +32,20 @@ def test_full_run_has_peak_and_off_peak_cost():
     assert "subsample" not in out
     assert out["cost_note"] == "Peak price."
     assert out["cost"] == {
-        "run_usd": 2.0, "n_scored": 1000, "per_million_usd": 2000, "benchmark_usd": 2, "off_peak_per_million_usd": 1000,
+        "run_usd": 2.0, "n_scored": 1000, "per_thousand_usd": 2, "benchmark_usd": 2, "off_peak_per_thousand_usd": 1,
     }
 
 
 def test_costs_are_rounded_only_at_the_end():
     cost = row({"n_pairs": {"a": 600, "b": 400}}, cost_usd=1.23456789, cost_off_peak_usd=0.61728394)["cost"]
-    assert (cost["run_usd"], cost["per_million_usd"], cost["off_peak_per_million_usd"]) == (1.23, 1234.5679, 617.2839)
+    assert (cost["run_usd"], cost["per_thousand_usd"], cost["off_peak_per_thousand_usd"]) == (1.23, 1.2345679, 0.6172839)
 
 
 def test_subsample_is_marked_and_priced_per_scored_pair():
     out = row({"n_pairs": {"a": 60, "b": 40}}, cost_usd=2.0)
     assert out["subsample"] is True
-    assert out["cost"]["per_million_usd"] == 20_000
-    assert "off_peak_per_million_usd" not in out["cost"]
+    assert out["cost"]["per_thousand_usd"] == 20
+    assert "off_peak_per_thousand_usd" not in out["cost"]
 
 
 def test_missing_price_keeps_its_note():

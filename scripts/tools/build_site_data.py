@@ -10,7 +10,7 @@ benchmark's ``reference_results.json``. ``--results`` can be repeated; each take
 
     python scripts/tools/build_site_data.py --results reference_results.json --results new_model.json
 
-Set ``cost_usd`` to the cost of the run, as scored and not rounded. The page shows the price per million recommendations, so runs
+Set ``cost_usd`` to the cost of the run, as scored and not rounded. The page shows the price per 1,000 recommendations, so runs
 on a subsample compare directly with full runs. Their scores do not: the page marks these rows and gives them no rank.
 Without ``--results`` the script uses the public reference results. ``--pack-only`` only repacks the figure data.
 """
@@ -89,7 +89,7 @@ def pairs_scored(entry: dict, datasets: list[dict]) -> int:
 
 
 def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
-    """Price per million recommendations (scored pairs), and of scoring every test pair at that price."""
+    """Price per 1,000 recommendations (scored pairs), and of scoring every test pair at that price."""
     if method.get("cost_usd") is None:
         return None
     full = sum(d["test_pairs"] for d in datasets)
@@ -98,11 +98,11 @@ def cost(method: dict, entry: dict, datasets: list[dict]) -> dict | None:
     out = {
         "run_usd": round(method["cost_usd"], 2),
         "n_scored": scored,
-        "per_million_usd": round(per_pair * 1_000_000, 4),
+        "per_thousand_usd": round(per_pair * 1000, 7),
         "benchmark_usd": round(per_pair * full, 4),
     }
     if method.get("cost_off_peak_usd") is not None:
-        out["off_peak_per_million_usd"] = round(method["cost_off_peak_usd"] / scored * 1_000_000, 4)
+        out["off_peak_per_thousand_usd"] = round(method["cost_off_peak_usd"] / scored * 1000, 7)
     return out
 
 

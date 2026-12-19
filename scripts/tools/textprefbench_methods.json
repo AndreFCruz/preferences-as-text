@@ -78,8 +78,9 @@
         ["Reasoning", "On, the default"],
         ["Reply limit", "16,384 tokens"]
       ],
-      "cost_usd": null,
-      "cost_note": "NVIDIA sells no API for this model, so it has no list price."
+      "footnote": "The cost of Nemotron 3.5 Super VL uses the median price of nine hosts on OpenRouter, because NVIDIA has no list price.",
+      "cost_usd": 266.7555756,
+      "cost_note": "Market price: $0.15 per 1M input and $0.50 per 1M output tokens. Median of nine paid hosts on OpenRouter; NVIDIA has no list price."
     },
     {
       "key": "text_qwen3.5-122b-a10b",
