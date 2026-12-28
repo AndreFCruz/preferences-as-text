@@ -1,0 +1,41 @@
+\begin{tabular}{llcccccccccccc}
+\toprule
+\multicolumn{2}{l}{\multirow{2}{*}{Preference representation (model)}} & \multicolumn{4}{c}{AZ Toys\&Games} & \multicolumn{4}{c}{AZ Movies\&TV} & \multicolumn{4}{c}{AZ Music} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+ & & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 \\
+\midrule
+\multicolumn{2}{l}{Text + Interactions + Categorical} & \textbf{0.605} & \textbf{0.821} & \textbf{0.812} & \textbf{0.571} & \textbf{0.630} & \textbf{0.858} & \textbf{0.840} & \textbf{0.589} & 0.711 & 0.891 & 0.893 & \textbf{0.676} \\
+\multicolumn{2}{l}{Interactions + Categorical} & 0.568 & 0.784 & 0.783 & 0.539 & 0.584 & 0.813 & 0.808 & 0.548 & 0.633 & 0.821 & 0.850 & 0.609 \\
+\multicolumn{2}{l}{Text + Categorical} & \textbf{0.608} & \textbf{0.827} & \textbf{0.813} & \textbf{0.569} & 0.622 & \textbf{0.856} & 0.834 & 0.576 & \textbf{0.719} & \textbf{0.916} & \textbf{0.895} & \textbf{0.674} \\
+\multicolumn{2}{l}{Text + Interactions} & 0.566 & 0.782 & 0.790 & 0.535 & 0.600 & 0.831 & 0.822 & 0.563 & 0.681 & 0.867 & 0.879 & 0.652 \\
+\midrule
+Text (LLM) & & \underline{0.586} & \textbf{0.821} & \underline{0.798} & \underline{0.546} & \underline{0.595} & \underline{0.840} & \underline{0.811} & \underline{0.551} & \textbf{0.718} & \textbf{0.917} & \underline{0.887} & \textbf{0.671} \\
+Categorical \textit{from Text} (MLP) & & 0.568 & 0.790 & 0.784 & 0.535 & 0.563 & 0.806 & 0.793 & 0.524 & 0.640 & 0.861 & 0.849 & 0.602 \\
+\addlinespace[2pt]
+Interactions (CF) & \textit{1M, tuned} & 0.405 & 0.683 & 0.638 & 0.368 & 0.467 & 0.754 & 0.700 & 0.425 & 0.433 & 0.697 & 0.670 & 0.396 \\
+ & \textit{1M, default} & 0.235 & 0.432 & 0.534 & 0.232 & 0.308 & 0.548 & 0.597 & 0.293 & 0.286 & 0.497 & 0.575 & 0.277 \\
+ & \textit{100K, tuned} & 0.240 & 0.479 & 0.520 & 0.227 & 0.275 & 0.540 & 0.558 & 0.256 & 0.255 & 0.479 & 0.541 & 0.243 \\
+ & \textit{100K, default} & 0.219 & 0.420 & 0.508 & 0.217 & 0.235 & 0.465 & 0.521 & 0.225 & 0.228 & 0.454 & 0.513 & 0.218 \\
+\addlinespace[2pt]
+Popularity & & 0.199 & 0.385 & 0.507 & 0.198 & 0.192 & 0.373 & 0.503 & 0.195 & 0.195 & 0.364 & 0.505 & 0.198 \\
+\midrule
+\multicolumn{2}{l}{\multirow{2}{*}{Preference representation (model)}} & \multicolumn{4}{c}{GR History} & \multicolumn{4}{c}{GR Fantasy} & \multicolumn{4}{c}{GR Thriller} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+ & & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 \\
+\midrule
+\multicolumn{2}{l}{Text + Interactions + Categorical} & \textbf{0.581} & \textbf{0.847} & \textbf{0.809} & \textbf{0.534} & \textbf{0.594} & \textbf{0.865} & \textbf{0.811} & \textbf{0.541} & \textbf{0.609} & \textbf{0.862} & \textbf{0.806} & \textbf{0.557} \\
+\multicolumn{2}{l}{Interactions + Categorical} & 0.555 & 0.815 & 0.788 & 0.512 & 0.567 & 0.847 & 0.790 & 0.515 & 0.589 & 0.850 & 0.786 & 0.537 \\
+\multicolumn{2}{l}{Text + Categorical} & 0.538 & 0.806 & 0.783 & 0.498 & 0.536 & 0.802 & 0.784 & 0.493 & 0.552 & 0.827 & 0.778 & 0.504 \\
+\multicolumn{2}{l}{Text + Interactions} & 0.562 & 0.809 & 0.797 & 0.524 & 0.577 & \textbf{0.853} & 0.789 & 0.523 & 0.588 & 0.847 & 0.785 & 0.534 \\
+\midrule
+Text (LLM) & & \underline{0.507} & \underline{0.775} & \underline{0.757} & \underline{0.468} & 0.500 & 0.793 & \underline{0.743} & \underline{0.453} & 0.507 & \underline{0.795} & \underline{0.736} & 0.459 \\
+Categorical \textit{from Text} (MLP) & & 0.473 & 0.736 & 0.739 & 0.442 & 0.469 & 0.729 & \underline{0.745} & 0.438 & 0.487 & 0.745 & \underline{0.739} & 0.453 \\
+\addlinespace[2pt]
+Interactions (CF) & \textit{1M, tuned} & \underline{0.494} & 0.742 & 0.739 & \underline{0.464} & \underline{0.520} & \underline{0.821} & 0.732 & \underline{0.465} & \underline{0.539} & \underline{0.811} & \underline{0.735} & \underline{0.489} \\
+ & \textit{1M, default} & 0.358 & 0.615 & 0.639 & 0.335 & 0.356 & 0.641 & 0.629 & 0.321 & 0.376 & 0.641 & 0.657 & 0.348 \\
+ & \textit{100K, tuned} & 0.383 & 0.646 & 0.639 & 0.355 & 0.416 & 0.695 & 0.670 & 0.379 & 0.415 & 0.697 & 0.657 & 0.376 \\
+ & \textit{100K, default} & 0.316 & 0.566 & 0.587 & 0.297 & 0.343 & 0.642 & 0.608 & 0.305 & 0.326 & 0.593 & 0.600 & 0.300 \\
+\addlinespace[2pt]
+Popularity & & 0.220 & 0.421 & 0.521 & 0.213 & 0.225 & 0.445 & 0.504 & 0.210 & 0.210 & 0.403 & 0.513 & 0.202 \\
+\bottomrule
+\end{tabular}

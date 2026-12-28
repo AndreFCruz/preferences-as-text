@@ -1,0 +1,16 @@
+{
+    "__NOTE__": "Step 0: build the split and print its statistics.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/print_split_stats.py",
+    "db_path": "${PAPER_DB_DIR}/amazon/amazon.db",
+    "category": "Toys & Games",
+    "dataset": "amazon_toys_games",
+    "test_frac": 0.01,
+    "validation_frac": 0.01,
+    "n_test_users": 1000,
+    "n_validation_users": 1000,
+    "seed": 123,
+    "use_tmp_dir": true
+}

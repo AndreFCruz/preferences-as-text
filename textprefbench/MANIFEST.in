@@ -1,0 +1,6 @@
+# The sdist holds the package and its changelog. The tests are not in it: they need the repository, so run them from a
+# clone.
+include CHANGELOG.md
+prune tests
+prune tools
+global-exclude __pycache__ *.py[cod] .DS_Store

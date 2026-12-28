@@ -1,0 +1,2 @@
+# Nemotron-3.5-Super. Full reasoning is the template's default.
+template = { enable_thinking = true }

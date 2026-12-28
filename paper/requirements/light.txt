@@ -1,0 +1,6 @@
+# Light install, from the repository root: `python -m pip install -r paper/requirements/light.txt`. Dataset directories
+# from the source databases, the baselines (popularity, collaborative filtering, the categorical MLP), tables and
+# figures from stored results, model selection, job-file dry runs, and (with tests.txt) the tests. textprefbench is
+# installed from this checkout.
+./textprefbench[baselines,link]
+./paper

@@ -1,0 +1,1392 @@
+{
+ "id": "ladder",
+ "paper_ref": "Appendix, full results table (tab:results_full)",
+ "title": "Every model and ensemble on six datasets",
+ "caption": "Test-set user means of the three base models (Interactions, Categorical, Text), the three pairwise ensembles and the three-way ensemble.",
+ "source": "Paper, appendix",
+ "ci_method": "95% percentile bootstrap over test users, 1,000 resamples per point, seed 0. NDCG@10 from Fig. 5. Other metrics computed from the same archived predictions.",
+ "notes": "Values as printed in table_all_models_cf-variants.tex (3 decimals); `best` = bold in the table (best per dataset and metric, plus paired-Wilcoxon ties, p > 0.05). Interactions = CF trained on 1M interactions, tuned. Checked against Fig. 5 (NDCG@10) and Table 1 (base models) by tools/make_ladder.py.",
+ "colors": {
+  "i": "#2f8c8c",
+  "c": "#e08e00",
+  "t": "#aa4a44"
+ },
+ "models": [
+  {
+   "key": "int",
+   "label": "Interactions",
+   "full": "Interactions (CF)",
+   "parts": [
+    "i"
+   ]
+  },
+  {
+   "key": "cat",
+   "label": "Categorical",
+   "full": "Categorical (tags from text)",
+   "parts": [
+    "c"
+   ]
+  },
+  {
+   "key": "txt",
+   "label": "Text",
+   "full": "Text (zero-shot LLM)",
+   "parts": [
+    "t"
+   ]
+  },
+  {
+   "key": "ic",
+   "label": "Interactions + Categorical",
+   "full": "Interactions + Categorical",
+   "parts": [
+    "i",
+    "c"
+   ]
+  },
+  {
+   "key": "tc",
+   "label": "Text + Categorical",
+   "full": "Text + Categorical",
+   "parts": [
+    "t",
+    "c"
+   ]
+  },
+  {
+   "key": "ti",
+   "label": "Text + Interactions",
+   "full": "Text + Interactions",
+   "parts": [
+    "t",
+    "i"
+   ]
+  },
+  {
+   "key": "tic",
+   "label": "Text + Interactions + Categorical",
+   "full": "Text + Interactions + Categorical",
+   "parts": [
+    "t",
+    "i",
+    "c"
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "key": "amazon_toys_games",
+   "label": "Toys & Games",
+   "short": "AZ Toys&Games",
+   "domain": "Amazon"
+  },
+  {
+   "key": "amazon_movies_tv",
+   "label": "Movies & TV",
+   "short": "AZ Movies&TV",
+   "domain": "Amazon"
+  },
+  {
+   "key": "amazon_digital_music",
+   "label": "Digital Music",
+   "short": "AZ Music",
+   "domain": "Amazon"
+  },
+  {
+   "key": "goodreads_history_biography",
+   "label": "History & Biography",
+   "short": "GR History",
+   "domain": "Goodreads"
+  },
+  {
+   "key": "goodreads_fantasy_paranormal",
+   "label": "Fantasy & Paranormal",
+   "short": "GR Fantasy",
+   "domain": "Goodreads"
+  },
+  {
+   "key": "goodreads_mystery_thriller_crime",
+   "label": "Mystery, Thriller & Crime",
+   "short": "GR Thriller",
+   "domain": "Goodreads"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "ndcg10",
+   "label": "NDCG@10"
+  },
+  {
+   "key": "mrr",
+   "label": "MRR"
+  },
+  {
+   "key": "recall10",
+   "label": "Recall@10"
+  },
+  {
+   "key": "auc",
+   "label": "ROC AUC"
+  }
+ ],
+ "default_metric": "ndcg10",
+ "values": {
+  "ndcg10": {
+   "amazon_toys_games": {
+    "tic": {
+     "v": 0.637,
+     "best": true,
+     "lo": 0.6226,
+     "hi": 0.652,
+     "n_users": 995
+    },
+    "ic": {
+     "v": 0.616,
+     "best": false,
+     "lo": 0.602,
+     "hi": 0.6314,
+     "n_users": 995
+    },
+    "tc": {
+     "v": 0.618,
+     "best": false,
+     "lo": 0.6024,
+     "hi": 0.634,
+     "n_users": 995
+    },
+    "ti": {
+     "v": 0.583,
+     "best": false,
+     "lo": 0.5689,
+     "hi": 0.5967,
+     "n_users": 995
+    },
+    "txt": {
+     "v": 0.567,
+     "best": false,
+     "lo": 0.5518,
+     "hi": 0.5835,
+     "n_users": 995
+    },
+    "cat": {
+     "v": 0.595,
+     "best": false,
+     "lo": 0.5806,
+     "hi": 0.6116,
+     "n_users": 995
+    },
+    "int": {
+     "v": 0.461,
+     "best": false,
+     "lo": 0.4477,
+     "hi": 0.4739,
+     "n_users": 995
+    }
+   },
+   "amazon_movies_tv": {
+    "tic": {
+     "v": 0.735,
+     "best": true,
+     "lo": 0.7256,
+     "hi": 0.746,
+     "n_users": 990
+    },
+    "ic": {
+     "v": 0.723,
+     "best": false,
+     "lo": 0.7133,
+     "hi": 0.7338,
+     "n_users": 990
+    },
+    "tc": {
+     "v": 0.705,
+     "best": false,
+     "lo": 0.6935,
+     "hi": 0.7159,
+     "n_users": 990
+    },
+    "ti": {
+     "v": 0.668,
+     "best": false,
+     "lo": 0.657,
+     "hi": 0.679,
+     "n_users": 990
+    },
+    "txt": {
+     "v": 0.584,
+     "best": false,
+     "lo": 0.5711,
+     "hi": 0.5977,
+     "n_users": 990
+    },
+    "cat": {
+     "v": 0.679,
+     "best": false,
+     "lo": 0.6683,
+     "hi": 0.6903,
+     "n_users": 990
+    },
+    "int": {
+     "v": 0.606,
+     "best": false,
+     "lo": 0.595,
+     "hi": 0.6183,
+     "n_users": 990
+    }
+   },
+   "amazon_digital_music": {
+    "tic": {
+     "v": 0.762,
+     "best": true,
+     "lo": 0.751,
+     "hi": 0.772,
+     "n_users": 985
+    },
+    "ic": {
+     "v": 0.705,
+     "best": false,
+     "lo": 0.693,
+     "hi": 0.7149,
+     "n_users": 985
+    },
+    "tc": {
+     "v": 0.761,
+     "best": true,
+     "lo": 0.7497,
+     "hi": 0.7712,
+     "n_users": 985
+    },
+    "ti": {
+     "v": 0.707,
+     "best": false,
+     "lo": 0.6955,
+     "hi": 0.7175,
+     "n_users": 985
+    },
+    "txt": {
+     "v": 0.713,
+     "best": false,
+     "lo": 0.7013,
+     "hi": 0.7247,
+     "n_users": 985
+    },
+    "cat": {
+     "v": 0.699,
+     "best": false,
+     "lo": 0.6864,
+     "hi": 0.7097,
+     "n_users": 985
+    },
+    "int": {
+     "v": 0.498,
+     "best": false,
+     "lo": 0.4841,
+     "hi": 0.5121,
+     "n_users": 985
+    }
+   },
+   "goodreads_history_biography": {
+    "tic": {
+     "v": 0.579,
+     "best": true,
+     "lo": 0.5659,
+     "hi": 0.5914,
+     "n_users": 986
+    },
+    "ic": {
+     "v": 0.566,
+     "best": false,
+     "lo": 0.5539,
+     "hi": 0.5783,
+     "n_users": 986
+    },
+    "tc": {
+     "v": 0.544,
+     "best": false,
+     "lo": 0.5318,
+     "hi": 0.5563,
+     "n_users": 986
+    },
+    "ti": {
+     "v": 0.523,
+     "best": false,
+     "lo": 0.5107,
+     "hi": 0.5351,
+     "n_users": 986
+    },
+    "txt": {
+     "v": 0.464,
+     "best": false,
+     "lo": 0.4503,
+     "hi": 0.4759,
+     "n_users": 986
+    },
+    "cat": {
+     "v": 0.505,
+     "best": false,
+     "lo": 0.4932,
+     "hi": 0.5179,
+     "n_users": 986
+    },
+    "int": {
+     "v": 0.466,
+     "best": false,
+     "lo": 0.4526,
+     "hi": 0.479,
+     "n_users": 986
+    }
+   },
+   "goodreads_fantasy_paranormal": {
+    "tic": {
+     "v": 0.619,
+     "best": true,
+     "lo": 0.6082,
+     "hi": 0.6304,
+     "n_users": 997
+    },
+    "ic": {
+     "v": 0.605,
+     "best": false,
+     "lo": 0.5928,
+     "hi": 0.6164,
+     "n_users": 997
+    },
+    "tc": {
+     "v": 0.567,
+     "best": false,
+     "lo": 0.5553,
+     "hi": 0.5786,
+     "n_users": 997
+    },
+    "ti": {
+     "v": 0.585,
+     "best": false,
+     "lo": 0.5729,
+     "hi": 0.5957,
+     "n_users": 997
+    },
+    "txt": {
+     "v": 0.497,
+     "best": false,
+     "lo": 0.4852,
+     "hi": 0.5085,
+     "n_users": 997
+    },
+    "cat": {
+     "v": 0.531,
+     "best": false,
+     "lo": 0.5175,
+     "hi": 0.5431,
+     "n_users": 997
+    },
+    "int": {
+     "v": 0.538,
+     "best": false,
+     "lo": 0.5249,
+     "hi": 0.5501,
+     "n_users": 997
+    }
+   },
+   "goodreads_mystery_thriller_crime": {
+    "tic": {
+     "v": 0.62,
+     "best": true,
+     "lo": 0.6087,
+     "hi": 0.6324,
+     "n_users": 999
+    },
+    "ic": {
+     "v": 0.607,
+     "best": false,
+     "lo": 0.5947,
+     "hi": 0.6193,
+     "n_users": 999
+    },
+    "tc": {
+     "v": 0.57,
+     "best": false,
+     "lo": 0.556,
+     "hi": 0.5823,
+     "n_users": 999
+    },
+    "ti": {
+     "v": 0.575,
+     "best": false,
+     "lo": 0.5614,
+     "hi": 0.5879,
+     "n_users": 999
+    },
+    "txt": {
+     "v": 0.479,
+     "best": false,
+     "lo": 0.4646,
+     "hi": 0.4919,
+     "n_users": 999
+    },
+    "cat": {
+     "v": 0.535,
+     "best": false,
+     "lo": 0.5231,
+     "hi": 0.5476,
+     "n_users": 999
+    },
+    "int": {
+     "v": 0.536,
+     "best": false,
+     "lo": 0.5231,
+     "hi": 0.5497,
+     "n_users": 999
+    }
+   }
+  },
+  "mrr": {
+   "amazon_toys_games": {
+    "tic": {
+     "v": 0.874,
+     "best": true,
+     "lo": 0.8589,
+     "hi": 0.8901,
+     "n_users": 995
+    },
+    "ic": {
+     "v": 0.847,
+     "best": false,
+     "lo": 0.8302,
+     "hi": 0.8643,
+     "n_users": 995
+    },
+    "tc": {
+     "v": 0.843,
+     "best": false,
+     "lo": 0.826,
+     "hi": 0.8594,
+     "n_users": 995
+    },
+    "ti": {
+     "v": 0.838,
+     "best": false,
+     "lo": 0.8201,
+     "hi": 0.8563,
+     "n_users": 995
+    },
+    "txt": {
+     "v": 0.818,
+     "best": false,
+     "lo": 0.7993,
+     "hi": 0.8375,
+     "n_users": 995
+    },
+    "cat": {
+     "v": 0.816,
+     "best": false,
+     "lo": 0.7982,
+     "hi": 0.8335,
+     "n_users": 995
+    },
+    "int": {
+     "v": 0.746,
+     "best": false,
+     "lo": 0.725,
+     "hi": 0.7659,
+     "n_users": 995
+    }
+   },
+   "amazon_movies_tv": {
+    "tic": {
+     "v": 0.934,
+     "best": true,
+     "lo": 0.923,
+     "hi": 0.9455,
+     "n_users": 990
+    },
+    "ic": {
+     "v": 0.915,
+     "best": false,
+     "lo": 0.9018,
+     "hi": 0.9285,
+     "n_users": 990
+    },
+    "tc": {
+     "v": 0.921,
+     "best": false,
+     "lo": 0.9068,
+     "hi": 0.934,
+     "n_users": 990
+    },
+    "ti": {
+     "v": 0.911,
+     "best": false,
+     "lo": 0.8987,
+     "hi": 0.9252,
+     "n_users": 990
+    },
+    "txt": {
+     "v": 0.822,
+     "best": false,
+     "lo": 0.8049,
+     "hi": 0.84,
+     "n_users": 990
+    },
+    "cat": {
+     "v": 0.902,
+     "best": false,
+     "lo": 0.8883,
+     "hi": 0.9153,
+     "n_users": 990
+    },
+    "int": {
+     "v": 0.858,
+     "best": false,
+     "lo": 0.8416,
+     "hi": 0.8749,
+     "n_users": 990
+    }
+   },
+   "amazon_digital_music": {
+    "tic": {
+     "v": 0.93,
+     "best": true,
+     "lo": 0.9185,
+     "hi": 0.9416,
+     "n_users": 985
+    },
+    "ic": {
+     "v": 0.877,
+     "best": false,
+     "lo": 0.8602,
+     "hi": 0.8914,
+     "n_users": 985
+    },
+    "tc": {
+     "v": 0.942,
+     "best": true,
+     "lo": 0.9289,
+     "hi": 0.9529,
+     "n_users": 985
+    },
+    "ti": {
+     "v": 0.894,
+     "best": false,
+     "lo": 0.8803,
+     "hi": 0.9072,
+     "n_users": 985
+    },
+    "txt": {
+     "v": 0.922,
+     "best": false,
+     "lo": 0.9085,
+     "hi": 0.9346,
+     "n_users": 985
+    },
+    "cat": {
+     "v": 0.899,
+     "best": false,
+     "lo": 0.8827,
+     "hi": 0.9113,
+     "n_users": 985
+    },
+    "int": {
+     "v": 0.762,
+     "best": false,
+     "lo": 0.7411,
+     "hi": 0.7822,
+     "n_users": 985
+    }
+   },
+   "goodreads_history_biography": {
+    "tic": {
+     "v": 0.837,
+     "best": true,
+     "lo": 0.8189,
+     "hi": 0.854,
+     "n_users": 986
+    },
+    "ic": {
+     "v": 0.819,
+     "best": false,
+     "lo": 0.8021,
+     "hi": 0.8366,
+     "n_users": 986
+    },
+    "tc": {
+     "v": 0.815,
+     "best": false,
+     "lo": 0.796,
+     "hi": 0.8325,
+     "n_users": 986
+    },
+    "ti": {
+     "v": 0.774,
+     "best": false,
+     "lo": 0.7542,
+     "hi": 0.7928,
+     "n_users": 986
+    },
+    "txt": {
+     "v": 0.742,
+     "best": false,
+     "lo": 0.7207,
+     "hi": 0.7636,
+     "n_users": 986
+    },
+    "cat": {
+     "v": 0.759,
+     "best": false,
+     "lo": 0.7401,
+     "hi": 0.7797,
+     "n_users": 986
+    },
+    "int": {
+     "v": 0.725,
+     "best": false,
+     "lo": 0.7047,
+     "hi": 0.7447,
+     "n_users": 986
+    }
+   },
+   "goodreads_fantasy_paranormal": {
+    "tic": {
+     "v": 0.872,
+     "best": true,
+     "lo": 0.8565,
+     "hi": 0.8864,
+     "n_users": 997
+    },
+    "ic": {
+     "v": 0.859,
+     "best": false,
+     "lo": 0.8418,
+     "hi": 0.8738,
+     "n_users": 997
+    },
+    "tc": {
+     "v": 0.824,
+     "best": false,
+     "lo": 0.8072,
+     "hi": 0.8412,
+     "n_users": 997
+    },
+    "ti": {
+     "v": 0.862,
+     "best": true,
+     "lo": 0.8462,
+     "hi": 0.8773,
+     "n_users": 997
+    },
+    "txt": {
+     "v": 0.778,
+     "best": false,
+     "lo": 0.7568,
+     "hi": 0.7966,
+     "n_users": 997
+    },
+    "cat": {
+     "v": 0.777,
+     "best": false,
+     "lo": 0.7578,
+     "hi": 0.795,
+     "n_users": 997
+    },
+    "int": {
+     "v": 0.814,
+     "best": false,
+     "lo": 0.7951,
+     "hi": 0.8319,
+     "n_users": 997
+    }
+   },
+   "goodreads_mystery_thriller_crime": {
+    "tic": {
+     "v": 0.874,
+     "best": true,
+     "lo": 0.8577,
+     "hi": 0.8884,
+     "n_users": 999
+    },
+    "ic": {
+     "v": 0.859,
+     "best": false,
+     "lo": 0.8425,
+     "hi": 0.8746,
+     "n_users": 999
+    },
+    "tc": {
+     "v": 0.821,
+     "best": false,
+     "lo": 0.8016,
+     "hi": 0.8369,
+     "n_users": 999
+    },
+    "ti": {
+     "v": 0.84,
+     "best": false,
+     "lo": 0.8217,
+     "hi": 0.8575,
+     "n_users": 999
+    },
+    "txt": {
+     "v": 0.763,
+     "best": false,
+     "lo": 0.7423,
+     "hi": 0.7822,
+     "n_users": 999
+    },
+    "cat": {
+     "v": 0.786,
+     "best": false,
+     "lo": 0.767,
+     "hi": 0.8044,
+     "n_users": 999
+    },
+    "int": {
+     "v": 0.796,
+     "best": false,
+     "lo": 0.7776,
+     "hi": 0.8158,
+     "n_users": 999
+    }
+   }
+  },
+  "auc": {
+   "amazon_toys_games": {
+    "tic": {
+     "v": 0.823,
+     "best": true,
+     "lo": 0.815,
+     "hi": 0.8321,
+     "n_users": 995
+    },
+    "ic": {
+     "v": 0.81,
+     "best": false,
+     "lo": 0.8017,
+     "hi": 0.8188,
+     "n_users": 995
+    },
+    "tc": {
+     "v": 0.816,
+     "best": false,
+     "lo": 0.807,
+     "hi": 0.8249,
+     "n_users": 995
+    },
+    "ti": {
+     "v": 0.79,
+     "best": false,
+     "lo": 0.7812,
+     "hi": 0.7987,
+     "n_users": 995
+    },
+    "txt": {
+     "v": 0.771,
+     "best": false,
+     "lo": 0.7615,
+     "hi": 0.7808,
+     "n_users": 995
+    },
+    "cat": {
+     "v": 0.803,
+     "best": false,
+     "lo": 0.7944,
+     "hi": 0.8124,
+     "n_users": 995
+    },
+    "int": {
+     "v": 0.678,
+     "best": false,
+     "lo": 0.6698,
+     "hi": 0.6859,
+     "n_users": 995
+    }
+   },
+   "amazon_movies_tv": {
+    "tic": {
+     "v": 0.897,
+     "best": true,
+     "lo": 0.892,
+     "hi": 0.9023,
+     "n_users": 990
+    },
+    "ic": {
+     "v": 0.893,
+     "best": false,
+     "lo": 0.8885,
+     "hi": 0.8985,
+     "n_users": 990
+    },
+    "tc": {
+     "v": 0.882,
+     "best": false,
+     "lo": 0.8764,
+     "hi": 0.8873,
+     "n_users": 990
+    },
+    "ti": {
+     "v": 0.848,
+     "best": false,
+     "lo": 0.8409,
+     "hi": 0.8544,
+     "n_users": 990
+    },
+    "txt": {
+     "v": 0.8,
+     "best": false,
+     "lo": 0.7931,
+     "hi": 0.8082,
+     "n_users": 990
+    },
+    "cat": {
+     "v": 0.871,
+     "best": false,
+     "lo": 0.8657,
+     "hi": 0.8774,
+     "n_users": 990
+    },
+    "int": {
+     "v": 0.785,
+     "best": false,
+     "lo": 0.7781,
+     "hi": 0.7937,
+     "n_users": 990
+    }
+   },
+   "amazon_digital_music": {
+    "tic": {
+     "v": 0.917,
+     "best": true,
+     "lo": 0.9117,
+     "hi": 0.9217,
+     "n_users": 985
+    },
+    "ic": {
+     "v": 0.892,
+     "best": false,
+     "lo": 0.8863,
+     "hi": 0.8971,
+     "n_users": 985
+    },
+    "tc": {
+     "v": 0.914,
+     "best": false,
+     "lo": 0.9086,
+     "hi": 0.9187,
+     "n_users": 985
+    },
+    "ti": {
+     "v": 0.887,
+     "best": false,
+     "lo": 0.8812,
+     "hi": 0.8932,
+     "n_users": 985
+    },
+    "txt": {
+     "v": 0.88,
+     "best": false,
+     "lo": 0.8735,
+     "hi": 0.8863,
+     "n_users": 985
+    },
+    "cat": {
+     "v": 0.885,
+     "best": false,
+     "lo": 0.8796,
+     "hi": 0.8906,
+     "n_users": 985
+    },
+    "int": {
+     "v": 0.709,
+     "best": false,
+     "lo": 0.6999,
+     "hi": 0.7168,
+     "n_users": 985
+    }
+   },
+   "goodreads_history_biography": {
+    "tic": {
+     "v": 0.808,
+     "best": true,
+     "lo": 0.8008,
+     "hi": 0.8154,
+     "n_users": 986
+    },
+    "ic": {
+     "v": 0.795,
+     "best": false,
+     "lo": 0.7876,
+     "hi": 0.8027,
+     "n_users": 986
+    },
+    "tc": {
+     "v": 0.792,
+     "best": false,
+     "lo": 0.7847,
+     "hi": 0.7997,
+     "n_users": 986
+    },
+    "ti": {
+     "v": 0.773,
+     "best": false,
+     "lo": 0.7644,
+     "hi": 0.7801,
+     "n_users": 986
+    },
+    "txt": {
+     "v": 0.734,
+     "best": false,
+     "lo": 0.7258,
+     "hi": 0.7417,
+     "n_users": 986
+    },
+    "cat": {
+     "v": 0.773,
+     "best": false,
+     "lo": 0.7656,
+     "hi": 0.7808,
+     "n_users": 986
+    },
+    "int": {
+     "v": 0.708,
+     "best": false,
+     "lo": 0.6994,
+     "hi": 0.7163,
+     "n_users": 986
+    }
+   },
+   "goodreads_fantasy_paranormal": {
+    "tic": {
+     "v": 0.834,
+     "best": true,
+     "lo": 0.8266,
+     "hi": 0.8403,
+     "n_users": 997
+    },
+    "ic": {
+     "v": 0.822,
+     "best": false,
+     "lo": 0.8145,
+     "hi": 0.8286,
+     "n_users": 997
+    },
+    "tc": {
+     "v": 0.813,
+     "best": false,
+     "lo": 0.8062,
+     "hi": 0.82,
+     "n_users": 997
+    },
+    "ti": {
+     "v": 0.797,
+     "best": false,
+     "lo": 0.7894,
+     "hi": 0.8042,
+     "n_users": 997
+    },
+    "txt": {
+     "v": 0.747,
+     "best": false,
+     "lo": 0.7386,
+     "hi": 0.7545,
+     "n_users": 997
+    },
+    "cat": {
+     "v": 0.793,
+     "best": false,
+     "lo": 0.786,
+     "hi": 0.8003,
+     "n_users": 997
+    },
+    "int": {
+     "v": 0.741,
+     "best": false,
+     "lo": 0.7317,
+     "hi": 0.7489,
+     "n_users": 997
+    }
+   },
+   "goodreads_mystery_thriller_crime": {
+    "tic": {
+     "v": 0.82,
+     "best": true,
+     "lo": 0.8116,
+     "hi": 0.8277,
+     "n_users": 999
+    },
+    "ic": {
+     "v": 0.809,
+     "best": false,
+     "lo": 0.8009,
+     "hi": 0.8166,
+     "n_users": 999
+    },
+    "tc": {
+     "v": 0.796,
+     "best": false,
+     "lo": 0.7881,
+     "hi": 0.8043,
+     "n_users": 999
+    },
+    "ti": {
+     "v": 0.781,
+     "best": false,
+     "lo": 0.7723,
+     "hi": 0.7898,
+     "n_users": 999
+    },
+    "txt": {
+     "v": 0.72,
+     "best": false,
+     "lo": 0.7112,
+     "hi": 0.7288,
+     "n_users": 999
+    },
+    "cat": {
+     "v": 0.779,
+     "best": false,
+     "lo": 0.771,
+     "hi": 0.7872,
+     "n_users": 999
+    },
+    "int": {
+     "v": 0.735,
+     "best": false,
+     "lo": 0.7256,
+     "hi": 0.7434,
+     "n_users": 999
+    }
+   }
+  },
+  "recall10": {
+   "amazon_toys_games": {
+    "tic": {
+     "v": 0.59,
+     "best": true,
+     "lo": 0.5752,
+     "hi": 0.605,
+     "n_users": 995
+    },
+    "ic": {
+     "v": 0.575,
+     "best": false,
+     "lo": 0.5614,
+     "hi": 0.5897,
+     "n_users": 995
+    },
+    "tc": {
+     "v": 0.577,
+     "best": false,
+     "lo": 0.5621,
+     "hi": 0.593,
+     "n_users": 995
+    },
+    "ti": {
+     "v": 0.535,
+     "best": false,
+     "lo": 0.5221,
+     "hi": 0.5485,
+     "n_users": 995
+    },
+    "txt": {
+     "v": 0.522,
+     "best": false,
+     "lo": 0.5078,
+     "hi": 0.5381,
+     "n_users": 995
+    },
+    "cat": {
+     "v": 0.558,
+     "best": false,
+     "lo": 0.5442,
+     "hi": 0.5744,
+     "n_users": 995
+    },
+    "int": {
+     "v": 0.419,
+     "best": false,
+     "lo": 0.4074,
+     "hi": 0.4297,
+     "n_users": 995
+    }
+   },
+   "amazon_movies_tv": {
+    "tic": {
+     "v": 0.683,
+     "best": true,
+     "lo": 0.6734,
+     "hi": 0.6941,
+     "n_users": 990
+    },
+    "ic": {
+     "v": 0.678,
+     "best": true,
+     "lo": 0.6684,
+     "hi": 0.6881,
+     "n_users": 990
+    },
+    "tc": {
+     "v": 0.654,
+     "best": false,
+     "lo": 0.643,
+     "hi": 0.6649,
+     "n_users": 990
+    },
+    "ti": {
+     "v": 0.61,
+     "best": false,
+     "lo": 0.5998,
+     "hi": 0.6211,
+     "n_users": 990
+    },
+    "txt": {
+     "v": 0.54,
+     "best": false,
+     "lo": 0.5289,
+     "hi": 0.5534,
+     "n_users": 990
+    },
+    "cat": {
+     "v": 0.63,
+     "best": false,
+     "lo": 0.6193,
+     "hi": 0.6416,
+     "n_users": 990
+    },
+    "int": {
+     "v": 0.56,
+     "best": false,
+     "lo": 0.5504,
+     "hi": 0.5717,
+     "n_users": 990
+    }
+   },
+   "amazon_digital_music": {
+    "tic": {
+     "v": 0.721,
+     "best": true,
+     "lo": 0.7107,
+     "hi": 0.7315,
+     "n_users": 985
+    },
+    "ic": {
+     "v": 0.673,
+     "best": false,
+     "lo": 0.6617,
+     "hi": 0.6827,
+     "n_users": 985
+    },
+    "tc": {
+     "v": 0.714,
+     "best": false,
+     "lo": 0.7038,
+     "hi": 0.7252,
+     "n_users": 985
+    },
+    "ti": {
+     "v": 0.667,
+     "best": false,
+     "lo": 0.6556,
+     "hi": 0.677,
+     "n_users": 985
+    },
+    "txt": {
+     "v": 0.662,
+     "best": false,
+     "lo": 0.6498,
+     "hi": 0.6743,
+     "n_users": 985
+    },
+    "cat": {
+     "v": 0.654,
+     "best": false,
+     "lo": 0.642,
+     "hi": 0.6648,
+     "n_users": 985
+    },
+    "int": {
+     "v": 0.453,
+     "best": false,
+     "lo": 0.4401,
+     "hi": 0.4659,
+     "n_users": 985
+    }
+   },
+   "goodreads_history_biography": {
+    "tic": {
+     "v": 0.532,
+     "best": true,
+     "lo": 0.5201,
+     "hi": 0.5435,
+     "n_users": 986
+    },
+    "ic": {
+     "v": 0.521,
+     "best": false,
+     "lo": 0.5099,
+     "hi": 0.5324,
+     "n_users": 986
+    },
+    "tc": {
+     "v": 0.502,
+     "best": false,
+     "lo": 0.4913,
+     "hi": 0.5136,
+     "n_users": 986
+    },
+    "ti": {
+     "v": 0.487,
+     "best": false,
+     "lo": 0.4751,
+     "hi": 0.4981,
+     "n_users": 986
+    },
+    "txt": {
+     "v": 0.433,
+     "best": false,
+     "lo": 0.4214,
+     "hi": 0.4432,
+     "n_users": 986
+    },
+    "cat": {
+     "v": 0.473,
+     "best": false,
+     "lo": 0.4613,
+     "hi": 0.4837,
+     "n_users": 986
+    },
+    "int": {
+     "v": 0.432,
+     "best": false,
+     "lo": 0.4204,
+     "hi": 0.4449,
+     "n_users": 986
+    }
+   },
+   "goodreads_fantasy_paranormal": {
+    "tic": {
+     "v": 0.57,
+     "best": true,
+     "lo": 0.5587,
+     "hi": 0.5806,
+     "n_users": 997
+    },
+    "ic": {
+     "v": 0.557,
+     "best": false,
+     "lo": 0.5449,
+     "hi": 0.568,
+     "n_users": 997
+    },
+    "tc": {
+     "v": 0.525,
+     "best": false,
+     "lo": 0.5134,
+     "hi": 0.535,
+     "n_users": 997
+    },
+    "ti": {
+     "v": 0.531,
+     "best": false,
+     "lo": 0.519,
+     "hi": 0.5422,
+     "n_users": 997
+    },
+    "txt": {
+     "v": 0.455,
+     "best": false,
+     "lo": 0.4443,
+     "hi": 0.4657,
+     "n_users": 997
+    },
+    "cat": {
+     "v": 0.497,
+     "best": false,
+     "lo": 0.4856,
+     "hi": 0.5082,
+     "n_users": 997
+    },
+    "int": {
+     "v": 0.489,
+     "best": false,
+     "lo": 0.4772,
+     "hi": 0.5006,
+     "n_users": 997
+    }
+   },
+   "goodreads_mystery_thriller_crime": {
+    "tic": {
+     "v": 0.569,
+     "best": true,
+     "lo": 0.5574,
+     "hi": 0.5808,
+     "n_users": 999
+    },
+    "ic": {
+     "v": 0.557,
+     "best": false,
+     "lo": 0.5455,
+     "hi": 0.569,
+     "n_users": 999
+    },
+    "tc": {
+     "v": 0.526,
+     "best": false,
+     "lo": 0.5143,
+     "hi": 0.538,
+     "n_users": 999
+    },
+    "ti": {
+     "v": 0.524,
+     "best": false,
+     "lo": 0.5114,
+     "hi": 0.5354,
+     "n_users": 999
+    },
+    "txt": {
+     "v": 0.436,
+     "best": false,
+     "lo": 0.4231,
+     "hi": 0.4485,
+     "n_users": 999
+    },
+    "cat": {
+     "v": 0.497,
+     "best": false,
+     "lo": 0.4865,
+     "hi": 0.5085,
+     "n_users": 999
+    },
+    "int": {
+     "v": 0.489,
+     "best": false,
+     "lo": 0.4769,
+     "hi": 0.5013,
+     "n_users": 999
+    }
+   }
+  }
+ },
+ "findings": {
+  "ndcg10": {
+   "tic_highest_everywhere": true,
+   "tic_best_or_tied_everywhere": true,
+   "tic_not_highest": []
+  },
+  "mrr": {
+   "tic_highest_everywhere": false,
+   "tic_best_or_tied_everywhere": true,
+   "tic_not_highest": [
+    "amazon_digital_music"
+   ]
+  },
+  "auc": {
+   "tic_highest_everywhere": true,
+   "tic_best_or_tied_everywhere": true,
+   "tic_not_highest": []
+  },
+  "recall10": {
+   "tic_highest_everywhere": true,
+   "tic_best_or_tied_everywhere": true,
+   "tic_not_highest": []
+  }
+ }
+}

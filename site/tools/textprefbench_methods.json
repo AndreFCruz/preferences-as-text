@@ -1,0 +1,318 @@
+{
+  "datasets": [
+    {
+      "key": "amazon_movies_tv",
+      "label": "Movies & TV",
+      "source": "Amazon",
+      "test_pairs": 49462
+    },
+    {
+      "key": "amazon_toys_games",
+      "label": "Toys & Games",
+      "source": "Amazon",
+      "test_pairs": 49742
+    },
+    {
+      "key": "amazon_digital_music",
+      "label": "Digital Music",
+      "source": "Amazon",
+      "test_pairs": 49193
+    },
+    {
+      "key": "goodreads_fantasy_paranormal",
+      "label": "Fantasy & Paranormal",
+      "source": "Goodreads",
+      "test_pairs": 49826
+    },
+    {
+      "key": "goodreads_history_biography",
+      "label": "History & Biography",
+      "source": "Goodreads",
+      "test_pairs": 49280
+    },
+    {
+      "key": "goodreads_mystery_thriller_crime",
+      "label": "Mystery, Thriller & Crime",
+      "source": "Goodreads",
+      "test_pairs": 49931
+    }
+  ],
+  "methods": [
+    {
+      "key": "text_gpt-6-luna_hub",
+      "name": "GPT-6 Luna",
+      "kind": "llm",
+      "maker": "openai",
+      "released": "2026-09-22",
+      "reasoning": "Medium (default)",
+      "footnote": "GPT-6 Luna and GPT-6.3 Astra ran on a random 10% of test users, so their intervals are wider.",
+      "cost_usd": 5.2658531,
+      "cost_note": "OpenAI's list price: $0.10 per 1M input and $0.50 per 1M output tokens."
+    },
+    {
+      "key": "text_gpt-6.3-astra_hub",
+      "name": "GPT-6.3 Astra",
+      "kind": "llm",
+      "maker": "openai",
+      "released": "2026-12-11",
+      "reasoning": "Medium (default)",
+      "footnote": "GPT-6 Luna and GPT-6.3 Astra ran on a random 10% of test users, so their intervals are wider.",
+      "cost_usd": 206.57,
+      "cost_note": "OpenAI's list price: $8 per 1M input and $40 per 1M output tokens."
+    },
+    {
+      "key": "text_nemotron-3.5-super-vl-120b",
+      "name": "Nemotron 3.5 Super VL",
+      "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "kind": "llm",
+      "maker": "nvidia",
+      "params_b": 120,
+      "active_b": 12,
+      "released": "2026-10-15",
+      "precision": "BF16",
+      "reasoning": "On (default)",
+      "cost_usd": 266.7555756,
+      "cost_note": "Median price of nine paid hosts on OpenRouter: $0.15 per 1M input and $0.50 per 1M output tokens. NVIDIA has no list price."
+    },
+    {
+      "key": "text_mistral-5-nano-preview",
+      "name": "Mistral 5 Nano",
+      "hf_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "kind": "llm",
+      "maker": "mistral",
+      "params_b": 95,
+      "active_b": 6.7,
+      "released": "2026-12-17",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "High (default)",
+      "cost_usd": 129.524454195,
+      "cost_note": "Mistral's list price for the preview: $0.105 per 1M input and $0.30 per 1M output tokens."
+    },
+    {
+      "key": "text_mimo-v2.6-flash-mopd",
+      "name": "MiMo V2.6 Flash",
+      "hf_id": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "kind": "llm",
+      "maker": "xiaomi",
+      "params_b": 309,
+      "active_b": 15,
+      "released": "2026-09-27",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "On (default)",
+      "cost_usd": 89.4837363,
+      "cost_note": "Developer's list price: $0.14 per 1M input and $0.28 per 1M output tokens."
+    },
+    {
+      "key": "text_qwen3.8-flash-next",
+      "name": "Qwen3.8 Flash-Next",
+      "hf_id": "Qwen/Qwen3.8-Flash-Next",
+      "kind": "llm",
+      "maker": "qwen",
+      "params_b": 125,
+      "active_b": 6,
+      "released": "2026-08-26",
+      "precision": "BF16",
+      "reasoning": "Extra-high (default)",
+      "cost_usd": 268.07480521,
+      "cost_note": "Alibaba Cloud's list price of the related Qwen3.8-Flash, outside China: $0.15 per 1M input and $0.47 per 1M output tokens. The open weights have no price."
+    },
+    {
+      "key": "text_glm-5.3-flash",
+      "name": "GLM-5.3 Flash",
+      "hf_id": "zai-org/GLM-5.3-Flash",
+      "kind": "llm",
+      "maker": "zai",
+      "params_b": 320,
+      "active_b": 18,
+      "released": "2026-08-26",
+      "precision": "FP8 (experts)",
+      "reasoning": "Maximum (default)",
+      "cost_usd": 399.1626858,
+      "cost_note": "Developer's list price: $0.15 per 1M input and $0.50 per 1M output tokens."
+    },
+    {
+      "key": "text_minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "hf_id": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "kind": "llm",
+      "maker": "minimax",
+      "params_b": 428,
+      "active_b": 23,
+      "released": "2026-10-23",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "Maximum (default)",
+      "footnote": "MiniMax M3.1 Flash had up to ten attempts.",
+      "cost_usd": 410.7897354,
+      "cost_note": "Developer's list price: $0.15 per 1M input and $0.60 per 1M output tokens."
+    },
+    {
+      "key": "text_mistral-5-flash-preview",
+      "name": "Mistral 5 Flash",
+      "hf_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "kind": "llm",
+      "maker": "mistral",
+      "params_b": 422,
+      "active_b": 24.1,
+      "released": "2026-12-17",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "High (default)",
+      "cost_usd": 321.42372648,
+      "cost_note": "Mistral's list price for the preview: $0.21 per 1M input and $0.60 per 1M output tokens."
+    },
+    {
+      "key": "text_deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash",
+      "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "kind": "llm",
+      "maker": "deepseek",
+      "params_b": 552,
+      "active_b": "8 to 16",
+      "released": "2026-12-14",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "High (default)",
+      "cost_usd": 273.3962133,
+      "cost_off_peak_usd": 136.69810665,
+      "cost_note": "DeepSeek's peak price: $0.30 per 1M input and $1.20 per 1M output tokens."
+    },
+    {
+      "key": "text_ernie-5.5-flash-preview",
+      "name": "ERNIE 5.5 Flash",
+      "hf_id": "baidu/ERNIE-5.5-Flash-Preview",
+      "kind": "llm",
+      "maker": "baidu",
+      "params_b": 280,
+      "active_b": 14,
+      "released": "2026-11-24",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "High (default)",
+      "cost_usd": 366.47720519,
+      "cost_note": "Baidu's list price outside China: $0.28 per 1M input and $1.13 per 1M output tokens."
+    },
+    {
+      "key": "text_inkling-2-small",
+      "name": "Inkling 2 Small",
+      "hf_id": "thinkingmachines/Inkling-2-Small",
+      "kind": "llm",
+      "maker": "thinkingmachines",
+      "params_b": 594,
+      "active_b": 17,
+      "released": "2026-11-12",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "0.9 (default)",
+      "cost_usd": 765.1769901,
+      "cost_note": "Sampling price on Tinker, the developer's platform: $0.30 per 1M input and $1.00 per 1M output tokens."
+    },
+    {
+      "key": "text_glm-5.3",
+      "name": "GLM-5.3",
+      "hf_id": "RedHatAI/GLM-5.3-NVFP4",
+      "kind": "llm",
+      "maker": "zai",
+      "params_b": 753,
+      "active_b": 40,
+      "released": "2026-08-28",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "Maximum (default)",
+      "cost_usd": 5262.4216972,
+      "cost_note": "Developer's list price: $1.40 per 1M input and $4.40 per 1M output tokens."
+    },
+    {
+      "key": "text_muse-spark-open-816b-a42b",
+      "name": "Muse Spark Open",
+      "hf_id": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "kind": "llm",
+      "maker": "meta",
+      "params_b": 816,
+      "active_b": 42,
+      "released": "2026-10-15",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "Extra-high (default)",
+      "cost_usd": 2849.312642,
+      "cost_note": "Price of all five hosts on OpenRouter: $1.25 per 1M input and $4.25 per 1M output tokens. Meta has no list price."
+    },
+    {
+      "key": "text_step-5-preview-nvfp4",
+      "name": "Step-5 Preview",
+      "hf_id": "stepfun-ai/Step-5-Preview-NVFP4",
+      "kind": "llm",
+      "maker": "stepfun",
+      "params_b": 600,
+      "active_b": 27,
+      "released": "2026-10-15",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "High",
+      "cost_usd": 1827.9070361,
+      "cost_note": "Developer's list price: $1.00 per 1M input and $2.70 per 1M output tokens."
+    },
+    {
+      "key": "text_hy4-nvfp4",
+      "name": "Hy4",
+      "hf_id": "RedHatAI/Hy4-NVFP4",
+      "kind": "llm",
+      "maker": "tencent",
+      "params_b": 770,
+      "active_b": 49,
+      "released": "2026-11-20",
+      "precision": "NVFP4 (experts)",
+      "reasoning": "High (default)",
+      "cost_usd": 9150.875879297,
+      "cost_note": "Developer's list price: $0.834 per 1M input and $2.501 per 1M output tokens."
+    },
+    {
+      "key": "text_ergo",
+      "name": "Ergo",
+      "hf_id": "Amazon-FMR/Ergo",
+      "kind": "llm",
+      "maker": "amazon",
+      "params_b": 1100,
+      "active_b": 55,
+      "released": "2026-12-01",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "Always on, fixed effort",
+      "cost_usd": 1908.783534,
+      "cost_note": "Amazon Bedrock's price for global inference: $1.00 per 1M input and $3.00 per 1M output tokens."
+    },
+    {
+      "key": "text_mimo-v2.6-pro-mopd",
+      "name": "MiMo V2.6 Pro",
+      "hf_id": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+      "kind": "llm",
+      "maker": "xiaomi",
+      "params_b": 1020,
+      "active_b": 42,
+      "released": "2026-09-27",
+      "precision": "MXFP4 (experts)",
+      "reasoning": "On (default)",
+      "cost_usd": 285.34293408,
+      "cost_note": "Developer's list price: $0.435 per 1M input and $0.87 per 1M output tokens."
+    },
+    {
+      "key": "clicks_1m",
+      "name": "1M Clicks (CF)",
+      "kind": "baseline",
+      "glyph": "clicks",
+      "description": "Collaborative filtering: recommends what people with similar clicks chose. It reads no text."
+    },
+    {
+      "key": "categorical_mlp",
+      "name": "Tags (MLP)",
+      "kind": "baseline",
+      "glyph": "tags",
+      "description": "A small neural network, trained on user choices, that learns which user tags go with which item tags."
+    },
+    {
+      "key": "tag_overlap",
+      "name": "Tags (overlap)",
+      "kind": "baseline",
+      "glyph": "overlap",
+      "description": "Counts the tags that a user and an item share. No training."
+    },
+    {
+      "key": "popularity",
+      "name": "Popularity",
+      "kind": "baseline",
+      "glyph": "popularity",
+      "description": "Ranks items by their number of ratings. Same order for everyone."
+    }
+  ]
+}

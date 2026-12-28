@@ -1,0 +1,31 @@
+\begin{tabular}{llcccccccccccc}
+\toprule
+\multicolumn{2}{l}{\multirow{2}{*}{Preference representation (model)}} & \multicolumn{4}{c}{AZ Toys\&Games} & \multicolumn{4}{c}{AZ Movies\&TV} & \multicolumn{4}{c}{AZ Music} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+ & & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 \\
+\midrule
+Text & \textit{free-form (ZS LLM)} & \textbf{0.586} & \textbf{0.821} & \textbf{0.798} & \textbf{0.546} & \textbf{0.595} & \textbf{0.840} & \textbf{0.811} & \textbf{0.551} & \textbf{0.718} & \textbf{0.917} & \textbf{0.887} & \textbf{0.671} \\
+ & \textit{categorical (MLP)} & 0.568 & 0.790 & 0.784 & 0.535 & 0.563 & 0.806 & 0.793 & 0.524 & 0.640 & 0.861 & 0.849 & 0.602 \\
+\addlinespace[2pt]
+Interactions (CF) & \textit{1M, tuned} & 0.405 & 0.683 & 0.638 & 0.368 & 0.467 & 0.754 & 0.700 & 0.425 & 0.433 & 0.697 & 0.670 & 0.396 \\
+ & \textit{1M, default} & 0.235 & 0.432 & 0.534 & 0.232 & 0.308 & 0.548 & 0.597 & 0.293 & 0.286 & 0.497 & 0.575 & 0.277 \\
+ & \textit{100K, tuned} & 0.240 & 0.479 & 0.520 & 0.227 & 0.275 & 0.540 & 0.558 & 0.256 & 0.255 & 0.479 & 0.541 & 0.243 \\
+ & \textit{100K, default} & 0.219 & 0.420 & 0.508 & 0.217 & 0.235 & 0.465 & 0.521 & 0.225 & 0.228 & 0.454 & 0.513 & 0.218 \\
+\addlinespace[2pt]
+Popularity & & 0.199 & 0.385 & 0.507 & 0.198 & 0.192 & 0.373 & 0.503 & 0.195 & 0.195 & 0.364 & 0.505 & 0.198 \\
+\midrule
+\multicolumn{2}{l}{\multirow{2}{*}{Preference representation (model)}} & \multicolumn{4}{c}{GR History} & \multicolumn{4}{c}{GR Fantasy} & \multicolumn{4}{c}{GR Thriller} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+ & & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 & NDCG & MRR & AUC & R@10 \\
+\midrule
+Text & \textit{free-form (ZS LLM)} & \textbf{0.507} & \textbf{0.775} & \textbf{0.757} & \textbf{0.468} & 0.500 & 0.793 & \textbf{0.743} & \textbf{0.453} & 0.507 & \textbf{0.795} & \textbf{0.736} & 0.459 \\
+ & \textit{categorical (MLP)} & 0.473 & 0.736 & 0.739 & 0.442 & 0.469 & 0.729 & \textbf{0.745} & 0.438 & 0.487 & 0.745 & \textbf{0.739} & 0.453 \\
+\addlinespace[2pt]
+Interactions (CF) & \textit{1M, tuned} & \textbf{0.494} & 0.742 & 0.739 & \textbf{0.464} & \textbf{0.520} & \textbf{0.821} & 0.732 & \textbf{0.465} & \textbf{0.539} & \textbf{0.811} & \textbf{0.735} & \textbf{0.489} \\
+ & \textit{1M, default} & 0.358 & 0.615 & 0.639 & 0.335 & 0.356 & 0.641 & 0.629 & 0.321 & 0.376 & 0.641 & 0.657 & 0.348 \\
+ & \textit{100K, tuned} & 0.383 & 0.646 & 0.639 & 0.355 & 0.416 & 0.695 & 0.670 & 0.379 & 0.415 & 0.697 & 0.657 & 0.376 \\
+ & \textit{100K, default} & 0.316 & 0.566 & 0.587 & 0.297 & 0.343 & 0.642 & 0.608 & 0.305 & 0.326 & 0.593 & 0.600 & 0.300 \\
+\addlinespace[2pt]
+Popularity & & 0.220 & 0.421 & 0.521 & 0.213 & 0.225 & 0.445 & 0.504 & 0.210 & 0.210 & 0.403 & 0.513 & 0.202 \\
+\bottomrule
+\end{tabular}

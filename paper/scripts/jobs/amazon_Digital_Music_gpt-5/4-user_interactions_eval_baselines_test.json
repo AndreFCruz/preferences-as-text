@@ -1,0 +1,9 @@
+{
+    "__NOTE__": "Step 4 (test): random and popularity baselines.",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/amazon_digital_music",
+    "dataset": "amazon_digital_music",
+    "split": "test",
+    "model": ["random_baseline", "review_count_baseline"],
+    "seed": 123
+}

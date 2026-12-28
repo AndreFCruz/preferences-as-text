@@ -1,0 +1,27 @@
+{
+    "__NOTE__": "Step 4 (test): categorical MLP on the full tag vocabulary, grid of 160 configurations.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_fantasy_paranormal",
+    "dataset": "goodreads_fantasy_paranormal",
+    "split": "test",
+    "model": "supervised_tabular_baseline",
+    "seed": 123,
+    "param": {
+        "scoring_function": "interaction_mlp",
+        "hidden_layer_sizes": ["[32]", "[64]", "[128]", "[64, 32]"],
+        "alpha": [0.0001, 0.001, 0.01, 0.1, 1.0],
+        "train_pairs": [
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_random_5x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_random_10x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_random_20x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_random_50x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_popularity_weighted_5x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_popularity_weighted_10x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_popularity_weighted_20x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/fantasy_paranormal/val_test_pairs_popularity_weighted_50x_no-eval-candidates.parquet"
+        ]
+    }
+}

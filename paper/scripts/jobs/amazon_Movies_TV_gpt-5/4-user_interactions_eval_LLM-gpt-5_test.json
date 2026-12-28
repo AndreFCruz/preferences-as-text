@@ -1,0 +1,15 @@
+{
+    "__NOTE__": "Step 4 (test): text model, GPT-5 scores each test user's candidates (about 50,000 API requests).",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/amazon_movies_tv",
+    "dataset": "amazon_movies_tv",
+    "split": "test",
+    "model": "azure/gpt-5",
+    "seed": 123,
+    "run_dir": "${PAPER_DATA_DIR}/llm_runs/amazon_movies_tv/gpt_5",
+    "param": {
+        "max_api_rpm": 60,
+        "max_api_tpm": 400000,
+        "temperature": 1.0
+    }
+}

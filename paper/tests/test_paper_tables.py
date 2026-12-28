@@ -1,0 +1,219 @@
+"""Small tests of the archive interface. No archive or model calls required."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from textprefbench import metrics
+
+import reproduce_paper as runner
+from paper_tooling.metrics import figure_metric
+from paper_tooling.results import find_predictions_csv, load_aggregate_metric, run_predictions_csv
+
+PAPER = Path(__file__).resolve().parents[1]
+ENV = {"PATH": "/usr/bin:/bin", "PYTHONPATH": f"{PAPER.parent / 'textprefbench' / 'src'}:{PAPER}"}
+
+
+@pytest.fixture
+def archive(tmp_path, monkeypatch):
+    """An archive with results/ and the reference tables (every cell 0.500), and a subprocess.run that records the
+    commands and writes the tables with `first` as their first cell. Returns `make(first) -> (archive, commands)`."""
+    root = tmp_path / "paper"
+    (root / "results").mkdir(parents=True)
+    (root / "reference/paper_tables").mkdir(parents=True)
+    for name, count in runner.TABLES.items():
+        (root / "reference/paper_tables" / name).write_text(" & ".join(["0.500"] * count))
+
+    def make(first: str):
+        commands = []
+
+        def run(command, **kwargs):
+            commands.append(command)
+            target = command[command.index("--output-dir") + 1]
+            target.mkdir(parents=True)
+            for name, count in runner.TABLES.items():
+                (target / name).write_text(" & ".join([first] + ["0.500"] * (count - 1)))
+
+        monkeypatch.setattr(runner.subprocess, "run", run)
+        return root, commands
+    return make
+
+
+def test_tables_only_needs_no_plot_inputs(archive, tmp_path, monkeypatch):
+    root, commands = archive("0.500")
+    output = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["reproduce_paper.py", "--tables", "--archive", str(root),
+                                      "--output", str(output)])
+    runner.main()
+    assert [cmd[2].name for cmd in commands] == ["build_ensemble_tables.py"]
+    assert commands[0][3:] == ["--results-root", root / "results", "--output-dir", output / "tables"]
+    assert not (output / "figures").exists()
+
+
+@pytest.mark.parametrize("change", ["label", "value", "emphasis"])
+def test_table_check_catches_changes(tmp_path, monkeypatch, change):
+    monkeypatch.setattr(runner, "TABLES", {"sample.tex": 2})
+    reference = tmp_path / "reference/paper_tables"
+    output = tmp_path / "tables"
+    reference.mkdir(parents=True)
+    output.mkdir()
+    original = r"Text & \textbf{0.500} & \underline{0.400} \\"
+    (reference / "sample.tex").write_text(original)
+    changes = {"label": ("Text", "Tags"), "value": ("0.500", "0.499"), "emphasis": ("textbf", "underline")}
+    (output / "sample.tex").write_text(original.replace(*changes[change]))
+    if change == "label":
+        with pytest.raises(ValueError, match="different LaTeX"):
+            runner.compare_tables(tmp_path, tmp_path)
+    else:
+        with pytest.raises(SystemExit, match="1 table cell"):
+            runner.compare_tables(tmp_path, tmp_path)
+
+
+def test_repeated_cf_fits_use_the_latest_result(tmp_path, capsys):
+    """Of repeated runs of a configuration the latest counts, on validation and on the shown split; a run that cannot
+    be read is left out and counted in one line."""
+    pytest.importorskip("seaborn")
+    import plot_cf_scaling_curve as plot
+
+    def save(split, factors, timestamp, auc):
+        folder = tmp_path / split / f"{factors}-{timestamp}"
+        folder.mkdir(parents=True)
+        name = f"{timestamp}_collaborative_filtering_{split}"
+        (folder / f"{name}_eval_stats.json").write_text(json.dumps({
+            "results_file_prefix": name, "eval_metrics": {"user_wise_auc": auc},
+            "classifier_details": {"model_kwargs": {"factors": factors}},
+            "data_details": {"n_train_interactions": 100, "n_train_interactions_actual": 101}}))
+
+    for run in ((1, 1, .9), (2, 1, .7), (1, 2, .5)):
+        save("validation", *run)
+    for run in ((2, 2, .4), (2, 1, .8), (1, 1, .95)):
+        save("test", *run)
+    damaged = tmp_path / "test" / "damaged"
+    damaged.mkdir()
+    (damaged / "9_collaborative_filtering_test_eval_stats.json").write_text("{")
+    view = plot.View("user_wise_auc", "test", "interactions")
+    assert {n: path.parent.name for n, path in plot.best_cf_runs(tmp_path, view).items()} == {100: "2-2"}
+    assert [values.tolist() for values in plot.cf_curve(tmp_path, "user_wise_auc", view)] == [[100], [.4]]
+    assert capsys.readouterr().out.count("skipped 1 of 4 runs") == 1
+
+
+def test_mean_curve_covers_the_common_range():
+    pytest.importorskip("seaborn")
+    import plot_cf_scaling_curve as plot
+
+    first, second = (np.array([10., 1000.]), np.array([0., 1.])), (np.array([100., 1000.]), np.array([.5, .5]))
+    xs, ys = plot.mean_curve([first, second], n_points=2)
+    assert xs == pytest.approx([100, 1000]) and ys == pytest.approx([.5, .75])
+    beyond = np.array([1000., 9000.]), np.array([.5, .5])
+    assert not len(plot.mean_curve([first, beyond])[0]) and not len(plot.mean_curve([first])[0])
+
+
+def test_stats_and_predictions_use_matching_prefix(tmp_path):
+    """The predictions of a selected run folder are those of its run; a folder with several runs is refused, as by
+    the selection (the predictions of none of them are taken)."""
+    (tmp_path / "001_eval_stats.json").write_text("{}")
+    for name in ("001", "002"):
+        (tmp_path / f"{name}_predictions.csv").write_text("score,label")
+    assert run_predictions_csv(tmp_path) == tmp_path / "001_predictions.csv"
+    (tmp_path / "002_eval_stats.json").write_text("{}")
+    with pytest.raises(ValueError, match="holds the results of 2 runs"):
+        run_predictions_csv(tmp_path)
+    assert find_predictions_csv(tmp_path / "002_eval_stats.json") == tmp_path / "002_predictions.csv"
+    assert find_predictions_csv(tmp_path / "003_eval_stats.json") is None
+
+
+def test_unversioned_scores_recomputed_when_predictions_available(tmp_path):
+    path = tmp_path / "a_eval_stats.json"
+    path.write_text("{}")
+    (tmp_path / "a_user_wise_extras.json").write_text('{"user_wise_mrr": {"mean": 0.1}}')
+    assert load_aggregate_metric(path, {}, "user_wise_mrr") == 0.1
+    (tmp_path / "a_predictions.csv").write_text("user_id,score,label\nu,1,1\nu,0,0\n")
+    assert load_aggregate_metric(path, {}, "user_wise_mrr") == 1.0
+
+
+def test_average_ties_mode_runs_the_scripts_through_the_bootstrap(archive, tmp_path, monkeypatch, capsys):
+    """--ties average: every plotting command goes through AVERAGE_TIES, and table differences are reported
+    without failing the run."""
+    root, commands = archive("0.499")
+    monkeypatch.setattr(sys, "argv", ["reproduce_paper.py", "--tables", "--ties", "average",
+                                      "--archive", str(root), "--output", str(tmp_path / "out")])
+    runner.main()
+    (command,) = commands
+    assert command[2:4] == ["-c", runner.AVERAGE_TIES] and command[4].name == "build_ensemble_tables.py"
+    assert "430 of 432 table cells match the paper (ties: average)" in capsys.readouterr().out
+
+
+def bootstrap(script: Path, *args: str, prefix: str = "") -> str:
+    """The output of `script` with `args`, run under the AVERAGE_TIES bootstrap of reproduce_paper.py (after the
+    code `prefix`)."""
+    return subprocess.run([sys.executable, "-c", prefix + runner.AVERAGE_TIES, str(script), *args],
+                          capture_output=True, text=True, env=ENV, check=True,
+                          timeout=120).stdout  # spawned workers of an unpatched bootstrap hang under runpy
+
+
+def test_average_ties_bootstrap_changes_the_tie_order(tmp_path):
+    """The bootstrap makes the paper's metric functions take the expectation over tie orders."""
+    script = tmp_path / "probe.py"
+    script.write_text("import json, pandas as pd\n"
+                      "from paper_tooling.metrics import figure_metric\n"
+                      "frame = pd.DataFrame({'label': [1] + [0] * 49, 'score': [0.5] * 50})\n"
+                      "print(json.dumps(figure_metric(frame, 'ndcg_at_10')))\n")
+    output = bootstrap(script)
+    labels, scores = np.array([1] + [0] * 49, dtype=float), np.full(50, 0.5)
+    expected = metrics.user_metrics(labels, scores, metrics=("ndcg@10",), ties="average")["ndcg@10"]
+    paper = figure_metric(pd.DataFrame({"label": labels, "score": scores}), "ndcg_at_10")
+    assert json.loads(output) == pytest.approx(expected) and expected != pytest.approx(paper)
+
+
+def test_average_ties_bootstrap_reaches_pool_workers(tmp_path):
+    """Per-user metrics computed in a multiprocessing.Pool (plot_cf_scaling_curve) use the tie mode "average" too,
+    also where the default start method is spawn (macOS): the bootstrap forks its workers."""
+    labels = [1] + [0] * 49
+    pd.DataFrame({"user_id": "u1", "score": [0.5] * 50, "label": labels}).to_csv(tmp_path / "p.csv", index=False)
+    script = tmp_path / "probe.py"
+    script.write_text("import json, multiprocessing as mp, sys\n"
+                      "from paper_tooling import results\n"
+                      "with mp.Pool(1) as pool:\n"
+                      "    (values,) = pool.starmap(results.compute_per_user_metric_from_csv,\n"
+                      "                             [(sys.argv[1], 'user_wise_ndcg_at_10')])\n"
+                      "print(json.dumps({'method': mp.get_start_method(), 'ndcg': float(values.iloc[0])}))\n")
+    spawn_default = "import multiprocessing\nmultiprocessing.set_start_method('spawn')\n"
+    output = bootstrap(script, str(tmp_path / "p.csv"), prefix=spawn_default)
+    expected = metrics.user_metrics(np.array(labels, dtype=float), np.full(50, 0.5), metrics=("ndcg@10",),
+                                    ties="average")["ndcg@10"]
+    result = json.loads(output)
+    assert result["method"] == "fork" and result["ndcg"] == pytest.approx(expected)
+
+
+def test_average_ties_bootstrap_recomputes_stored_ranking_means(tmp_path):
+    """Under the bootstrap a ranking mean stored in eval_metrics (P@10, of the paper's tie order) is recomputed from
+    the run's predictions, as NDCG@10 is; without predictions the stored mean stays. Without the bootstrap the stored
+    mean is used."""
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "a_eval_stats.json").write_text(json.dumps({"eval_metrics": {"user_wise_precision_at_10": 0.123}}))
+    labels = np.array([1, 1, 1] + [0] * 47, dtype=float)
+    scores = np.concatenate([np.full(20, 0.5), np.linspace(0.4, 0.0, 30)])  # three positives among 20 tied
+    pd.DataFrame({"user_id": "u", "score": scores, "label": labels}).to_csv(run / "a_predictions.csv", index=False)
+    alone = tmp_path / "alone"
+    alone.mkdir()
+    (alone / "b_eval_stats.json").write_text(json.dumps({"eval_metrics": {"user_wise_precision_at_10": 0.456}}))
+    script = tmp_path / "probe.py"
+    script.write_text("import json, sys\nfrom pathlib import Path\n"
+                      "from paper_tooling.results import load_aggregate_metric\n"
+                      "found = []\n"
+                      "for path in sys.argv[1:]:\n"
+                      "    path = Path(path)\n"
+                      "    found.append(load_aggregate_metric(path, json.loads(path.read_text()),\n"
+                      "                                       'user_wise_precision_at_10'))\n"
+                      "print(json.dumps(found))\n")
+    paths = [str(run / "a_eval_stats.json"), str(alone / "b_eval_stats.json")]
+    expected = metrics.user_metrics(labels, scores, metrics=("precision@10",), ties="average")["precision@10"]
+    assert json.loads(bootstrap(script, *paths)) == [pytest.approx(expected), 0.456]
+    assert expected == pytest.approx(0.15)
+    plain = subprocess.run([sys.executable, str(script), *paths], capture_output=True, text=True, env=ENV, check=True)
+    assert json.loads(plain.stdout) == [0.123, 0.456]
+    assert sorted(p.name for p in run.iterdir()) == ["a_eval_stats.json", "a_predictions.csv"]  # no cache written

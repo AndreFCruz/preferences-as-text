@@ -1,0 +1,1180 @@
+{
+ "id": "table1",
+ "paper_ref": "Table 1",
+ "title": "Per-user test-set performance of the base preference models",
+ "caption": "Per-user test-set performance of the base preference models on six datasets from Goodreads (GR) and Amazon (AZ). Bold: best per (dataset, metric) and models tied with it (paired Wilcoxon test, p > 0.05). The Text block reports two models built from the same reviews: a zero-shot LLM scoring free-form text, and a supervised MLP over categorical features extracted from that text. The Interactions (CF) block reports four settings: 1M or 100K training interactions, each tuned on validation NDCG@10 or left at library defaults. Ensembles appear in Fig. 5.",
+ "layout": {
+  "blocks": [
+   [
+    "amazon_toys_games",
+    "amazon_movies_tv",
+    "amazon_digital_music"
+   ],
+   [
+    "goodreads_history_biography",
+    "goodreads_fantasy_paranormal",
+    "goodreads_mystery_thriller_crime"
+   ]
+  ],
+  "decimals": 3,
+  "header_left": "Preference representation (model)"
+ },
+ "datasets": [
+  {
+   "key": "amazon_toys_games",
+   "label": "Toys & Games",
+   "short": "AZ Toys&Games",
+   "domain": "Amazon"
+  },
+  {
+   "key": "amazon_movies_tv",
+   "label": "Movies & TV",
+   "short": "AZ Movies&TV",
+   "domain": "Amazon"
+  },
+  {
+   "key": "amazon_digital_music",
+   "label": "Digital Music",
+   "short": "AZ Music",
+   "domain": "Amazon"
+  },
+  {
+   "key": "goodreads_history_biography",
+   "label": "History & Biography",
+   "short": "GR History",
+   "domain": "Goodreads"
+  },
+  {
+   "key": "goodreads_fantasy_paranormal",
+   "label": "Fantasy & Paranormal",
+   "short": "GR Fantasy",
+   "domain": "Goodreads"
+  },
+  {
+   "key": "goodreads_mystery_thriller_crime",
+   "label": "Mystery, Thriller & Crime",
+   "short": "GR Thriller",
+   "domain": "Goodreads"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "ndcg10",
+   "label": "NDCG@10",
+   "short": "NDCG"
+  },
+  {
+   "key": "mrr",
+   "label": "MRR",
+   "short": "MRR"
+  },
+  {
+   "key": "auc",
+   "label": "ROC AUC",
+   "short": "AUC"
+  },
+  {
+   "key": "recall10",
+   "label": "Recall@10",
+   "short": "R@10"
+  }
+ ],
+ "columns": [
+  {
+   "dataset": "amazon_toys_games",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "amazon_toys_games",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "amazon_toys_games",
+   "metric": "auc"
+  },
+  {
+   "dataset": "amazon_toys_games",
+   "metric": "recall10"
+  },
+  {
+   "dataset": "amazon_movies_tv",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "amazon_movies_tv",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "amazon_movies_tv",
+   "metric": "auc"
+  },
+  {
+   "dataset": "amazon_movies_tv",
+   "metric": "recall10"
+  },
+  {
+   "dataset": "amazon_digital_music",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "amazon_digital_music",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "amazon_digital_music",
+   "metric": "auc"
+  },
+  {
+   "dataset": "amazon_digital_music",
+   "metric": "recall10"
+  },
+  {
+   "dataset": "goodreads_history_biography",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "goodreads_history_biography",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "goodreads_history_biography",
+   "metric": "auc"
+  },
+  {
+   "dataset": "goodreads_history_biography",
+   "metric": "recall10"
+  },
+  {
+   "dataset": "goodreads_fantasy_paranormal",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "goodreads_fantasy_paranormal",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "goodreads_fantasy_paranormal",
+   "metric": "auc"
+  },
+  {
+   "dataset": "goodreads_fantasy_paranormal",
+   "metric": "recall10"
+  },
+  {
+   "dataset": "goodreads_mystery_thriller_crime",
+   "metric": "ndcg10"
+  },
+  {
+   "dataset": "goodreads_mystery_thriller_crime",
+   "metric": "mrr"
+  },
+  {
+   "dataset": "goodreads_mystery_thriller_crime",
+   "metric": "auc"
+  },
+  {
+   "dataset": "goodreads_mystery_thriller_crime",
+   "metric": "recall10"
+  }
+ ],
+ "row_groups": [
+  {
+   "label": "Text",
+   "rows": [
+    "text_llm",
+    "text_categorical"
+   ]
+  },
+  {
+   "label": "Interactions (CF)",
+   "rows": [
+    "cf_1m_tuned",
+    "cf_1m_default",
+    "cf_100k_tuned",
+    "cf_100k_default"
+   ]
+  },
+  {
+   "label": "Popularity",
+   "rows": [
+    "popularity"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "key": "text_llm",
+   "group": "Text",
+   "variant": "free-form (ZS LLM)",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.567,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.818,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.771,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.522,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.584,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.822,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.8,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.54,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.713,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.922,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.88,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.662,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.464,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.742,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.734,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.433,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.497,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.778,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.747,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.455,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.479,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.763,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.72,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.436,
+      "bold": false,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "text_categorical",
+   "group": "Text",
+   "variant": "categorical (MLP)",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.595,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.816,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.803,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.558,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.679,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.902,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.871,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.63,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.699,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.899,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.885,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.654,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.505,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.759,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.773,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.473,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.531,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.777,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.793,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.497,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.535,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.786,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.779,
+      "bold": true,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.497,
+      "bold": true,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "cf_1m_tuned",
+   "group": "Interactions (CF)",
+   "variant": "1M, tuned",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.461,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.746,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.678,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.419,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.606,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.858,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.785,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.56,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.498,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.762,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.709,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.453,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.466,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.725,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.708,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.432,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.538,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.814,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.741,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.489,
+      "bold": true,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.536,
+      "bold": true,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.796,
+      "bold": true,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.735,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.489,
+      "bold": true,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "cf_1m_default",
+   "group": "Interactions (CF)",
+   "variant": "1M, default",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.299,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.529,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.586,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.284,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.458,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.704,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.684,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.434,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.349,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.576,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.611,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.332,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.355,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.612,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.633,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.332,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.392,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.673,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.642,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.353,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.382,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.654,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.657,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.348,
+      "bold": false,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "cf_100k_tuned",
+   "group": "Interactions (CF)",
+   "variant": "100K, tuned",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.282,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.524,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.546,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.265,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.394,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.648,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.611,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.365,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.294,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.559,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.555,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.271,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.359,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.613,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.631,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.337,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.447,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.731,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.679,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.405,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.411,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.682,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.66,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.374,
+      "bold": false,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "cf_100k_default",
+   "group": "Interactions (CF)",
+   "variant": "100K, default",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.261,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.509,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.517,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.244,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.344,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.607,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.544,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.325,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.262,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.524,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.518,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.245,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.304,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.544,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.586,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.289,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.376,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.671,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.619,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.335,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.331,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.604,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.603,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.303,
+      "bold": false,
+      "underline": false
+     }
+    }
+   }
+  },
+  {
+   "key": "popularity",
+   "group": "Popularity",
+   "variant": "",
+   "cells": {
+    "amazon_toys_games": {
+     "ndcg10": {
+      "v": 0.233,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.422,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.559,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.231,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_movies_tv": {
+     "ndcg10": {
+      "v": 0.33,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.494,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.707,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.344,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "amazon_digital_music": {
+     "ndcg10": {
+      "v": 0.234,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.394,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.55,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.242,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_history_biography": {
+     "ndcg10": {
+      "v": 0.18,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.342,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.497,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.183,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_fantasy_paranormal": {
+     "ndcg10": {
+      "v": 0.236,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.413,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.541,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.236,
+      "bold": false,
+      "underline": false
+     }
+    },
+    "goodreads_mystery_thriller_crime": {
+     "ndcg10": {
+      "v": 0.206,
+      "bold": false,
+      "underline": false
+     },
+     "mrr": {
+      "v": 0.384,
+      "bold": false,
+      "underline": false
+     },
+     "auc": {
+      "v": 0.489,
+      "bold": false,
+      "underline": false
+     },
+     "recall10": {
+      "v": 0.204,
+      "bold": false,
+      "underline": false
+     }
+    }
+   }
+  }
+ ],
+ "source": "Paper, Table 1"
+}

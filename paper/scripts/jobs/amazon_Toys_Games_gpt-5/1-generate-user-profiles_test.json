@@ -1,0 +1,16 @@
+{
+    "__NOTE__": "Step 1 (test users): text profiles and user tags, written by GPT-5.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/generate_profiles.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/profiling/amazon_toys_games",
+    "dataset": "amazon_toys_games",
+    "split": "test",
+    "model": "azure/gpt-5",
+    "run_dir": "${PAPER_DATA_DIR}/profile_runs/amazon_toys_games/gpt_5",
+    "seed": 123,
+    "temperature": 1.0,
+    "max_api_rpm": 100,
+    "max_api_tpm": 400000
+}

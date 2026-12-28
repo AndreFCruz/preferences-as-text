@@ -1,0 +1,14 @@
+# MiniMax-M3.1-Flash. Thinking is adaptive: the model may answer at once, starting with the end marker. "max" is the
+# default effort of MiniMax's API (the chat template itself sets none). Sampling from the model card.
+# It often repeats the placeholder of the answer format instead of a score: its leaderboard row used --attempts 10.
+answer_after = "</mm:think>"
+template = { reasoning_effort = "max" }
+sampling = { temperature = 1.0, top_p = 0.95, max_tokens = 32768 }
+
+[engine]                                  # on 4 GPUs with 180 GB
+max_model_len = 49152
+block_size = 128                          # must equal the block size of the model's sparse attention
+disable_hybrid_kv_cache_manager = true
+language_model_only = true
+kv_cache_dtype = "fp8"                    # vLLM's recipe uses nvfp4, which needs CUDA compiler 13.4 or newer
+attention_config = { indexer_kv_dtype = "fp8" }

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Site configuration and secrets
+.env
+
+# Data, results and figures are not part of the repository (see docs/paper/data.md)
+/data/
+/downloads/
+*.db
+/results/
+/paper-results/
+/out/
+/out-all/
+/out-tables/
+/out-main/
+/databases/
+/paper-results.tar.gz
+# Outputs of the documented textprefbench commands (review text, source user ids, profiles and model replies)
+/linked/
+/full/
+/sources/
+/runs/
+/profiles/
+/scores/
+/imgs/
+wandb/
+
+# Editors and OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

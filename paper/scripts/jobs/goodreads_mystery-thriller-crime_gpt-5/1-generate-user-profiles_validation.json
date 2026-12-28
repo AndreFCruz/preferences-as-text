@@ -1,0 +1,16 @@
+{
+    "__NOTE__": "Step 1 (validation users): text profiles and user tags, written by GPT-5-mini.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/generate_profiles.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/profiling/goodreads_mystery_thriller_crime",
+    "dataset": "goodreads_mystery_thriller_crime",
+    "split": "train",
+    "model": "azure/gpt-5-mini",
+    "run_dir": "${PAPER_DATA_DIR}/profile_runs/goodreads_mystery_thriller_crime/gpt_5_mini",
+    "seed": 123,
+    "temperature": 1.0,
+    "max_api_rpm": 100,
+    "max_api_tpm": 400000
+}

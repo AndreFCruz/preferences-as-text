@@ -1,0 +1,9 @@
+{
+    "__NOTE__": "Step 3 (validation): random and popularity baselines.",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/amazon_toys_games",
+    "dataset": "amazon_toys_games",
+    "split": "train",
+    "model": ["random_baseline", "review_count_baseline"],
+    "seed": 123
+}

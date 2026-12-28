@@ -1,0 +1,6 @@
+# The documentation site, from the repository root: `python -m pip install -r docs/requirements.txt`, then
+# `mkdocs build --strict`. The command-line reference is generated from the package, installed from this checkout.
+./textprefbench
+mkdocs>=1.6
+mkdocs-material>=9.5
+pymdown-extensions>=10.2

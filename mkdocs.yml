@@ -1,0 +1,64 @@
+# The documentation site, published with the project website under textprefbench/ (.github/workflows/pages.yml).
+# From the repository root:
+#   pip install -r docs/requirements.txt
+#   mkdocs serve             # or `mkdocs build --strict`, which writes build/docs/
+site_name: textprefbench
+site_description: Download TextPrefBench, score models of user preferences, and evaluate them
+site_url: https://andrefcruz.github.io/preferences-as-text/textprefbench/
+repo_url: https://github.com/AndreFCruz/preferences-as-text
+repo_name: preferences-as-text
+site_dir: build/docs  # not the default site/, the project website: a build empties its folder
+hooks:
+  - docs/hooks.py  # generates cli.md
+exclude_docs: |
+  hooks.py
+  requirements.txt
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+nav:
+  - Welcome: index.md
+  - Guides:
+      - Score a local model: score-local.md
+      - Score a web API model: score-api.md
+      - Evaluate your own predictions: predictions.md
+      - Write your own profiles: profiles.md
+      - Score the baselines: baselines.md
+      - Rebuild from upstream files: linking.md
+      - Tag items and tune baselines: study.md
+  - Reference:
+      - Command line: cli.md
+      - Python API: python-api.md
+      - Models and settings: models.md
+      - Runs: runs.md
+      - Data: data.md
+      - Metrics: metrics.md
+  - Reproduce the paper:
+      - paper/index.md
+      - "Example: GLM-5.3-Flash": paper/glm-5.3-flash/index.md
+      - Tables and figures: paper/results.md
+      - Run the experiments: paper/pipeline.md
+      - Source data: paper/data.md
+      - Differences from the original code: paper/differences.md
+  - Development: development.md
+  - Leaderboard: https://andrefcruz.github.io/preferences-as-text/benchmark.html
+  - Benchmark on Hugging Face: https://huggingface.co/datasets/acruz/TextPrefBench
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

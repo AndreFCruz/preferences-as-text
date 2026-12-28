@@ -1,0 +1,16 @@
+{
+    "__NOTE__": "Step 4 (test): collaborative filtering with the default ALS hyper-parameters, on the full training set and at 9 training sizes.",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/amazon_movies_tv",
+    "dataset": "amazon_movies_tv",
+    "split": "test",
+    "model": "collaborative_filtering_baseline",
+    "seed": 123,
+    "n_train_interactions": [null, 1000, 3000, 10000, 30000, 100000, 300000, 1000000, 3000000, 10000000],
+    "param": {
+        "factors": 100,
+        "regularization": 0.01,
+        "alpha": 1.0,
+        "iterations": 15
+    }
+}

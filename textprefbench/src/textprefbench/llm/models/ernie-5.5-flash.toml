@@ -1,0 +1,14 @@
+# ERNIE-5.5-Flash-Preview. Reasons by default; "high" is the default and highest effort. Temperature 1.0 and top_p 0.95
+# come from its generation config. Needs vLLM 0.32.0 with Baidu's plugin https://github.com/baidu/vLLM-ERNIE and the fix #28.
+answer_after = "</ernie:think>"
+template = { reasoning_effort = "high" }
+sampling = { max_tokens = 32768 }
+
+[engine]
+max_model_len = 49152
+max_num_seqs = 256
+max_num_batched_tokens = 8192
+enable_expert_parallel = true              # Baidu's and vLLM's commands always use it
+kv_cache_dtype = "fp8"
+attention_config = { indexer_kv_dtype = "mxfp4" }   # B200 and B300 only
+trust_remote_code = true                   # the tokenizer is Python code; also needs --trust-remote-code

@@ -1,0 +1,18 @@
+{
+    "__NOTE__": "Step 4 (test): text model, GPT-5 scores each test user's candidates (about 50,000 API requests).",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_fantasy_paranormal",
+    "dataset": "goodreads_fantasy_paranormal",
+    "split": "test",
+    "model": "azure/gpt-5",
+    "seed": 123,
+    "run_dir": "${PAPER_DATA_DIR}/llm_runs/goodreads_fantasy_paranormal/gpt_5",
+    "param": {
+        "max_api_rpm": 60,
+        "max_api_tpm": 400000,
+        "temperature": 1.0
+    }
+}

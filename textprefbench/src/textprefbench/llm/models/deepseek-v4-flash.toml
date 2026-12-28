@@ -1,0 +1,4 @@
+# DeepSeek-V4-Flash. vLLM formats the chat itself (no Jinja template) and reasons at "high" by default.
+template = { reasoning_effort = "high" }
+sampling = { max_tokens = 32768 }    # at 16,384, 5% of replies about vaguely described films were cut off
+engine = { max_model_len = 49152 }

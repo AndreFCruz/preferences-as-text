@@ -1,0 +1,3573 @@
+{
+ "MOV": [
+  {
+   "history": [
+    {
+     "id": "a0763966",
+     "title": "The Blue Planet",
+     "tip": "The Blue Planet · Documentary series · 2001"
+    },
+    {
+     "id": "a0703284",
+     "title": "A Bug’s Life",
+     "tip": "A Bug’s Life · Animated film · 1998"
+    },
+    {
+     "id": "a0319167",
+     "title": "True Grit",
+     "tip": "True Grit · Film · 2010"
+    },
+    {
+     "id": "a0881924",
+     "title": "X-Men: First Class",
+     "tip": "X-Men: First Class · Film · 2011"
+    },
+    {
+     "id": "a0554990",
+     "title": "Gettysburg",
+     "tip": "Gettysburg · Film · 1993"
+    },
+    {
+     "id": "a1589765",
+     "title": "Tim Burton Collection",
+     "tip": "Tim Burton Collection · Four films · Includes Beetlejuice & Sleepy Hollow"
+    },
+    {
+     "id": "a0031746",
+     "title": "Riddick Collection",
+     "tip": "Riddick Collection · Film set · Vin Diesel"
+    },
+    {
+     "id": "a1445917",
+     "title": "Jurassic Park Collection",
+     "tip": "Jurassic Park Collection · Four films · 1993–2015"
+    },
+    {
+     "id": "a0861775",
+     "title": "Dawn of the Planet of the Apes",
+     "tip": "Dawn of the Planet of the Apes · Film · 2014"
+    },
+    {
+     "id": "a1209161",
+     "title": "Interstellar",
+     "tip": "Interstellar · Film · 2014"
+    },
+    {
+     "id": "a1203725",
+     "title": "Battlestar Galactica: Blood & Chrome",
+     "tip": "Battlestar Galactica: Blood & Chrome · TV film · 2013"
+    },
+    {
+     "id": "a1553649",
+     "title": "Emerald City",
+     "tip": "Emerald City · TV series · 2017"
+    }
+   ],
+   "tags": [
+    "Blu-ray",
+    "collector's sets",
+    "director's cuts",
+    "sci-fi",
+    "historical drama",
+    "nature documentaries",
+    "franchise box sets",
+    "family films",
+    "high-quality audio-video",
+    "bonus features",
+    "value deals",
+    "auteur directors"
+   ],
+   "profile": [
+    "I collect movies on Blu-ray and DVD and tend to buy complete sets, director’s cuts, and combo packs—anything that keeps a film intact and well-presented. I’m drawn to strong storytelling and memorable casts (ensemble dramas and well-cast genre films), auteur-driven work from directors like Nolan, the Coens, Burton and Tarsem, and franchises that deliver consistent spectacle and character (Jurassic, X‑Men, Planet of the Apes, Riddick). I also appreciate high-production nonfiction—BBC nature documentaries like The Blue Planet are right up my alley.",
+    "I care a lot about picture and sound quality, bonus features, and value: good transfers, remasters, extras (making-ofs, interviews, deleted scenes), and smart packaging are what make a release worth buying. I enjoy sci‑fi and action-adventure, historical epics and character-driven dramas, and I happily buy family-friendly animated films when the price and extras are right. When a set gives me both the film experience and the background material, I’m very satisfied.",
+    "What annoys me are half-hearted releases—poor Blu‑ray transfers, missing or buried extras, or editions that gloss over important context (like slanted historical portrayals). I’ll pass on releases that skimp on technical quality or content even if the title is appealing; I want editions that treat the movie and the viewer with care."
+   ],
+   "dislikes": [
+    "What annoys me are half-hearted releases—poor Blu‑ray transfers, missing or buried extras, or editions that gloss over important context (like slanted historical portrayals)."
+   ],
+   "candidates": [
+    {
+     "title": "Toy Story 2",
+     "tip": "Toy Story 2 · Animated film · 1999",
+     "picked": true,
+     "ranks": [
+      7,
+      5,
+      16
+     ]
+    },
+    {
+     "title": "Clash of the Titans",
+     "tip": "Clash of the Titans · Film set · 1981, 2010 & 2012",
+     "picked": true,
+     "ranks": [
+      4,
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Jim Henson’s The Storyteller",
+     "tip": "Jim Henson’s The Storyteller · TV series · John Hurt",
+     "picked": true,
+     "ranks": [
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "title": "X-Men: Days of Future Past",
+     "tip": "X-Men: Days of Future Past · Film · 2014",
+     "picked": true,
+     "ranks": [
+      5,
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Who Killed the Electric Car?",
+     "tip": "Who Killed the Electric Car? · Documentary · 2006",
+     "picked": true,
+     "ranks": [
+      2,
+      19,
+      10
+     ]
+    },
+    {
+     "title": "Shrek Forever After",
+     "tip": "Shrek Forever After · Animated film · 2010",
+     "picked": true,
+     "ranks": [
+      12,
+      8,
+      11
+     ]
+    },
+    {
+     "title": "Cowboys & Aliens",
+     "tip": "Cowboys & Aliens · Film · 2011",
+     "picked": true,
+     "ranks": [
+      16,
+      6,
+      1
+     ]
+    },
+    {
+     "title": "Sherlock Holmes / A Game of Shadows",
+     "tip": "Sherlock Holmes / A Game of Shadows · Double feature · 2009 & 2011",
+     "picked": true,
+     "ranks": [
+      6,
+      2,
+      4
+     ]
+    },
+    {
+     "title": "The Fall",
+     "tip": "The Fall · Film · 2006",
+     "picked": true,
+     "ranks": [
+      1,
+      7,
+      6
+     ]
+    },
+    {
+     "title": "Snow White and the Huntsman / Winter’s War",
+     "tip": "Snow White and the Huntsman / Winter’s War · Double feature · 2012 & 2016",
+     "picked": true,
+     "ranks": [
+      8,
+      3,
+      17
+     ]
+    },
+    {
+     "title": "Psych",
+     "tip": "Psych · TV series · 2006–14",
+     "picked": false,
+     "ranks": [
+      20,
+      13,
+      13
+     ]
+    },
+    {
+     "title": "The Flying Dutchman",
+     "tip": "The Flying Dutchman · Opera by Wagner",
+     "picked": false,
+     "ranks": [
+      19,
+      20,
+      20
+     ]
+    },
+    {
+     "title": "Robot & Frank",
+     "tip": "Robot & Frank · Film · 2012",
+     "picked": false,
+     "ranks": [
+      11,
+      10,
+      12
+     ]
+    },
+    {
+     "title": "The Thing",
+     "tip": "The Thing · Film · 2011",
+     "picked": false,
+     "ranks": [
+      14,
+      9,
+      9
+     ]
+    },
+    {
+     "title": "The Sound of Music",
+     "tip": "The Sound of Music · Film · 1965",
+     "picked": false,
+     "ranks": [
+      3,
+      15,
+      18
+     ]
+    },
+    {
+     "title": "John Wayne Collection",
+     "tip": "John Wayne Collection · Four films · Includes They Were Expendable",
+     "picked": false,
+     "ranks": [
+      15,
+      16,
+      3
+     ]
+    },
+    {
+     "title": "My Classic Car",
+     "tip": "My Classic Car · TV series · General Motors collection",
+     "picked": false,
+     "ranks": [
+      18,
+      17,
+      19
+     ]
+    },
+    {
+     "title": "South Park: Season 4",
+     "tip": "South Park: Season 4 · Animated series · 2000",
+     "picked": false,
+     "ranks": [
+      17,
+      14,
+      14
+     ]
+    },
+    {
+     "title": "Pirates of Silicon Valley",
+     "tip": "Pirates of Silicon Valley · TV film · 1999",
+     "picked": false,
+     "ranks": [
+      9,
+      18,
+      8
+     ]
+    },
+    {
+     "title": "Lawrence of Arabia",
+     "tip": "Lawrence of Arabia · Film · 1962",
+     "picked": false,
+     "ranks": [
+      13,
+      11,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "a0616378",
+     "title": "Firefly",
+     "tip": "Firefly · TV series · 2002"
+    },
+    {
+     "id": "a0623769",
+     "title": "Dollhouse: Season 2",
+     "tip": "Dollhouse: Season 2 · TV series · 2009–10"
+    },
+    {
+     "id": "a1069765",
+     "title": "Dr. Horrible’s Sing-Along Blog",
+     "tip": "Dr. Horrible’s Sing-Along Blog · Web musical · 2008"
+    },
+    {
+     "id": "a1146340",
+     "title": "Arrested Development: Season 3",
+     "tip": "Arrested Development: Season 3 · TV series · 2005–06"
+    },
+    {
+     "id": "a0197334",
+     "title": "Return to Cranford",
+     "tip": "Return to Cranford · TV drama · 2009"
+    },
+    {
+     "id": "a0332948",
+     "title": "Sherlock: Season 1",
+     "tip": "Sherlock: Season 1 · TV series · 2010"
+    },
+    {
+     "id": "a0658533",
+     "title": "The Shield",
+     "tip": "The Shield · TV series · 2002–08"
+    },
+    {
+     "id": "a1167762",
+     "title": "Columbia Best Pictures Collection",
+     "tip": "Columbia Best Pictures Collection · Set of 11 films"
+    },
+    {
+     "id": "a0356735",
+     "title": "Community: Season 5",
+     "tip": "Community: Season 5 · TV series · 2014"
+    },
+    {
+     "id": "a1195697",
+     "title": "Amadeus",
+     "tip": "Amadeus · Film · 1984"
+    },
+    {
+     "id": "a1541434",
+     "title": "The Road Warrior / Beyond Thunderdome",
+     "tip": "The Road Warrior / Beyond Thunderdome · Mad Max double feature · 1981 & 1985"
+    }
+   ],
+   "tags": [
+    "Joss Whedon",
+    "cult sci‑fi",
+    "smart comedy",
+    "British drama",
+    "crime drama",
+    "period drama",
+    "special edition DVDs",
+    "bonus features",
+    "quality packaging",
+    "Blu-ray quality",
+    "value-conscious",
+    "BBC",
+    "Sony",
+    "Columbia"
+   ],
+   "profile": [
+    "I like smart, sharply written TV and movies with strong ensembles and clever plotting — especially witty comedies and genre shows that have a cult following. I’m a big fan of Joss Whedon–style storytelling (Firefly, Dollhouse, Dr. Horrible), enjoy modern British takes like Sherlock, and appreciate shows that blend humor with suspense or moral ambiguity (Arrested Development, Community, The Shield). Period pieces and classic films interest me too, but only when they deliver the charm and depth I expect.",
+    "I don’t like sloppy physical products or releases that shortchange the viewer: grainy transfers, duplicate discs, bare‑bones editions, or awkward box designs bother me more than minor content quibbles. I’ll call out when a release wastes bonus features or is packaged in a way that’s impractical for a collector, and I’m quick to be disappointed when a series is cancelled too soon or an edition doesn’t match its advertising.",
+    "I tend to collect complete seasons and special editions, but I’m value‑conscious — I’ll grab bargains and also prefer Blu‑ray or well‑made DVDs when picture and extras matter. Good packaging, quality transfers, and meaningful bonus features often make a purchase for me; I gravitate toward BBC releases, established studio collections (Sony/Columbia/20th Century Fox), and auteur‑driven or cult genre titles."
+   ],
+   "dislikes": [
+    "I don’t like sloppy physical products or releases that shortchange the viewer: grainy transfers, duplicate discs, bare‑bones editions, or awkward box designs bother me more than minor content quibbles."
+   ],
+   "candidates": [
+    {
+     "title": "Hot Rod",
+     "tip": "Hot Rod · Film · 2007",
+     "picked": true,
+     "ranks": [
+      17,
+      17,
+      8
+     ]
+    },
+    {
+     "title": "Broadway Musicals Collection",
+     "tip": "Broadway Musicals Collection · Four films · Includes Show Boat & Kiss Me Kate",
+     "picked": true,
+     "ranks": [
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "title": "Adventure Time: Season 6",
+     "tip": "Adventure Time: Season 6 · Animated series · 2014–15",
+     "picked": true,
+     "ranks": [
+      15,
+      15,
+      9
+     ]
+    },
+    {
+     "title": "Get Out",
+     "tip": "Get Out · Film · 2017",
+     "picked": true,
+     "ranks": [
+      3,
+      16,
+      20
+     ]
+    },
+    {
+     "title": "Adventure Time: Season 1",
+     "tip": "Adventure Time: Season 1 · Animated series · 2010",
+     "picked": true,
+     "ranks": [
+      7,
+      14,
+      3
+     ]
+    },
+    {
+     "title": "American Graffiti",
+     "tip": "American Graffiti · Film · 1973",
+     "picked": true,
+     "ranks": [
+      6,
+      2,
+      6
+     ]
+    },
+    {
+     "title": "Dollhouse: Season 1",
+     "tip": "Dollhouse: Season 1 · TV series · 2009",
+     "picked": true,
+     "ranks": [
+      1,
+      9,
+      2
+     ]
+    },
+    {
+     "title": "Community: Season 1",
+     "tip": "Community: Season 1 · TV series · 2009–10",
+     "picked": true,
+     "ranks": [
+      2,
+      6,
+      4
+     ]
+    },
+    {
+     "title": "Harry Potter: 8-Film Collection",
+     "tip": "Harry Potter: 8-Film Collection · Film set · 2001–11",
+     "picked": true,
+     "ranks": [
+      14,
+      8,
+      1
+     ]
+    },
+    {
+     "title": "The Room",
+     "tip": "The Room · Film · 2003",
+     "picked": true,
+     "ranks": [
+      18,
+      13,
+      5
+     ]
+    },
+    {
+     "title": "Rescue Me: Season 5",
+     "tip": "Rescue Me: Season 5 · TV series · 2009",
+     "picked": false,
+     "ranks": [
+      9,
+      3,
+      7
+     ]
+    },
+    {
+     "title": "The Outer Limits",
+     "tip": "The Outer Limits · TV series · 1963–65",
+     "picked": false,
+     "ranks": [
+      10,
+      4,
+      19
+     ]
+    },
+    {
+     "title": "Under the Stars: Live in Maastricht",
+     "tip": "Under the Stars: Live in Maastricht · Concert film · André Rieu · 2012",
+     "picked": false,
+     "ranks": [
+      20,
+      1,
+      10
+     ]
+    },
+    {
+     "title": "Something Big",
+     "tip": "Something Big · Film · 1971",
+     "picked": false,
+     "ranks": [
+      12,
+      18,
+      12
+     ]
+    },
+    {
+     "title": "A Call to Spy",
+     "tip": "A Call to Spy · Film · 2019",
+     "picked": false,
+     "ranks": [
+      5,
+      12,
+      14
+     ]
+    },
+    {
+     "title": "En Vivo desde París",
+     "tip": "En Vivo desde París · Concert film · Shakira · 2011",
+     "picked": false,
+     "ranks": [
+      13,
+      11,
+      17
+     ]
+    },
+    {
+     "title": "Mulholland Falls",
+     "tip": "Mulholland Falls · Film · 1996",
+     "picked": false,
+     "ranks": [
+      11,
+      20,
+      15
+     ]
+    },
+    {
+     "title": "The Golden Girls: Season 7",
+     "tip": "The Golden Girls: Season 7 · TV series · 1991–92",
+     "picked": false,
+     "ranks": [
+      4,
+      7,
+      18
+     ]
+    },
+    {
+     "title": "Dangerous Minds",
+     "tip": "Dangerous Minds · Film · 1995",
+     "picked": false,
+     "ranks": [
+      16,
+      5,
+      13
+     ]
+    },
+    {
+     "title": "Fair Game",
+     "tip": "Fair Game · Romantic comedy · 2005",
+     "picked": false,
+     "ranks": [
+      19,
+      19,
+      16
+     ]
+    }
+   ]
+  }
+ ],
+ "MUS": [
+  {
+   "history": [
+    {
+     "id": "a1541231",
+     "title": "Exile on Main Street",
+     "artist": "The Rolling Stones",
+     "tip": "Exile on Main Street · The Rolling Stones"
+    },
+    {
+     "id": "a0044088",
+     "title": "Goat's Head Soup",
+     "artist": "The Rolling Stones",
+     "tip": "Goat's Head Soup · The Rolling Stones"
+    },
+    {
+     "id": "a1287097",
+     "title": "It's Only Rock 'N Roll",
+     "artist": "The Rolling Stones",
+     "tip": "It's Only Rock 'N Roll · The Rolling Stones"
+    },
+    {
+     "id": "a0254072",
+     "title": "Aftermath",
+     "artist": "The Rolling Stones",
+     "tip": "Aftermath · The Rolling Stones"
+    },
+    {
+     "id": "a1368450",
+     "title": "Live 1962-1966",
+     "artist": "Bob Dylan",
+     "tip": "Live 1962-1966 · Bob Dylan"
+    },
+    {
+     "id": "a1081886",
+     "title": "Streetlife Serenade",
+     "artist": "Billy Joel",
+     "tip": "Streetlife Serenade · Billy Joel"
+    },
+    {
+     "id": "a0684685",
+     "title": "Turnstiles",
+     "artist": "Billy Joel",
+     "tip": "Turnstiles · Billy Joel"
+    },
+    {
+     "id": "a0805964",
+     "title": "The Nylon Curtain",
+     "artist": "Billy Joel",
+     "tip": "The Nylon Curtain · Billy Joel"
+    },
+    {
+     "id": "a0431112",
+     "title": "Ordinary Man",
+     "artist": "Ozzy Osbourne",
+     "tip": "Ordinary Man · Ozzy Osbourne"
+    },
+    {
+     "id": "a0182794",
+     "title": "Honk",
+     "artist": "The Rolling Stones",
+     "tip": "Honk · The Rolling Stones"
+    },
+    {
+     "id": "a0281335",
+     "title": "Skull & Roses",
+     "artist": "Grateful Dead",
+     "tip": "Skull & Roses · Grateful Dead"
+    },
+    {
+     "id": "a0013715",
+     "title": "The Total Johnny Cash Sun Col…",
+     "artist": "Johnny Cash",
+     "tip": "The Total Johnny Cash Sun Collection · Johnny Cash"
+    }
+   ],
+   "tags": [
+    "classic rock",
+    "remastered audio",
+    "Rolling Stones",
+    "Bob Dylan",
+    "Billy Joel",
+    "Johnny Cash",
+    "Grateful Dead",
+    "blues-rock",
+    "country-rock",
+    "live recordings",
+    "compilation albums",
+    "clear mixes",
+    "balanced bass",
+    "guitar-driven",
+    "piano rock",
+    "hard rock"
+   ],
+   "profile": [
+    "I love classic rock and its close cousins — blues-rock, country-leaning rock, singer-songwriters and the occasional hard-rock album. I buy a lot of Rolling Stones, Billy Joel, Bob Dylan, Grateful Dead and Johnny Cash, and I gravitate toward guitar-driven rockers, piano-led songs, and tracks with strong storytelling. Live sets and expanded/compilation editions appeal to me because they collect rarities and great performances in one place.",
+    "Good audio matters as much as the songs: I prefer well-done remasters with clear instrument separation, natural vocals and a balanced bass. I’m quick to call out muddy mixes, remasters that bury guitars or blow out the low end, and versions that make great albums sound lifeless. I also tend to skip songs that are too slow, drawn-out, or that feel out of place (and I’m not a fan of hip‑hop/R&B crossovers shoehorned into classic rock records).",
+    "I usually give high ratings when the music and the mastering both shine, and I’ll recommend an album when the sound and song selection work together. I enjoy liner notes and historical compilations, and I’ll keep buying deluxe or remastered editions as long as they respect the original mixes and keep the energy of the songs intact."
+   ],
+   "dislikes": [
+    "I’m quick to call out muddy mixes, remasters that bury guitars or blow out the low end, and versions that make great albums sound lifeless."
+   ],
+   "candidates": [
+    {
+     "title": "Tin Star",
+     "artist": "Lindi Ortega",
+     "tip": "Tin Star · Lindi Ortega",
+     "picked": true,
+     "ranks": [
+      8,
+      15,
+      8
+     ]
+    },
+    {
+     "title": "Travelin' Thru, 1967-1969",
+     "artist": "Bob Dylan",
+     "tip": "Travelin' Thru, 1967-1969 · Bob Dylan",
+     "picked": true,
+     "ranks": [
+      3,
+      6,
+      2
+     ]
+    },
+    {
+     "title": "Bob Dylan's Greatest Hits Vol…",
+     "artist": "Bob Dylan",
+     "tip": "Bob Dylan's Greatest Hits Volume II · Bob Dylan",
+     "picked": true,
+     "ranks": [
+      7,
+      8,
+      3
+     ]
+    },
+    {
+     "title": "The Complete Singles",
+     "artist": "The Mamas & The Papas",
+     "tip": "The Complete Singles · The Mamas & The Papas",
+     "picked": true,
+     "ranks": [
+      6,
+      12,
+      9
+     ]
+    },
+    {
+     "title": "Original Album Classics",
+     "artist": "Alabama",
+     "tip": "Original Album Classics · Alabama",
+     "picked": true,
+     "ranks": [
+      14,
+      7,
+      10
+     ]
+    },
+    {
+     "title": "Pure Dylan",
+     "artist": "Bob Dylan",
+     "tip": "Pure Dylan · Bob Dylan",
+     "picked": true,
+     "ranks": [
+      1,
+      10,
+      17
+     ]
+    },
+    {
+     "title": "The Rolling Stones in Mono",
+     "artist": "The Rolling Stones",
+     "tip": "The Rolling Stones in Mono · The Rolling Stones",
+     "picked": true,
+     "ranks": [
+      5,
+      5,
+      4
+     ]
+    },
+    {
+     "title": "Extended Versions",
+     "artist": "Lou Reed",
+     "tip": "Extended Versions · Lou Reed",
+     "picked": true,
+     "ranks": [
+      11,
+      2,
+      6
+     ]
+    },
+    {
+     "title": "Complete Singles",
+     "artist": "The Rolling Stones",
+     "tip": "Complete Singles · The Rolling Stones",
+     "picked": true,
+     "ranks": [
+      10,
+      9,
+      5
+     ]
+    },
+    {
+     "title": "Smiling on a Cloudy Day",
+     "artist": "Grateful Dead",
+     "tip": "Smiling on a Cloudy Day · Grateful Dead",
+     "picked": true,
+     "ranks": [
+      4,
+      3,
+      18
+     ]
+    },
+    {
+     "title": "Phaedra",
+     "artist": "Tangerine Dream",
+     "tip": "Phaedra · Tangerine Dream",
+     "picked": false,
+     "ranks": [
+      17,
+      16,
+      12
+     ]
+    },
+    {
+     "title": "The 119 Show: Live in London",
+     "artist": "Lacuna Coil",
+     "tip": "The 119 Show: Live in London · Lacuna Coil",
+     "picked": false,
+     "ranks": [
+      15,
+      11,
+      16
+     ]
+    },
+    {
+     "title": "The Best of George Harrison",
+     "artist": "George Harrison",
+     "tip": "The Best of George Harrison · George Harrison",
+     "picked": false,
+     "ranks": [
+      9,
+      13,
+      1
+     ]
+    },
+    {
+     "title": "Hit",
+     "artist": "Peter Gabriel",
+     "tip": "Hit · Peter Gabriel",
+     "picked": false,
+     "ranks": [
+      13,
+      1,
+      11
+     ]
+    },
+    {
+     "title": "Monster",
+     "artist": "R.E.M.",
+     "tip": "Monster · R.E.M.",
+     "picked": false,
+     "ranks": [
+      12,
+      4,
+      7
+     ]
+    },
+    {
+     "title": "Chronicles of the Immortals:…",
+     "artist": "Vanden Plas",
+     "tip": "Chronicles of the Immortals: Netherworld 2 · Vanden Plas",
+     "picked": false,
+     "ranks": [
+      19,
+      19,
+      15
+     ]
+    },
+    {
+     "title": "Fight of My Life",
+     "artist": "The Insyderz",
+     "tip": "Fight of My Life · The Insyderz",
+     "picked": false,
+     "ranks": [
+      18,
+      14,
+      19
+     ]
+    },
+    {
+     "title": "La Bohème",
+     "artist": "Giacomo Puccini",
+     "tip": "La Bohème · Giacomo Puccini",
+     "picked": false,
+     "ranks": [
+      20,
+      17,
+      20
+     ]
+    },
+    {
+     "title": "Star Wars: The Last Jedi",
+     "artist": "John Williams",
+     "tip": "Star Wars: The Last Jedi · John Williams",
+     "picked": false,
+     "ranks": [
+      16,
+      20,
+      13
+     ]
+    },
+    {
+     "title": "Rainbow Bridge",
+     "artist": "Jimi Hendrix",
+     "tip": "Rainbow Bridge · Jimi Hendrix",
+     "picked": false,
+     "ranks": [
+      2,
+      18,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "a1376764",
+     "title": "Greatest Hits, Volume 1",
+     "artist": "Phil Vassar",
+     "tip": "Greatest Hits, Volume 1 · Phil Vassar"
+    },
+    {
+     "id": "a1303030",
+     "title": "Josh Gracin",
+     "artist": "Josh Gracin",
+     "tip": "Josh Gracin · Josh Gracin"
+    },
+    {
+     "id": "a1399100",
+     "title": "It Just Comes Natural",
+     "artist": "George Strait",
+     "tip": "It Just Comes Natural · George Strait"
+    },
+    {
+     "id": "a0582174",
+     "title": "Greatest Hits, Vol. 2",
+     "artist": "Tim McGraw",
+     "tip": "Greatest Hits, Vol. 2 · Tim McGraw"
+    },
+    {
+     "id": "a1538709",
+     "title": "Big Iron World",
+     "artist": "Old Crow Medicine Show",
+     "tip": "Big Iron World · Old Crow Medicine Show"
+    },
+    {
+     "id": "a0596421",
+     "title": "The Road to Here",
+     "artist": "Little Big Town",
+     "tip": "The Road to Here · Little Big Town"
+    },
+    {
+     "id": "a1402853",
+     "title": "Bucky Covington",
+     "artist": "Bucky Covington",
+     "tip": "Bucky Covington · Bucky Covington"
+    },
+    {
+     "id": "a1438232",
+     "title": "Reba: Duets",
+     "artist": "Reba McEntire",
+     "tip": "Reba: Duets · Reba McEntire"
+    },
+    {
+     "id": "a0138370",
+     "title": "We Weren't Crazy",
+     "artist": "Josh Gracin",
+     "tip": "We Weren't Crazy · Josh Gracin"
+    },
+    {
+     "id": "a1508426",
+     "title": "Enjoy Yourself",
+     "artist": "Billy Currington",
+     "tip": "Enjoy Yourself · Billy Currington"
+    },
+    {
+     "id": "a0450762",
+     "title": "Hemingway's Whiskey",
+     "artist": "Kenny Chesney",
+     "tip": "Hemingway's Whiskey · Kenny Chesney"
+    }
+   ],
+   "tags": [
+    "country music",
+    "contemporary country",
+    "traditional country",
+    "Americana",
+    "bluegrass",
+    "harmonies",
+    "strong songwriting",
+    "authentic sound",
+    "vocal-driven",
+    "acoustic",
+    "roots",
+    "duets",
+    "albums",
+    "live energy"
+   ],
+   "profile": [
+    "I love country music — everything from mainstream stars to rootsy Americana and bluegrass — and I tend to buy full albums rather than singles. I appreciate groups with rich harmonies and distinct voices (Little Big Town, Reba), singer-songwriters who craft memorable material (Phil Vassar, Josh Gracin), and authentic bands that stay true to their roots (Old Crow Medicine Show). I usually listen albums all the way through and keep the ones I know I'll play for years.",
+    "What really draws me in is strong songwriting, honest, vocal-driven performances, and arrangements that feel genuine rather than manufactured. I like records with consistent quality and a few standout singles, tasteful acoustic or traditional instrumentation, and the occasional creative risk that still respects country traditions. Live energy, emotional delivery, and melodies that stick with me are big pluses.",
+    "I’m turned off by overproduced pop-country, songs that try too hard to be tearjerkers, and albums padded with filler or poor song choices — especially when a great artist wastes good material. I also get annoyed when tracks all sound the same because of one-size-fits-all arrangements; variety and clear artistic voice matter most to me."
+   ],
+   "dislikes": [
+    "I’m turned off by overproduced pop-country, songs that try too hard to be tearjerkers, and albums padded with filler or poor song choices — especially when a great artist wastes good material."
+   ],
+   "candidates": [
+    {
+     "title": "Lady Antebellum",
+     "artist": "Lady A",
+     "tip": "Lady Antebellum · Lady A",
+     "picked": true,
+     "ranks": [
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "title": "Your Man",
+     "artist": "Josh Turner",
+     "tip": "Your Man · Josh Turner",
+     "picked": true,
+     "ranks": [
+      1,
+      4,
+      4
+     ]
+    },
+    {
+     "title": "Tennessee Pusher",
+     "artist": "Old Crow Medicine Show",
+     "tip": "Tennessee Pusher · Old Crow Medicine Show",
+     "picked": true,
+     "ranks": [
+      4,
+      9,
+      7
+     ]
+    },
+    {
+     "title": "Greatest Hits",
+     "artist": "Bryan White",
+     "tip": "Greatest Hits · Bryan White",
+     "picked": true,
+     "ranks": [
+      10,
+      8,
+      9
+     ]
+    },
+    {
+     "title": "Twice the Speed of Life",
+     "artist": "Sugarland",
+     "tip": "Twice the Speed of Life · Sugarland",
+     "picked": true,
+     "ranks": [
+      6,
+      6,
+      3
+     ]
+    },
+    {
+     "title": "Enjoy the Ride",
+     "artist": "Sugarland",
+     "tip": "Enjoy the Ride · Sugarland",
+     "picked": true,
+     "ranks": [
+      8,
+      3,
+      5
+     ]
+    },
+    {
+     "title": "Tennessee: The Nashville Sess…",
+     "artist": "Hal Ketchum",
+     "tip": "Tennessee: The Nashville Sessions · Hal Ketchum",
+     "picked": true,
+     "ranks": [
+      13,
+      13,
+      19
+     ]
+    },
+    {
+     "title": "Cowboy Town",
+     "artist": "Brooks & Dunn",
+     "tip": "Cowboy Town · Brooks & Dunn",
+     "picked": true,
+     "ranks": [
+      7,
+      5,
+      8
+     ]
+    },
+    {
+     "title": "Crazy Ex-Girlfriend",
+     "artist": "Miranda Lambert",
+     "tip": "Crazy Ex-Girlfriend · Miranda Lambert",
+     "picked": true,
+     "ranks": [
+      3,
+      7,
+      1
+     ]
+    },
+    {
+     "title": "Little Bit of Everything",
+     "artist": "Billy Currington",
+     "tip": "Little Bit of Everything · Billy Currington",
+     "picked": true,
+     "ranks": [
+      5,
+      1,
+      6
+     ]
+    },
+    {
+     "title": "RCA Stereo Collection",
+     "artist": "Leopold Stokowski",
+     "tip": "RCA Stereo Collection · Leopold Stokowski",
+     "picked": false,
+     "ranks": [
+      20,
+      12,
+      16
+     ]
+    },
+    {
+     "title": "In Concert / Scottish Love So…",
+     "artist": "The Corries",
+     "tip": "In Concert / Scottish Love Songs · The Corries",
+     "picked": false,
+     "ranks": [
+      11,
+      10,
+      12
+     ]
+    },
+    {
+     "title": "Christmas Together",
+     "artist": "The Tenors",
+     "tip": "Christmas Together · The Tenors",
+     "picked": false,
+     "ranks": [
+      9,
+      18,
+      11
+     ]
+    },
+    {
+     "title": "Hollywood Film Classics",
+     "artist": "Strauss, Verdi, Bizet…",
+     "tip": "Hollywood Film Classics · Strauss, Verdi, Bizet and others",
+     "picked": false,
+     "ranks": [
+      19,
+      11,
+      17
+     ]
+    },
+    {
+     "title": "Escape from Evil",
+     "artist": "Lower Dens",
+     "tip": "Escape from Evil · Lower Dens",
+     "picked": false,
+     "ranks": [
+      15,
+      20,
+      14
+     ]
+    },
+    {
+     "title": "An Adventure in High Fidelity…",
+     "artist": "Dave Garroway",
+     "tip": "An Adventure in High Fidelity Sound · Dave Garroway",
+     "picked": false,
+     "ranks": [
+      16,
+      14,
+      15
+     ]
+    },
+    {
+     "title": "Godspell",
+     "artist": "Off-Broadway cast",
+     "tip": "Godspell · Off-Broadway cast",
+     "picked": false,
+     "ranks": [
+      14,
+      15,
+      10
+     ]
+    },
+    {
+     "title": "Breakdown",
+     "artist": "Melissa Etheridge",
+     "tip": "Breakdown · Melissa Etheridge",
+     "picked": false,
+     "ranks": [
+      12,
+      19,
+      18
+     ]
+    },
+    {
+     "title": "Beatin' the Odds",
+     "artist": "Molly Hatchet",
+     "tip": "Beatin' the Odds · Molly Hatchet",
+     "picked": false,
+     "ranks": [
+      17,
+      16,
+      13
+     ]
+    },
+    {
+     "title": "Nothing and Nowhere",
+     "artist": "The Birthday Massacre",
+     "tip": "Nothing and Nowhere · The Birthday Massacre",
+     "picked": false,
+     "ranks": [
+      18,
+      17,
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "TOY": [
+  {
+   "history": [
+    {
+     "id": "a0394415",
+     "title": "Tech Set Trio",
+     "tip": "Tech Set Trio · Kidz Delight toy phone and gadgets"
+    },
+    {
+     "id": "a0040823",
+     "title": "Build-a-Bouquet",
+     "tip": "Build-a-Bouquet · Green Toys flower playset"
+    },
+    {
+     "id": "a0452528",
+     "title": "Toy Harmonicas",
+     "tip": "Toy Harmonicas · Two, 10 holes each"
+    },
+    {
+     "id": "a1485056",
+     "title": "Remote Control Train",
+     "tip": "Remote Control Train · Hape"
+    },
+    {
+     "id": "a1486718",
+     "title": "Discover My Art",
+     "tip": "Discover My Art · ALEX craft kit"
+    },
+    {
+     "id": "a1327184",
+     "title": "Farm Playset",
+     "tip": "Farm Playset · Green Toys, 13 pieces"
+    },
+    {
+     "id": "a0066271",
+     "title": "Automatic Bubble Machine",
+     "tip": "Automatic Bubble Machine · KINDIARY, 2 speeds"
+    },
+    {
+     "id": "a1146507",
+     "title": "Pots and Pans Set",
+     "tip": "Pots and Pans Set · Melissa & Doug, 8 steel pieces"
+    },
+    {
+     "id": "a0098593",
+     "title": "Frolicking Horses Puzzle",
+     "tip": "Frolicking Horses Puzzle · Melissa & Doug, 48 wooden pieces"
+    },
+    {
+     "id": "a1042496",
+     "title": "Play Tape Measure",
+     "tip": "Play Tape Measure · Learning Resources, with toy tools"
+    },
+    {
+     "id": "a1269302",
+     "title": "My Pal Scout",
+     "tip": "My Pal Scout · LeapFrog interactive puppy"
+    }
+   ],
+   "tags": [
+    "preschool toys",
+    "pretend play",
+    "fine motor",
+    "durable",
+    "dishwasher-safe",
+    "recycled plastic",
+    "Melissa & Doug",
+    "Green Toys",
+    "Hape",
+    "educational",
+    "rechargeable",
+    "quiet toys",
+    "value"
+   ],
+   "profile": [
+    "I like toys for toddlers and preschoolers that are built to last and invite real play — puzzles, pretend-play kitchen and farm sets, simple instruments, and sturdy vehicles. I gravitate toward open-ended, educational pieces that build fine and gross motor skills and encourage imagination rather than screen time. Brands I reach for again and again are Green Toys, Melissa & Doug, and Hape because their products feel solid, safe, and age-appropriate.",
+    "Practical features matter to me: dishwasher-safe or easy-to-clean materials, no sharp metal parts, pieces thick enough to survive rough handling, and toys that are safe for mouthing. I also appreciate thoughtful mechanics — rechargeable batteries or dual power options, accurate measurement/learning tools, and storage-friendly designs. I’m willing to pay a bit more when something is clearly more reliable or higher-quality (like a heavy-duty bubble machine).",
+    "What I dislike most are noisy, gimmicky electronics and anything that’s poorly executed tech — annoying laser-like sounds, toys that require excessive troubleshooting, or items that brick devices. I’m also frustrated by flimsy design details (unstable bases, useless storage boxes) that undermine otherwise good sets. In short: durable, simple, educational, and quiet beats flashy and unreliable every time."
+   ],
+   "dislikes": [
+    "What I dislike most are noisy, gimmicky electronics and anything that’s poorly executed tech — annoying laser-like sounds, toys that require excessive troubleshooting, or items that brick devices."
+   ],
+   "candidates": [
+    {
+     "title": "Polar Bear Plush",
+     "tip": "Polar Bear Plush · Wishpets, 12 inches",
+     "picked": true,
+     "ranks": [
+      8,
+      15,
+      18
+     ]
+    },
+    {
+     "title": "Space Play Tent",
+     "tip": "Space Play Tent · Indoor playhouse",
+     "picked": true,
+     "ranks": [
+      6,
+      14,
+      16
+     ]
+    },
+    {
+     "title": "Water Doodle Mat",
+     "tip": "Water Doodle Mat · Dinosaur drawing mat",
+     "picked": true,
+     "ranks": [
+      7,
+      6,
+      7
+     ]
+    },
+    {
+     "title": "Rainbow Jumbo Flakes",
+     "tip": "Rainbow Jumbo Flakes · Skoolzy building set, 120 pieces",
+     "picked": true,
+     "ranks": [
+      2,
+      4,
+      10
+     ]
+    },
+    {
+     "title": "Glow-in-the-Dark Spider Webs",
+     "tip": "Glow-in-the-Dark Spider Webs · Halloween decoration",
+     "picked": true,
+     "ranks": [
+      20,
+      20,
+      14
+     ]
+    },
+    {
+     "title": "Crayola Broad Line Markers",
+     "tip": "Crayola Broad Line Markers · 8 washable colors",
+     "picked": true,
+     "ranks": [
+      4,
+      11,
+      6
+     ]
+    },
+    {
+     "title": "Learn to Dress Monkey",
+     "tip": "Learn to Dress Monkey · ALEX plush with buttons and zips",
+     "picked": true,
+     "ranks": [
+      15,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Crayola Pip-Squeaks",
+     "tip": "Crayola Pip-Squeaks · 8 mini washable markers",
+     "picked": true,
+     "ranks": [
+      11,
+      7,
+      9
+     ]
+    },
+    {
+     "title": "Rainbow Stacking Bears",
+     "tip": "Rainbow Stacking Bears · Skoolzy sorting set, 69 pieces",
+     "picked": true,
+     "ranks": [
+      3,
+      3,
+      1
+     ]
+    },
+    {
+     "title": "Toddler Flash Cards",
+     "tip": "Toddler Flash Cards · Little Champion Reader, 163 cards",
+     "picked": true,
+     "ranks": [
+      10,
+      10,
+      8
+     ]
+    },
+    {
+     "title": "Play-Doh Crane and Forklift",
+     "tip": "Play-Doh Crane and Forklift · Construction toys with modelling compound",
+     "picked": false,
+     "ranks": [
+      5,
+      12,
+      19
+     ]
+    },
+    {
+     "title": "Home for the Holiday Train Set",
+     "tip": "Home for the Holiday Train Set · Lionel, battery-powered",
+     "picked": false,
+     "ranks": [
+      13,
+      8,
+      17
+     ]
+    },
+    {
+     "title": "Fridge Phonics",
+     "tip": "Fridge Phonics · LeapFrog magnetic letter set",
+     "picked": false,
+     "ranks": [
+      14,
+      5,
+      5
+     ]
+    },
+    {
+     "title": "Chomposaurus Tee",
+     "tip": "Chomposaurus Tee · T. rex shirt by HearthSong",
+     "picked": false,
+     "ranks": [
+      17,
+      13,
+      15
+     ]
+    },
+    {
+     "title": "Domino and Card Racks",
+     "tip": "Domino and Card Racks · Set of 2",
+     "picked": false,
+     "ranks": [
+      18,
+      17,
+      20
+     ]
+    },
+    {
+     "title": "Toy Microphone Headsets",
+     "tip": "Toy Microphone Headsets · 3 costume headpieces",
+     "picked": false,
+     "ranks": [
+      19,
+      18,
+      11
+     ]
+    },
+    {
+     "title": "Octonauts Gup-A",
+     "tip": "Octonauts Gup-A · Fisher-Price vehicle playset",
+     "picked": false,
+     "ranks": [
+      9,
+      9,
+      4
+     ]
+    },
+    {
+     "title": "Kenny Plush",
+     "tip": "Kenny Plush · South Park character",
+     "picked": false,
+     "ranks": [
+      16,
+      16,
+      13
+     ]
+    },
+    {
+     "title": "Super Hero Mashers Spider-Man",
+     "tip": "Super Hero Mashers Spider-Man · Marvel figure",
+     "picked": false,
+     "ranks": [
+      12,
+      19,
+      12
+     ]
+    },
+    {
+     "title": "Basic Skills Board",
+     "tip": "Basic Skills Board · Melissa & Doug wooden busy board",
+     "picked": false,
+     "ranks": [
+      1,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "a0640177",
+     "title": "Timeline: Events",
+     "tip": "Timeline: Events · Card game by Asmodee"
+    },
+    {
+     "id": "a0646368",
+     "title": "Tsuro: Veterans of the Seas",
+     "tip": "Tsuro: Veterans of the Seas · Expansion for the board game Tsuro"
+    },
+    {
+     "id": "a0933146",
+     "title": "Carcassonne",
+     "tip": "Carcassonne · Tile-laying board game"
+    },
+    {
+     "id": "a0506159",
+     "title": "Alvin & Dexter",
+     "tip": "Alvin & Dexter · Expansion for the board game Ticket to Ride"
+    },
+    {
+     "id": "a0993331",
+     "title": "Splendor",
+     "tip": "Splendor · Gem-trading board game for 2–4 players"
+    },
+    {
+     "id": "a1350965",
+     "title": "Legendary: Fantastic Four",
+     "tip": "Legendary: Fantastic Four · Expansion for the Marvel Legendary deck-building game"
+    },
+    {
+     "id": "a1252309",
+     "title": "Power Grid",
+     "tip": "Power Grid · Strategy board game by Rio Grande"
+    },
+    {
+     "id": "a0377889",
+     "title": "7 Wonders Duel",
+     "tip": "7 Wonders Duel · Civilization board game for 2 players"
+    },
+    {
+     "id": "a0912432",
+     "title": "Zeppelin Attack!",
+     "tip": "Zeppelin Attack! · Card game by Evil Hat"
+    },
+    {
+     "id": "a0583822",
+     "title": "Rise of the Runelords",
+     "tip": "Rise of the Runelords · Pathfinder adventure card game"
+    },
+    {
+     "id": "a0288520",
+     "title": "DC Crisis Expansion Pack 1",
+     "tip": "DC Crisis Expansion Pack 1 · For the DC deck-building game"
+    },
+    {
+     "id": "a0104520",
+     "title": "DC Heroes Unite",
+     "tip": "DC Heroes Unite · Deck-building game for 2–5 players"
+    }
+   ],
+   "tags": [
+    "board games",
+    "strategy games",
+    "deck-building",
+    "card games",
+    "two-player games",
+    "legacy campaigns",
+    "expansions",
+    "quality components",
+    "cooperative games",
+    "competitive games",
+    "short playtime",
+    "deep strategy",
+    "Asmodee",
+    "Days of Wonder",
+    "Rio Grande",
+    "Space Cowboys",
+    "Repos Production",
+    "Paizo",
+    "Z-Man",
+    "Cryptozoic",
+    "Upper Deck"
+   ],
+   "profile": [
+    "I love tabletop games—especially strategy board and card games. I gravitate toward well-designed two-player titles and scalable games I can play with a group, and I collect expansions and campaign/legacy sets to keep things fresh. I enjoy both quick, tight designs I can play in 20–45 minutes and deeper games that reward multi-hour sessions when I have the time.",
+    "I prefer elegant mechanics that are easy to learn but offer meaningful strategic depth, plus strong player interaction (I like confrontation and disruptive plays in deck-builders). High-quality components and evocative artwork matter to me—sturdy tins, heavy tokens, nice meeples, and great card art elevate the experience. I’m happy to pay for value and longevity, but I’ll call out games that feel too shallow for experienced players, cheap components, or expansions that dilute the core experience when mixed poorly.",
+    "When I shop, I look for publishers and lines that consistently deliver balance, replayability, and production quality, and I’m quick to add expansions that introduce interesting twists or campaign elements. I’m not a fan of needless complexity for its own sake or unmanageable playtimes unless the game is flexible or can be trimmed. Overall I want games that teach fast, play well repeatedly, and keep me coming back for different strategies and stories."
+   ],
+   "dislikes": [
+    "I’m not a fan of needless complexity for its own sake or unmanageable playtimes unless the game is flexible or can be trimmed."
+   ],
+   "candidates": [
+    {
+     "title": "Gemini Dice",
+     "tip": "Gemini Dice · Chessex, 7 purple and teal dice",
+     "picked": true,
+     "ranks": [
+      7,
+      6,
+      3
+     ]
+    },
+    {
+     "title": "Big Foot Plush",
+     "tip": "Big Foot Plush · Aurora stuffed animal",
+     "picked": true,
+     "ranks": [
+      19,
+      17,
+      20
+     ]
+    },
+    {
+     "title": "German Shepherd Plush",
+     "tip": "German Shepherd Plush · Aurora, 10 inches",
+     "picked": true,
+     "ranks": [
+      15,
+      18,
+      19
+     ]
+    },
+    {
+     "title": "Small World: Be Not Afraid",
+     "tip": "Small World: Be Not Afraid · Expansion for the board game Small World",
+     "picked": true,
+     "ranks": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Monster Fluxx",
+     "tip": "Monster Fluxx · Card game by Looney Labs",
+     "picked": true,
+     "ranks": [
+      6,
+      7,
+      7
+     ]
+    },
+    {
+     "title": "The Blood of an Englishman",
+     "tip": "The Blood of an Englishman · Two-player card game, Jack and the Giant",
+     "picked": true,
+     "ranks": [
+      3,
+      1,
+      6
+     ]
+    },
+    {
+     "title": "Riley the Rooster",
+     "tip": "Riley the Rooster · VIAHART plush",
+     "picked": true,
+     "ranks": [
+      20,
+      20,
+      12
+     ]
+    },
+    {
+     "title": "Takenoko",
+     "tip": "Takenoko · Bamboo farming board game for 2–4 players",
+     "picked": true,
+     "ranks": [
+      4,
+      3,
+      1
+     ]
+    },
+    {
+     "title": "Ticket to Ride",
+     "tip": "Ticket to Ride · Train board game for 2–5 players",
+     "picked": true,
+     "ranks": [
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "title": "Dotty Chicken",
+     "tip": "Dotty Chicken · Melissa & Doug plush",
+     "picked": true,
+     "ranks": [
+      17,
+      19,
+      18
+     ]
+    },
+    {
+     "title": "Maze Gift Card Holders",
+     "tip": "Maze Gift Card Holders · 3 puzzle boxes",
+     "picked": false,
+     "ranks": [
+      14,
+      13,
+      9
+     ]
+    },
+    {
+     "title": "Suspend",
+     "tip": "Suspend · Melissa & Doug wire balance game",
+     "picked": false,
+     "ranks": [
+      10,
+      8,
+      8
+     ]
+    },
+    {
+     "title": "Memento Puzzle",
+     "tip": "Memento Puzzle · Andrews + Blaine, 1,000 pieces",
+     "picked": false,
+     "ranks": [
+      11,
+      11,
+      16
+     ]
+    },
+    {
+     "title": "RC Car Lights",
+     "tip": "RC Car Lights · 4 LEDs for remote-controlled cars",
+     "picked": false,
+     "ranks": [
+      13,
+      15,
+      17
+     ]
+    },
+    {
+     "title": "Gaiking Figure",
+     "tip": "Gaiking Figure · Kaiyodo action figure",
+     "picked": false,
+     "ranks": [
+      12,
+      10,
+      15
+     ]
+    },
+    {
+     "title": "Monster Reborn",
+     "tip": "Monster Reborn · Yu-Gi-Oh! trading card",
+     "picked": false,
+     "ranks": [
+      5,
+      14,
+      10
+     ]
+    },
+    {
+     "title": "Scottish Princess Dress",
+     "tip": "Scottish Princess Dress · Little Adventures costume",
+     "picked": false,
+     "ranks": [
+      16,
+      16,
+      13
+     ]
+    },
+    {
+     "title": "Nightmare Before Christmas Trivial Pursuit",
+     "tip": "Nightmare Before Christmas Trivial Pursuit · Quiz game",
+     "picked": false,
+     "ranks": [
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "title": "Rook",
+     "tip": "Rook · Hasbro card game",
+     "picked": false,
+     "ranks": [
+      9,
+      5,
+      4
+     ]
+    },
+    {
+     "title": "Racing Drone Motors",
+     "tip": "Racing Drone Motors · 4 brushless motors",
+     "picked": false,
+     "ranks": [
+      18,
+      12,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "MYS": [
+  {
+   "history": [
+    {
+     "id": "g0103317",
+     "title": "Darkly Dreaming Dexter",
+     "tip": "Darkly Dreaming Dexter (Dexter, #1) · Jeff Lindsay · 2006 edition"
+    },
+    {
+     "id": "g0144353",
+     "title": "Dearly Devoted Dexter",
+     "tip": "Dearly Devoted Dexter (Dexter, #2) · Jeff Lindsay · 2006 edition"
+    },
+    {
+     "id": "g0434100",
+     "title": "Dexter in the Dark",
+     "tip": "Dexter in the Dark (Dexter, #3) · Jeff Lindsay"
+    },
+    {
+     "id": "g0269305",
+     "title": "Kill Decision",
+     "tip": "Kill Decision · Daniel Suarez"
+    },
+    {
+     "id": "g0329607",
+     "title": "Out Of My Head",
+     "tip": "Out Of My Head · Didier van Cauwelaert, Mark Polizzotti · 2004 edition"
+    },
+    {
+     "id": "g0198928",
+     "title": "Pretty is as Pretty Dies",
+     "tip": "Pretty is as Pretty Dies (Myrtle Clover Mysteries #1) · Elizabeth Spann Craig · 2009 edition"
+    },
+    {
+     "id": "g0129764",
+     "title": "Strangers on a Train",
+     "tip": "Strangers on a Train · Patricia Highsmith · 2001 edition"
+    },
+    {
+     "id": "g0232295",
+     "title": "The Dispatcher",
+     "tip": "The Dispatcher · John Scalzi, Zachary Quinto · 2016 edition"
+    },
+    {
+     "id": "g0360869",
+     "title": "Snapshot",
+     "tip": "Snapshot · Brandon Sanderson · 2017 edition"
+    },
+    {
+     "id": "g0106430",
+     "title": "The Lions of Lucerne",
+     "tip": "The Lions of Lucerne (Scot Harvath, #1) · Brad Thor · 2007 edition"
+    },
+    {
+     "id": "g0250943",
+     "title": "Hardcase (Joe Kurtz, #1)",
+     "tip": "Hardcase (Joe Kurtz, #1) · Dan Simmons · 2013 edition"
+    }
+   ],
+   "tags": [
+    "mystery",
+    "thriller",
+    "crime fiction",
+    "noir",
+    "techno‑thriller",
+    "detective",
+    "fast‑paced",
+    "dry humor",
+    "sarcastic narrator",
+    "flawed protagonists",
+    "twisty plots",
+    "plausible worldbuilding",
+    "skeptical of supernatural",
+    "audio‑friendly",
+    "Jeff Lindsay reader"
+   ],
+   "profile": [
+    "I like fast, twisty mystery/thrillers and crime fiction with a noir or detective bent — preferably led by a witty, flawed narrator. I read a lot of Jeff Lindsay (the Dexter books) and appreciate that dry sarcasm and dark humor, and I’ll happily pick up techno‑thrillers and grounded speculative fiction (Daniel Suarez, Brandon Sanderson’s Snapshot) where the worldbuilding feels logical and the tech is plausible. I’m drawn to gritty, modern takes on classic noir detectives, flawed antiheroes, and stories that move briskly from scene to scene.",
+    "I’m less patient with books that break their own rules: unexplained supernatural elements or lazy plot leaps pull me right out of a story (I didn’t enjoy the unexplained manipulation in Dexter in the Dark or the Dispatchers novella). Cartoonish villains, cheesy dialogue, and characters whose motivations don’t make sense frustrate me (Strangers on a Train, Brad Thor). I also notice that I sometimes find novellas or very short books unsatisfying unless they still deliver a convincing payoff.",
+    "I enjoy strong audio narration when it’s done well and worldbuilding that’s revealed as the plot proceeds rather than stalled exposition. I want clever twists that are earned, technology and procedure that feel researched, and protagonists who are engaging even when morally gray. In short: give me pace, plausibility, dry wit, and a detective‑style core — but don’t ask me to accept big, unexplained leaps of logic."
+   ],
+   "dislikes": [
+    "I’m less patient with books that break their own rules: unexplained supernatural elements or lazy plot leaps pull me right out of a story (I didn’t enjoy the unexplained manipulation in Dexter in the Dark or the Dispatchers novella).",
+    "skeptical of supernatural"
+   ],
+   "candidates": [
+    {
+     "title": "Ballistic (Gray Man, #3)",
+     "tip": "Ballistic (Gray Man, #3) · Mark Greaney",
+     "picked": true,
+     "ranks": [
+      6,
+      7,
+      11
+     ]
+    },
+    {
+     "title": "SPQR I",
+     "tip": "SPQR I: The King's Gambit (SPQR #1) · John Maddox Roberts · 2001 edition",
+     "picked": true,
+     "ranks": [
+      14,
+      8,
+      5
+     ]
+    },
+    {
+     "title": "Zero Day",
+     "tip": "Zero Day · Mark Russinovich, Howard A. Schmidt",
+     "picked": true,
+     "ranks": [
+      20,
+      1,
+      1
+     ]
+    },
+    {
+     "title": "The Body in the Library",
+     "tip": "The Body in the Library (Miss Marple, #3) · Agatha Christie · 2006 edition",
+     "picked": true,
+     "ranks": [
+      17,
+      18,
+      17
+     ]
+    },
+    {
+     "title": "Murder at the Vicarage",
+     "tip": "Murder at the Vicarage (Miss Marple, #1) · Agatha Christie · 2006 edition",
+     "picked": true,
+     "ranks": [
+      18,
+      20,
+      7
+     ]
+    },
+    {
+     "title": "Ancestor",
+     "tip": "Ancestor · Scott Sigler · 2010 edition",
+     "picked": true,
+     "ranks": [
+      5,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "The Talented Mr. Ripley",
+     "tip": "The Talented Mr. Ripley (Ripley, #1) · Patricia Highsmith · 1999 edition",
+     "picked": true,
+     "ranks": [
+      11,
+      4,
+      8
+     ]
+    },
+    {
+     "title": "Patient Zero (Joe Ledger, #1)",
+     "tip": "Patient Zero (Joe Ledger, #1) · Jonathan Maberry",
+     "picked": true,
+     "ranks": [
+      4,
+      3,
+      2
+     ]
+    },
+    {
+     "title": "The Keeper of Lost Causes",
+     "tip": "The Keeper of Lost Causes (Department Q, #1) · Jussi Adler-Olsen, Lisa Hartford · 2011 edition",
+     "picked": true,
+     "ranks": [
+      3,
+      15,
+      16
+     ]
+    },
+    {
+     "title": "Dead Eye (Gray Man, #4)",
+     "tip": "Dead Eye (Gray Man, #4) · Mark Greaney · 2013 edition",
+     "picked": true,
+     "ranks": [
+      9,
+      11,
+      13
+     ]
+    },
+    {
+     "title": "Catering to Nobody",
+     "tip": "Catering to Nobody (A Goldy Bear Culinary Mystery, #1) · Diane Mott Davidson",
+     "picked": false,
+     "ranks": [
+      19,
+      19,
+      9
+     ]
+    },
+    {
+     "title": "Child 44 (Leo Demidov, #1)",
+     "tip": "Child 44 (Leo Demidov, #1) · Tom Rob Smith",
+     "picked": false,
+     "ranks": [
+      2,
+      5,
+      15
+     ]
+    },
+    {
+     "title": "Flash and Bones",
+     "tip": "Flash and Bones (Temperance Brennan, #14) · Kathy Reichs",
+     "picked": false,
+     "ranks": [
+      12,
+      13,
+      18
+     ]
+    },
+    {
+     "title": "The Accident",
+     "tip": "The Accident · Linwood Barclay · 2011 edition",
+     "picked": false,
+     "ranks": [
+      7,
+      14,
+      6
+     ]
+    },
+    {
+     "title": "The Lost Symbol",
+     "tip": "The Lost Symbol (Robert Langdon, #3) · Dan Brown",
+     "picked": false,
+     "ranks": [
+      16,
+      12,
+      19
+     ]
+    },
+    {
+     "title": "The Ice Child",
+     "tip": "The Ice Child (Patrik Hedström, #9) · Camilla Lackberg · 2016 edition",
+     "picked": false,
+     "ranks": [
+      8,
+      16,
+      12
+     ]
+    },
+    {
+     "title": "Mary, Mary (Alex Cross, #11)",
+     "tip": "Mary, Mary (Alex Cross, #11) · James Patterson · 2006 edition",
+     "picked": false,
+     "ranks": [
+      15,
+      6,
+      10
+     ]
+    },
+    {
+     "title": "Slow Horses (Slough House, #1)",
+     "tip": "Slow Horses (Slough House, #1) · Mick Herron · 2010 edition",
+     "picked": false,
+     "ranks": [
+      1,
+      9,
+      4
+     ]
+    },
+    {
+     "title": "A Small Indiscretion",
+     "tip": "A Small Indiscretion · Jan Ellison · 2015 edition",
+     "picked": false,
+     "ranks": [
+      13,
+      10,
+      20
+     ]
+    },
+    {
+     "title": "Piece of My Heart",
+     "tip": "Piece of My Heart (Inspector Banks, #16) · Peter Robinson · 2007 edition",
+     "picked": false,
+     "ranks": [
+      10,
+      17,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "g0325952",
+     "title": "Heart-Shaped Box",
+     "tip": "Heart-Shaped Box · Joe Hill"
+    },
+    {
+     "id": "g0421053",
+     "title": "The Alexandria Link",
+     "tip": "The Alexandria Link (Cotton Malone, #2) · Steve Berry · 2007 edition"
+    },
+    {
+     "id": "g0120764",
+     "title": "Born in Death (In Death, #23)",
+     "tip": "Born in Death (In Death, #23) · J.D. Robb, Nora Roberts"
+    },
+    {
+     "id": "g0101683",
+     "title": "Pandora's Daughter",
+     "tip": "Pandora's Daughter · Iris Johansen · 2007 edition"
+    },
+    {
+     "id": "g0176219",
+     "title": "Elegantly Wasted",
+     "tip": "Elegantly Wasted (Wasted Series, #1) · C. Elizabeth Vescio · 2012 edition"
+    },
+    {
+     "id": "g0166248",
+     "title": "Finger Lickin' Fifteen",
+     "tip": "Finger Lickin' Fifteen (Stephanie Plum, #15) · Janet Evanovich"
+    },
+    {
+     "id": "g0419863",
+     "title": "The Camel Club",
+     "tip": "The Camel Club (Camel Club, #1) · David Baldacci · 2006 edition"
+    },
+    {
+     "id": "g0047357",
+     "title": "The Venetian Betrayal",
+     "tip": "The Venetian Betrayal (Cotton Malone, #3) · Steve Berry · 2007 edition"
+    },
+    {
+     "id": "g0048464",
+     "title": "Storm Front",
+     "tip": "Storm Front (Derrick Storm, #4) · Richard Castle · 2013 edition"
+    },
+    {
+     "id": "g0138802",
+     "title": "Raging Heat (Nikki Heat, #6)",
+     "tip": "Raging Heat (Nikki Heat, #6) · Richard Castle · 2014 edition"
+    },
+    {
+     "id": "g0392592",
+     "title": "The Romanov Cross",
+     "tip": "The Romanov Cross · Robert Masello · 2013 edition"
+    },
+    {
+     "id": "g0236836",
+     "title": "The Liar",
+     "tip": "The Liar · Nora Roberts · 2015 edition"
+    },
+    {
+     "id": "g0384898",
+     "title": "A Study in Scarlet Women",
+     "tip": "A Study in Scarlet Women (Lady Sherlock, #1) · Sherry Thomas · 2016 edition"
+    }
+   ],
+   "tags": [
+    "mystery",
+    "thriller",
+    "crime",
+    "series-focused",
+    "character-driven",
+    "twisty-plot",
+    "fast-paced",
+    "female-protagonists",
+    "romantic-subplots",
+    "historical-elements",
+    "tasteful-supernatural",
+    "humor",
+    "dislikes-excessive-gore",
+    "dislikes-info-dumps",
+    "dislikes-rushed-or-contrived-plots"
+   ],
+   "profile": [
+    "I like twisty, plot-driven mysteries and thrillers that still make room for real characters and a little wit — think conspiracies, treasure-hunt archaeology, and series with recurring leads I can keep following. I’m drawn to books that balance action and puzzle-solving with relationships (romantic subplots or strong friendships), especially when the protagonist is a compelling, capable woman. I also enjoy historical hooks or a tasteful supernatural edge when it serves the story, and I appreciate a book that reads like satisfying brain candy or a fast beach read when I want pure entertainment.",
+    "I don’t enjoy novels that lean only on gore, manufactured crises, or flashy info-dumps; heavy exposition and author-showing-off can make me skim or lose interest. Predictable twists, rushed resolutions, bland prose, and unlikeable casts turn me off — and I’m particularly frustrated by contrived psychic plots or financial-crisis thrillers that feel recycled rather than clever. Give me believable stakes, clear motivations, and a payoff that rewards the setup.",
+    "Overall I prefer character-forward mysteries and thrillers (often in series) with smart plotting, a bit of humor, and emotionally satisfying arcs — especially when authors write memorable protagonists and steady pacing. I’ll forgive some flaws for great characters or a fun voice, but I want the mystery and the people to feel earned."
+   ],
+   "dislikes": [
+    "I don’t enjoy novels that lean only on gore, manufactured crises, or flashy info-dumps; heavy exposition and author-showing-off can make me skim or lose interest.",
+    "dislikes-excessive-gore",
+    "dislikes-info-dumps",
+    "dislikes-rushed-or-contrived-plots"
+   ],
+   "candidates": [
+    {
+     "title": "Driving Heat (Nikki Heat, #7)",
+     "tip": "Driving Heat (Nikki Heat, #7) · Richard Castle · 2015 edition",
+     "picked": true,
+     "ranks": [
+      10,
+      13,
+      3
+     ]
+    },
+    {
+     "title": "The Return of Sherlock Holmes",
+     "tip": "The Return of Sherlock Holmes · Arthur Conan Doyle · 1993 edition",
+     "picked": true,
+     "ranks": [
+      14,
+      14,
+      19
+     ]
+    },
+    {
+     "title": "Deadly Heat (Nikki Heat, #5)",
+     "tip": "Deadly Heat (Nikki Heat, #5) · Richard Castle · 2013 edition",
+     "picked": true,
+     "ranks": [
+      7,
+      3,
+      2
+     ]
+    },
+    {
+     "title": "The Beekeeper's Apprentice",
+     "tip": "The Beekeeper's Apprentice (Mary Russell, #1) · Laurie R. King · 2010 edition",
+     "picked": true,
+     "ranks": [
+      1,
+      16,
+      11
+     ]
+    },
+    {
+     "title": "The Keepsake",
+     "tip": "The Keepsake (Rizzoli & Isles, #7) · Tess Gerritsen",
+     "picked": true,
+     "ranks": [
+      4,
+      8,
+      6
+     ]
+    },
+    {
+     "title": "Horns",
+     "tip": "Horns · Joe Hill · 2010 edition",
+     "picked": true,
+     "ranks": [
+      18,
+      5,
+      9
+     ]
+    },
+    {
+     "title": "Frozen Heat (Nikki Heat, #4)",
+     "tip": "Frozen Heat (Nikki Heat, #4) · Richard Castle · 2012 edition",
+     "picked": true,
+     "ranks": [
+      5,
+      1,
+      1
+     ]
+    },
+    {
+     "title": "Split Second",
+     "tip": "Split Second (Sean King & Michelle Maxwell, #1) · David Baldacci · 2004 edition",
+     "picked": true,
+     "ranks": [
+      13,
+      6,
+      8
+     ]
+    },
+    {
+     "title": "The Sign of Four",
+     "tip": "The Sign of Four · Arthur Conan Doyle, Peter Ackroyd et al. · 2001 edition",
+     "picked": true,
+     "ranks": [
+      11,
+      18,
+      20
+     ]
+    },
+    {
+     "title": "Body Double",
+     "tip": "Body Double (Rizzoli & Isles, #4) · Tess Gerritsen · 2005 edition",
+     "picked": true,
+     "ranks": [
+      3,
+      12,
+      5
+     ]
+    },
+    {
+     "title": "Ocean City Cover-Up",
+     "tip": "Ocean City Cover-Up · Kim Kash · 2015 edition",
+     "picked": false,
+     "ranks": [
+      2,
+      19,
+      13
+     ]
+    },
+    {
+     "title": "The Edge (FBI Thriller, #4)",
+     "tip": "The Edge (FBI Thriller, #4) · Catherine Coulter · 2000 edition",
+     "picked": false,
+     "ranks": [
+      16,
+      9,
+      10
+     ]
+    },
+    {
+     "title": "Gjenferd (Harry Hole, #9)",
+     "tip": "Gjenferd (Harry Hole, #9) · Jo Nesbo · 2011 edition",
+     "picked": false,
+     "ranks": [
+      9,
+      20,
+      16
+     ]
+    },
+    {
+     "title": "Defending Jacob",
+     "tip": "Defending Jacob · William Landay · 2013 edition",
+     "picked": false,
+     "ranks": [
+      15,
+      17,
+      17
+     ]
+    },
+    {
+     "title": "Behind Closed Doors",
+     "tip": "Behind Closed Doors · Susan Lewis · 2015 edition",
+     "picked": false,
+     "ranks": [
+      17,
+      15,
+      15
+     ]
+    },
+    {
+     "title": "The Serpent's Tale",
+     "tip": "The Serpent's Tale (Mistress of the Art of Death, #2) · Ariana Franklin",
+     "picked": false,
+     "ranks": [
+      12,
+      4,
+      7
+     ]
+    },
+    {
+     "title": "The Unquiet",
+     "tip": "The Unquiet (Charlie Parker, #6) · John Connolly · 2007 edition",
+     "picked": false,
+     "ranks": [
+      6,
+      11,
+      14
+     ]
+    },
+    {
+     "title": "And the Trees Crept In",
+     "tip": "And the Trees Crept In · Dawn Kurtagich · 2016 edition",
+     "picked": false,
+     "ranks": [
+      19,
+      10,
+      12
+     ]
+    },
+    {
+     "title": "The Anatomist's Apprentice",
+     "tip": "The Anatomist's Apprentice (Dr. Thomas Silkstone #1) · Tessa Harris · 2012 edition",
+     "picked": false,
+     "ranks": [
+      20,
+      7,
+      4
+     ]
+    },
+    {
+     "title": "Border Crossings",
+     "tip": "Border Crossings · Michael Weems",
+     "picked": false,
+     "ranks": [
+      8,
+      2,
+      18
+     ]
+    }
+   ]
+  }
+ ],
+ "FAN": [
+  {
+   "history": [
+    {
+     "id": "g0184787",
+     "title": "The Stand",
+     "tip": "The Stand · Stephen King, Bernie Wrightson"
+    },
+    {
+     "id": "g0215166",
+     "title": "A Storm of Swords",
+     "tip": "A Storm of Swords (A Song of Ice and Fire, #3) · George R.R. Martin · 2003 edition"
+    },
+    {
+     "id": "g0407846",
+     "title": "Pathfinder (Pathfinder, #1)",
+     "tip": "Pathfinder (Pathfinder, #1) · Orson Scott Card · 2010 edition"
+    },
+    {
+     "id": "g0308054",
+     "title": "A Feast for Crows",
+     "tip": "A Feast for Crows (A Song of Ice and Fire, #4) · George R.R. Martin · 2011 edition"
+    },
+    {
+     "id": "g0018292",
+     "title": "World War Z",
+     "tip": "World War Z: An Oral History of the Zombie War · Max Brooks · 2006 edition"
+    },
+    {
+     "id": "g0084694",
+     "title": "The Hitchhiker's Guide to the Galaxy",
+     "tip": "The Hitchhiker's Guide to the Galaxy (Hitchhiker's Guide to the Galaxy, #1) · Douglas Adams · 1995 edition"
+    },
+    {
+     "id": "g0050772",
+     "title": "The Ocean at the End of the Lane",
+     "tip": "The Ocean at the End of the Lane · Neil Gaiman · 2013 edition"
+    },
+    {
+     "id": "g0109794",
+     "title": "Steelheart (The Reckoners, #1)",
+     "tip": "Steelheart (The Reckoners, #1) · Brandon Sanderson · 2013 edition"
+    },
+    {
+     "id": "g0362072",
+     "title": "The Moon is a Harsh Mistress",
+     "tip": "The Moon is a Harsh Mistress · Robert A. Heinlein · 2005 edition"
+    },
+    {
+     "id": "g0071897",
+     "title": "Wool Omnibus (Silo, #1)",
+     "tip": "Wool Omnibus (Silo, #1) · Hugh Howey · 2012 edition"
+    }
+   ],
+   "tags": [
+    "epic fantasy",
+    "grimdark",
+    "post‑apocalyptic",
+    "speculative sci‑fi",
+    "character‑driven",
+    "big worldbuilding",
+    "long reads",
+    "inventive formats",
+    "dark whimsy",
+    "moral complexity",
+    "serialized/omnibus",
+    "authors: George R.R. Martin",
+    "Stephen King",
+    "Orson Scott Card",
+    "Neil Gaiman"
+   ],
+   "profile": [
+    "I like big, immersive stories—epic fantasy, grimdark, and thoughtful speculative fiction are my sweet spots. I read George R.R. Martin multiple times and gravitate toward long, intricately plotted books (A Song of Ice and Fire, The Stand, Wool) that build huge worlds and have real consequences. I also enjoy classic and hard‑SF touches (Heinlein, Orson Scott Card), post‑apocalyptic/ survival stakes (World War Z, Wool), and occasional lighter, clever detours in humor and dark whimsy (Douglas Adams, Neil Gaiman).",
+    "I prefer character‑driven tales with deep development and moral complexity: I want to know the people inhabiting a world, not just watch spectacle. I’m drawn to inventive formats and structures—oral histories, interleaved short stories, serialized/omnibus reading—and I appreciate authors who trust readers instead of over‑explaining every technical paradox. I like comic‑book energy too when it’s done with heart (Steelheart), and I reward originality and strong worldbuilding even when plots slow down.",
+    "I don’t love books that feel like halves or padded with filler; slow lulls are tolerable only if the payoff and characterization are worth it (Feast for Crows being a good example). I’m also a little put off by cheesey names or overly contrived superhero trappings, and I prefer when authors avoid unnecessary hand‑holding about mechanics. Overall I’m happiest with long, ambitious reads that balance dark stakes, sharp ideas, and memorable characters."
+   ],
+   "dislikes": [
+    "I don’t love books that feel like halves or padded with filler; slow lulls are tolerable only if the payoff and characterization are worth it (Feast for Crows being a good example)."
+   ],
+   "candidates": [
+    {
+     "title": "Harry Potter and the Deathly Hallows",
+     "tip": "Harry Potter and the Deathly Hallows (Harry Potter, #7) · J.K. Rowling, Stephen Fry · 2015 edition",
+     "picked": true,
+     "ranks": [
+      17,
+      6,
+      18
+     ]
+    },
+    {
+     "title": "Ruins (Pathfinder, #2)",
+     "tip": "Ruins (Pathfinder, #2) · Orson Scott Card · 2012 edition",
+     "picked": true,
+     "ranks": [
+      14,
+      15,
+      3
+     ]
+    },
+    {
+     "title": "The Last Colony",
+     "tip": "The Last Colony (Old Man's War #3) · John Scalzi",
+     "picked": true,
+     "ranks": [
+      6,
+      2,
+      2
+     ]
+    },
+    {
+     "title": "The Martian",
+     "tip": "The Martian · Andy Weir · 2014 edition",
+     "picked": true,
+     "ranks": [
+      8,
+      1,
+      1
+     ]
+    },
+    {
+     "title": "Harry Potter and the Sorcerer's Stone",
+     "tip": "Harry Potter and the Sorcerer's Stone (Harry Potter, #1) · J.K. Rowling, Mary GrandPre · 1998 edition",
+     "picked": true,
+     "ranks": [
+      13,
+      10,
+      11
+     ]
+    },
+    {
+     "title": "Storm Front",
+     "tip": "Storm Front (The Dresden Files, #1) · Jim Butcher, James Marsters · 2009 edition",
+     "picked": true,
+     "ranks": [
+      2,
+      8,
+      14
+     ]
+    },
+    {
+     "title": "The Hobbit",
+     "tip": "The Hobbit · J.R.R. Tolkien · 2002 edition",
+     "picked": true,
+     "ranks": [
+      10,
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Harry Potter and the Chamber of Secrets",
+     "tip": "Harry Potter and the Chamber of Secrets (Harry Potter, #2) · J.K. Rowling, Mary GrandPre · 1999 edition",
+     "picked": true,
+     "ranks": [
+      15,
+      9,
+      20
+     ]
+    },
+    {
+     "title": "Harry Potter and the Goblet of Fire",
+     "tip": "Harry Potter and the Goblet of Fire (Harry Potter, #4) · J.K. Rowling, Mary GrandPre · 2002 edition",
+     "picked": true,
+     "ranks": [
+      12,
+      7,
+      9
+     ]
+    },
+    {
+     "title": "The Lost Gate",
+     "tip": "The Lost Gate (Mither Mages, #1) · Orson Scott Card · 2011 edition",
+     "picked": true,
+     "ranks": [
+      1,
+      5,
+      5
+     ]
+    },
+    {
+     "title": "Wild Magic",
+     "tip": "Wild Magic · Tamora Pierce · 2015 edition",
+     "picked": false,
+     "ranks": [
+      5,
+      19,
+      17
+     ]
+    },
+    {
+     "title": "The Gatekeeper's Sons",
+     "tip": "The Gatekeeper's Sons (Gatekeeper's Saga, #1) · Eva Pohler · 2012 edition",
+     "picked": false,
+     "ranks": [
+      20,
+      14,
+      19
+     ]
+    },
+    {
+     "title": "The Battle of the Labyrinth",
+     "tip": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4) · Rick Riordan · 2008 edition",
+     "picked": false,
+     "ranks": [
+      18,
+      13,
+      12
+     ]
+    },
+    {
+     "title": "Burn for Me",
+     "tip": "Burn for Me (Hidden Legacy, #1) · Ilona Andrews · 2014 edition",
+     "picked": false,
+     "ranks": [
+      9,
+      17,
+      8
+     ]
+    },
+    {
+     "title": "Beautiful Creatures",
+     "tip": "Beautiful Creatures (Caster Chronicles, #1) · Kami Garcia, Margaret Stohl · 2009 edition",
+     "picked": false,
+     "ranks": [
+      19,
+      16,
+      7
+     ]
+    },
+    {
+     "title": "The Undead Pool",
+     "tip": "The Undead Pool (The Hollows, #12) · Kim Harrison · 2014 edition",
+     "picked": false,
+     "ranks": [
+      3,
+      20,
+      15
+     ]
+    },
+    {
+     "title": "Dangerous Games",
+     "tip": "Dangerous Games (Mind Games, #1.5) · Teri Terry · 2015 edition",
+     "picked": false,
+     "ranks": [
+      16,
+      18,
+      16
+     ]
+    },
+    {
+     "title": "Willkommen in Night Vale",
+     "tip": "Willkommen in Night Vale · Joseph Fink, Jeffrey Cranor et al.",
+     "picked": false,
+     "ranks": [
+      7,
+      4,
+      13
+     ]
+    },
+    {
+     "title": "Hold Me Closer, Necromancer",
+     "tip": "Hold Me Closer, Necromancer (Necromancer, #1) · Lish McBride · 2010 edition",
+     "picked": false,
+     "ranks": [
+      11,
+      12,
+      10
+     ]
+    },
+    {
+     "title": "Grave Mercy",
+     "tip": "Grave Mercy (His Fair Assassin, #1) · Robin LaFevers · 2012 edition",
+     "picked": false,
+     "ranks": [
+      4,
+      11,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "g0068887",
+     "title": "A Court of Thorns and Roses",
+     "tip": "A Court of Thorns and Roses (A Court of Thorns and Roses, #1) · Sarah J. Maas · 2015 edition"
+    },
+    {
+     "id": "g0037737",
+     "title": "The Blood of Olympus",
+     "tip": "The Blood of Olympus (The Heroes of Olympus, #5) · Rick Riordan · 2014 edition"
+    },
+    {
+     "id": "g0435509",
+     "title": "Red Queen (Red Queen, #1)",
+     "tip": "Red Queen (Red Queen, #1) · Victoria Aveyard · 2015 edition"
+    },
+    {
+     "id": "g0090938",
+     "title": "Angelfall",
+     "tip": "Angelfall (Penryn & the End of Days, #1) · Susan Ee · 2013 edition"
+    },
+    {
+     "id": "g0013470",
+     "title": "Dreams of Gods & Monsters",
+     "tip": "Dreams of Gods & Monsters (Daughter of Smoke & Bone, #3) · Laini Taylor · 2014 edition"
+    },
+    {
+     "id": "g0424349",
+     "title": "Carry On",
+     "tip": "Carry On · Rainbow Rowell · 2015 edition"
+    },
+    {
+     "id": "g0054641",
+     "title": "The Queen of the Tearling",
+     "tip": "The Queen of the Tearling (The Queen of the Tearling, #1) · Erika Johansen · 2014 edition"
+    },
+    {
+     "id": "g0342847",
+     "title": "Lady Midnight",
+     "tip": "Lady Midnight (The Dark Artifices, #1) · Cassandra Clare · 2016 edition"
+    },
+    {
+     "id": "g0287473",
+     "title": "The Sword of Summer",
+     "tip": "The Sword of Summer (Magnus Chase and the Gods of Asgard, #1) · Rick Riordan · 2015 edition"
+    },
+    {
+     "id": "g0292752",
+     "title": "Harry Potter and the Cursed Child - Parts One and Two",
+     "tip": "Harry Potter and the Cursed Child - Parts One and Two (Harry Potter, #8) · John Tiffany, Jack Thorne et al. · 2016 edition"
+    },
+    {
+     "id": "g0148376",
+     "title": "The Raven Boys",
+     "tip": "The Raven Boys (The Raven Cycle, #1) · Maggie Stiefvater · 2012 edition"
+    },
+    {
+     "id": "g0125753",
+     "title": "A Knight of the Seven Kingdoms",
+     "tip": "A Knight of the Seven Kingdoms (The Tales of Dunk and Egg, #1-3) · George R.R. Martin, Gary Gianni · 2015 edition"
+    },
+    {
+     "id": "g0026909",
+     "title": "Uprooted",
+     "tip": "Uprooted · Naomi Novik · 2015 edition"
+    }
+   ],
+   "tags": [
+    "YA fantasy",
+    "character-driven",
+    "ensemble casts",
+    "witty banter",
+    "fast pacing",
+    "satisfying endings",
+    "believable romance",
+    "mythology-adjacent",
+    "original plotting",
+    "dislikes: clichés",
+    "forced love triangles",
+    "slow prose",
+    "one-dimensional protagonists",
+    "anticlimactic finales"
+   ],
+   "profile": [
+    "I read mostly fantasy—especially YA fantasy—and I gravitate toward books with clear momentum, strong ensemble casts, and a distinctive authorial voice. I love witty banter and laugh-out-loud moments (Rick Riordan–style humour and the charm of Carry On and Dunk & Egg really hit the spot), and I respond well to tight, character-driven plots that reward emotional investment. When romance works for me it’s believable and earned, and I’ll happily give a book a higher rating for satisfying chemistry and a sensible payoff.",
+    "What I don’t like are tired tropes and filler: forced love triangles, predictable plot beats, and repetitive “forbidden romance” angst make me put a book down or lose interest. Slow, purple prose and books that meander with little development frustrate me (I’ve bailed on books for pacing and forgettability). I also care a lot about closure and clever plotting—anticlimactic endings and unresolved threads annoy me, and I’m less forgiving when a long series finale feels rushed or undercooked.",
+    "So my sweet spot is energetic, original YA/fantasy with strong worldbuilding but brisk pacing, memorable supporting casts, sharp dialogue, and romances that feel real rather than manufactured. I prefer authors who have a clear, engaging voice (I’ve enjoyed Riordan, Rowell, and GRRM’s lighter Dunk & Egg tales) and I’m turned off by books that feel derivative, painfully slow, or emotionally unearned (examples: ACOTAR-style angst, Red Queen clichés, Uprooted’s slow burn for me)."
+   ],
+   "dislikes": [
+    "What I don’t like are tired tropes and filler: forced love triangles, predictable plot beats, and repetitive “forbidden romance” angst make me put a book down or lose interest.",
+    "dislikes: clichés",
+    "forced love triangles",
+    "slow prose",
+    "one-dimensional protagonists",
+    "anticlimactic finales"
+   ],
+   "candidates": [
+    {
+     "title": "The Battle of the Labyrinth",
+     "tip": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4) · Rick Riordan · 2008 edition",
+     "picked": true,
+     "ranks": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "title": "The Sin Eater’s Daughter",
+     "tip": "The Sin Eater’s Daughter (The Sin Eater’s Daughter, #1) · Melinda Salisbury · 2015 edition",
+     "picked": true,
+     "ranks": [
+      14,
+      9,
+      16
+     ]
+    },
+    {
+     "title": "City of Bones",
+     "tip": "City of Bones (The Mortal Instruments, #1) · Cassandra Clare · 2007 edition",
+     "picked": true,
+     "ranks": [
+      10,
+      7,
+      20
+     ]
+    },
+    {
+     "title": "The Night Circus",
+     "tip": "The Night Circus · Erin Morgenstern · 2012 edition",
+     "picked": true,
+     "ranks": [
+      19,
+      16,
+      3
+     ]
+    },
+    {
+     "title": "A Game of Thrones",
+     "tip": "A Game of Thrones (A Song of Ice and Fire, #1) · George R.R. Martin · 2014 edition",
+     "picked": true,
+     "ranks": [
+      6,
+      5,
+      11
+     ]
+    },
+    {
+     "title": "The Mark of Athena",
+     "tip": "The Mark of Athena (The Heroes of Olympus, #3) · Rick Riordan · 2012 edition",
+     "picked": true,
+     "ranks": [
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "title": "A Dance with Dragons",
+     "tip": "A Dance with Dragons: Dreams and Dust (A Song of Ice and Fire, #5.1) · George R.R. Martin · 2014 edition",
+     "picked": true,
+     "ranks": [
+      15,
+      11,
+      12
+     ]
+    },
+    {
+     "title": "A Clash of Kings",
+     "tip": "A Clash of Kings (A Song of Ice and Fire, #2) · George R.R. Martin · 2011 edition",
+     "picked": true,
+     "ranks": [
+      12,
+      4,
+      2
+     ]
+    },
+    {
+     "title": "In The Afterlight",
+     "tip": "In The Afterlight (The Darkest Minds, #3) · Alexandra Bracken · 2014 edition",
+     "picked": true,
+     "ranks": [
+      9,
+      12,
+      8
+     ]
+    },
+    {
+     "title": "The Evolution of Mara Dyer",
+     "tip": "The Evolution of Mara Dyer (Mara Dyer, #2) · Michelle Hodkin · 2013 edition",
+     "picked": true,
+     "ranks": [
+      8,
+      20,
+      9
+     ]
+    },
+    {
+     "title": "Glass Sword (Red Queen, #2)",
+     "tip": "Glass Sword (Red Queen, #2) · Victoria Aveyard · 2016 edition",
+     "picked": false,
+     "ranks": [
+      18,
+      8,
+      5
+     ]
+    },
+    {
+     "title": "Heir of Fire",
+     "tip": "Heir of Fire (Throne of Glass, #3) · Sarah J. Maas · 2014 edition",
+     "picked": false,
+     "ranks": [
+      13,
+      1,
+      7
+     ]
+    },
+    {
+     "title": "The Prophecy of Shadows",
+     "tip": "The Prophecy of Shadows (Elementals, #1) · Michelle Madow · 2016 edition",
+     "picked": false,
+     "ranks": [
+      16,
+      18,
+      18
+     ]
+    },
+    {
+     "title": "The Fellowship of the Ring",
+     "tip": "The Fellowship of the Ring (The Lord of the Rings, #1) · J.R.R. Tolkien · 2003 edition",
+     "picked": false,
+     "ranks": [
+      11,
+      14,
+      19
+     ]
+    },
+    {
+     "title": "Unspoken",
+     "tip": "Unspoken (The Lynburn Legacy, #1) · Sarah Rees Brennan · 2012 edition",
+     "picked": false,
+     "ranks": [
+      5,
+      13,
+      13
+     ]
+    },
+    {
+     "title": "El último deseo",
+     "tip": "El último deseo · Andrzej Sapkowski · 2009 edition",
+     "picked": false,
+     "ranks": [
+      7,
+      17,
+      14
+     ]
+    },
+    {
+     "title": "The Ocean at the End of the Lane",
+     "tip": "The Ocean at the End of the Lane · Neil Gaiman · 2014 edition",
+     "picked": false,
+     "ranks": [
+      17,
+      15,
+      17
+     ]
+    },
+    {
+     "title": "Truthwitch",
+     "tip": "Truthwitch (The Witchlands, #1) · Susan Dennard · 2016 edition",
+     "picked": false,
+     "ranks": [
+      4,
+      10,
+      10
+     ]
+    },
+    {
+     "title": "Curio (Curio #1)",
+     "tip": "Curio (Curio #1) · Evangeline Denmark · 2016 edition",
+     "picked": false,
+     "ranks": [
+      20,
+      19,
+      15
+     ]
+    },
+    {
+     "title": "A Darker Shade of Magic",
+     "tip": "A Darker Shade of Magic (Shades of Magic, #1) · V.E. Schwab · 2015 edition",
+     "picked": false,
+     "ranks": [
+      2,
+      6,
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "HIS": [
+  {
+   "history": [
+    {
+     "id": "g0054312",
+     "title": "A Short History of Nearly Everything",
+     "tip": "A Short History of Nearly Everything · Bill Bryson"
+    },
+    {
+     "id": "g0227775",
+     "title": "Einstein's Cosmos",
+     "tip": "Einstein's Cosmos · Michio Kaku · 2005 edition"
+    },
+    {
+     "id": "g0038731",
+     "title": "American Nations",
+     "tip": "American Nations · Colin Woodard · 2011 edition"
+    },
+    {
+     "id": "g0155511",
+     "title": "Classical Mythology",
+     "tip": "Classical Mythology · Elizabeth Vandiver · 2013 edition"
+    },
+    {
+     "id": "g0180511",
+     "title": "The History Of World Literature",
+     "tip": "The History Of World Literature (Great Courses, #2300) · Grant L. Voth"
+    },
+    {
+     "id": "g0095703",
+     "title": "The Poisonwood Bible",
+     "tip": "The Poisonwood Bible · Barbara Kingsolver · 2005 edition"
+    },
+    {
+     "id": "g0185926",
+     "title": "Wolf's Head",
+     "tip": "Wolf's Head (The Forest Lord, #1) · Steven A. McKay · 2013 edition"
+    },
+    {
+     "id": "g0027997",
+     "title": "Dead Wake",
+     "tip": "Dead Wake: The Last Crossing of the Lusitania · Erik Larson · 2015 edition"
+    },
+    {
+     "id": "g0406227",
+     "title": "The Pillars of the Earth",
+     "tip": "The Pillars of the Earth (Kingsbridge, #1) · Ken Follett, Rosalia Vazquez · 2002 edition"
+    },
+    {
+     "id": "g0365127",
+     "title": "Jane Eyre",
+     "tip": "Jane Eyre · Charlotte Bronte, Michael Mason"
+    },
+    {
+     "id": "g0188293",
+     "title": "The Hangman's Daughter",
+     "tip": "The Hangman's Daughter (The Hangman's Daughter, #1) · Oliver Potzsch, Lee Chadeayne · 2010 edition"
+    }
+   ],
+   "tags": [
+    "history",
+    "historical fiction",
+    "biography",
+    "narrative nonfiction",
+    "accessible science writing",
+    "lecture courses",
+    "well-researched",
+    "sweeping epics",
+    "immersive worldbuilding",
+    "character-driven",
+    "moral complexity",
+    "strong female voices",
+    "dislikes: slow pacing",
+    "predictability",
+    "poor translation",
+    "didactic/biased authorial voice",
+    "flat archetypes"
+   ],
+   "profile": [
+    "I read mostly history, biography and narrative non-fiction — I love books (and lecture series) that synthesize deep research into clear, often entertaining stories. Accessible science writing and humanized portraits of big ideas appeal to me (Bryson, Kaku), and I gravitate to survey-style courses and sweeping cultural histories that give context and add new titles to my to-read list.",
+    "When I do read historical fiction I want immersive worldbuilding and the feel of real research behind the scenes: vivid setting, architectural/technological detail, and emotional depth. I prefer characters with moral complexity and strong, distinct voices (I appreciated the female perspectives in Poisonwood and the forensic empathy in Dead Wake), and I enjoy epic scope when it stays grounded in believable human choices.",
+    "I get frustrated by slow or uneven pacing, predictable plotting, awkward translations or forced stylistic tricks (constant malapropisms), and books that substitute didactic preaching or unchecked authorial bias for nuance. I also dislike flat archetypes and implausibly competent heroes — I want rigor and clarity paired with empathetic, well-rounded storytelling."
+   ],
+   "dislikes": [
+    "I get frustrated by slow or uneven pacing, predictable plotting, awkward translations or forced stylistic tricks (constant malapropisms), and books that substitute didactic preaching or unchecked authorial bias for nuance.",
+    "dislikes: slow pacing",
+    "predictability",
+    "poor translation",
+    "didactic/biased authorial voice",
+    "flat archetypes"
+   ],
+   "candidates": [
+    {
+     "title": "Bombs Away (The Hot War, #1)",
+     "tip": "Bombs Away (The Hot War, #1) · Harry Turtledove · 2015 edition",
+     "picked": true,
+     "ranks": [
+      13,
+      11,
+      10
+     ]
+    },
+    {
+     "title": "Surely You're Joking, Mr. Feynman!",
+     "tip": "Surely You're Joking, Mr. Feynman!: Adventures of a Curious Character · Richard Feynman · 1997 edition",
+     "picked": true,
+     "ranks": [
+      2,
+      13,
+      2
+     ]
+    },
+    {
+     "title": "A Moveable Feast",
+     "tip": "A Moveable Feast · Ernest Hemingway · 2012 edition",
+     "picked": true,
+     "ranks": [
+      12,
+      19,
+      19
+     ]
+    },
+    {
+     "title": "Our Magnificent Bastard Tongue",
+     "tip": "Our Magnificent Bastard Tongue: The Untold History of English · John McWhorter",
+     "picked": true,
+     "ranks": [
+      3,
+      9,
+      1
+     ]
+    },
+    {
+     "title": "The Modern Intellectual Tradition",
+     "tip": "The Modern Intellectual Tradition · Lawrence Cahoone · 2010 edition",
+     "picked": true,
+     "ranks": [
+      10,
+      15,
+      6
+     ]
+    },
+    {
+     "title": "What Could Possibly Go Wrong?",
+     "tip": "What Could Possibly Go Wrong? (The Chronicles of St Mary's, #6) · Jodi Taylor",
+     "picked": true,
+     "ranks": [
+      20,
+      2,
+      7
+     ]
+    },
+    {
+     "title": "Clementine",
+     "tip": "Clementine (The Clockwork Century, #1.1) · Cherie Priest · 2010 edition",
+     "picked": true,
+     "ranks": [
+      14,
+      10,
+      5
+     ]
+    },
+    {
+     "title": "SPQR",
+     "tip": "SPQR: A History of Ancient Rome · Mary Beard · 2016 edition",
+     "picked": true,
+     "ranks": [
+      1,
+      4,
+      3
+     ]
+    },
+    {
+     "title": "Isaac's Storm",
+     "tip": "Isaac's Storm: A Man, a Time, and the Deadliest Hurricane in History · Erik Larson",
+     "picked": true,
+     "ranks": [
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "title": "The Skeptic's Guide to American History",
+     "tip": "The Skeptic's Guide to American History · Mark A. Stoler · 2012 edition",
+     "picked": true,
+     "ranks": [
+      9,
+      1,
+      4
+     ]
+    },
+    {
+     "title": "The Smoke at Dawn",
+     "tip": "The Smoke at Dawn (Civil War: 1861-1865, Western Theater, #3) · Jeff Shaara · 2014 edition",
+     "picked": false,
+     "ranks": [
+      11,
+      14,
+      17
+     ]
+    },
+    {
+     "title": "Talking as Fast as I Can",
+     "tip": "Talking as Fast as I Can · Lauren Graham · 2016 edition",
+     "picked": false,
+     "ranks": [
+      19,
+      18,
+      20
+     ]
+    },
+    {
+     "title": "Searching for Dave Chappelle",
+     "tip": "Searching for Dave Chappelle · Jason Zinoman · 2013 edition",
+     "picked": false,
+     "ranks": [
+      17,
+      8,
+      12
+     ]
+    },
+    {
+     "title": "Sarah's Key",
+     "tip": "Sarah's Key · Tatiana de Rosnay",
+     "picked": false,
+     "ranks": [
+      7,
+      20,
+      11
+     ]
+    },
+    {
+     "title": "My Family and Other Animals",
+     "tip": "My Family and Other Animals · Gerald Durrell · 2016 edition",
+     "picked": false,
+     "ranks": [
+      15,
+      7,
+      15
+     ]
+    },
+    {
+     "title": "Highland Hearts",
+     "tip": "Highland Hearts · Hannah Howell · 2002 edition",
+     "picked": false,
+     "ranks": [
+      18,
+      16,
+      13
+     ]
+    },
+    {
+     "title": "The Prime Minister's Secret Agent",
+     "tip": "The Prime Minister's Secret Agent (Maggie Hope Mystery, #4) · Susan Elia MacNeal, Susan Duerden · 2014 edition",
+     "picked": false,
+     "ranks": [
+      16,
+      12,
+      9
+     ]
+    },
+    {
+     "title": "Inside the Dream Palace",
+     "tip": "Inside the Dream Palace · Sherill Tippins · 2013 edition",
+     "picked": false,
+     "ranks": [
+      5,
+      3,
+      16
+     ]
+    },
+    {
+     "title": "The Memory of Midnight",
+     "tip": "The Memory of Midnight · Pamela Hartshorne · 2013 edition",
+     "picked": false,
+     "ranks": [
+      6,
+      17,
+      18
+     ]
+    },
+    {
+     "title": "Paradiso e inferno",
+     "tip": "Paradiso e inferno · Jon Kalman Stefansson, Silvia Cosimini",
+     "picked": false,
+     "ranks": [
+      8,
+      6,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "history": [
+    {
+     "id": "g0225689",
+     "title": "Call the Midwife",
+     "tip": "Call the Midwife: A True Story of the East End in the 1950s · Jennifer Worth · 2007 edition"
+    },
+    {
+     "id": "g0017021",
+     "title": "In the Heart of the Sea",
+     "tip": "In the Heart of the Sea: The Tragedy of the Whaleship Essex · Nathaniel Philbrick · 2001 edition"
+    },
+    {
+     "id": "g0267258",
+     "title": "Farewell to the East End",
+     "tip": "Farewell to the East End: The Last Days of the East End Midwives · Jennifer Worth · 2009 edition"
+    },
+    {
+     "id": "g0235204",
+     "title": "Winter of the World",
+     "tip": "Winter of the World (The Century Trilogy #2) · Ken Follett · 2012 edition"
+    },
+    {
+     "id": "g0003212",
+     "title": "Edge of Eternity",
+     "tip": "Edge of Eternity (The Century Trilogy, #3) · Ken Follett, John Lee · 2014 edition"
+    },
+    {
+     "id": "g0286434",
+     "title": "A Journey into Russia",
+     "tip": "A Journey into Russia · Jens Muhling, Eugene H. Hayworth · 2015 edition"
+    },
+    {
+     "id": "g0379413",
+     "title": "Ingenious Pain",
+     "tip": "Ingenious Pain · Andrew Miller"
+    },
+    {
+     "id": "g0287510",
+     "title": "Bridge of Spies",
+     "tip": "Bridge of Spies: A True Story of the Cold War · Giles Whittell · 2010 edition"
+    },
+    {
+     "id": "g0075259",
+     "title": "The River Where America Began",
+     "tip": "The River Where America Began: A Journey Along the James · Bob Deans · 2007 edition"
+    },
+    {
+     "id": "g0213738",
+     "title": "The Journals of Captain John Smith",
+     "tip": "The Journals of Captain John Smith: A Jamestown Biography · John Thompson, John Smith · 2007 edition"
+    },
+    {
+     "id": "g0182860",
+     "title": "The Girl with the Lower Back Tattoo",
+     "tip": "The Girl with the Lower Back Tattoo · Amy Schumer"
+    },
+    {
+     "id": "g0303751",
+     "title": "Alaska",
+     "tip": "Alaska · James A. Michener · 2002 edition"
+    },
+    {
+     "id": "g0268544",
+     "title": "Marriages Are Made in Bond Street",
+     "tip": "Marriages Are Made in Bond Street: True Stories from a 1940s Marriage Bureau · Penrose Halson"
+    }
+   ],
+   "tags": [
+    "history",
+    "historical fiction",
+    "narrative nonfiction",
+    "biographies",
+    "well-researched",
+    "immersive",
+    "sense-of-place",
+    "character-driven",
+    "sweeping epics",
+    "multigenerational sagas",
+    "travelogues",
+    "epistolary elements",
+    "lyrical/evocative prose",
+    "prefers balanced pacing",
+    "dislikes exposition-heavy",
+    "verbose/dragging",
+    "celebrity memoirs",
+    "light womens‑lit",
+    "uneven tone"
+   ],
+   "profile": [
+    "I like books that put me squarely in another time and place—well-researched history, narrative nonfiction, and historical fiction that breathe life into peoples’ everyday struggles. I’ve loved immersive, sweeping sagas (Michener) and tightly woven true stories that interleave archival evidence and narrative (Philbrick, Worth). I’m drawn to strong senses of place—whether the East End of London, Nantucket, Alaska, or the James River—and I enjoy reading to learn enough context to plan trips or dig deeper into specific historical figures.",
+    "I prefer prose that is evocative and character-driven, even in nonfiction: writers who balance detail with vivid scenes and let me feel what it was like to live through the events. I’m open to different formats—diaries, letters, travelogues, and interleaved research—when they add texture and pace rather than slow things down. When a book helps me “stand in a character’s shoes” and connects big historical events to intimate human choices, I’m fully engaged.",
+    "I don’t enjoy books that bog down in exposition, flatten characters with too many similar archetypes, or feel phoned in—long lists of facts without narrative momentum lose me. I’m wary of shallow celebrity memoirs, lightweight women’s‑lit treatments when I expect historical grounding, and writing that toggles awkwardly between overly technical and casual tones. Archaic primary texts are interesting, but if they aren’t presented accessibly I’ll skim rather than suffer through them."
+   ],
+   "dislikes": [
+    "I don’t enjoy books that bog down in exposition, flatten characters with too many similar archetypes, or feel phoned in—long lists of facts without narrative momentum lose me.",
+    "dislikes exposition-heavy",
+    "verbose/dragging",
+    "celebrity memoirs",
+    "light womens‑lit",
+    "uneven tone"
+   ],
+   "candidates": [
+    {
+     "title": "Hawaii",
+     "tip": "Hawaii · James A. Michener · 2002 edition",
+     "picked": true,
+     "ranks": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "title": "The Genius and the Goddess",
+     "tip": "The Genius and the Goddess: Arthur Miller and Marilyn Monroe · Jeffrey Meyers · 2010 edition",
+     "picked": true,
+     "ranks": [
+      11,
+      15,
+      18
+     ]
+    },
+    {
+     "title": "Breaking Open Japan",
+     "tip": "Breaking Open Japan · George Feifer · 2006 edition",
+     "picked": true,
+     "ranks": [
+      8,
+      5,
+      13
+     ]
+    },
+    {
+     "title": "Gap Creek",
+     "tip": "Gap Creek · Robert Morgan",
+     "picked": true,
+     "ranks": [
+      16,
+      17,
+      9
+     ]
+    },
+    {
+     "title": "Shadows of the Workhouse",
+     "tip": "Shadows of the Workhouse · Jennifer Worth · 2008 edition",
+     "picked": true,
+     "ranks": [
+      4,
+      2,
+      1
+     ]
+    },
+    {
+     "title": "Wuthering Heights",
+     "tip": "Wuthering Heights · Emily Bronte, Richard J. Dunn · 2002 edition",
+     "picked": true,
+     "ranks": [
+      20,
+      16,
+      16
+     ]
+    },
+    {
+     "title": "Captain John Smith",
+     "tip": "Captain John Smith: Jamestown and the Birth of the American Dream · Dorothy Hoobler, Thomas Hoobler · 2005 edition",
+     "picked": true,
+     "ranks": [
+      15,
+      1,
+      14
+     ]
+    },
+    {
+     "title": "Travelling to Infinity",
+     "tip": "Travelling to Infinity · Jane Hawking · 2015 edition",
+     "picked": true,
+     "ranks": [
+      10,
+      11,
+      10
+     ]
+    },
+    {
+     "title": "The Romanov Sisters",
+     "tip": "The Romanov Sisters: The Lost Lives of the Daughters of Nicholas and Alexandra · Helen Rappaport · 2014 edition",
+     "picked": true,
+     "ranks": [
+      1,
+      4,
+      8
+     ]
+    },
+    {
+     "title": "The Spy",
+     "tip": "The Spy · Paulo Coelho, Zoe Perry · 2016 edition",
+     "picked": true,
+     "ranks": [
+      18,
+      7,
+      4
+     ]
+    },
+    {
+     "title": "1967",
+     "tip": "1967: Israel, the War, and the Year that Transformed the Middle East · Tom Segev · 2007 edition",
+     "picked": false,
+     "ranks": [
+      5,
+      6,
+      17
+     ]
+    },
+    {
+     "title": "I Know Why the Caged Bird Sings",
+     "tip": "I Know Why the Caged Bird Sings · Maya Angelou · 1993 edition",
+     "picked": false,
+     "ranks": [
+      9,
+      10,
+      2
+     ]
+    },
+    {
+     "title": "Leaving Before the Rains Come",
+     "tip": "Leaving Before the Rains Come · Alexandra Fuller · 2015 edition",
+     "picked": false,
+     "ranks": [
+      14,
+      9,
+      7
+     ]
+    },
+    {
+     "title": "One Litre of Tears",
+     "tip": "One Litre of Tears: A Young Girl's Fight for Life · Aya Kito · 2007 edition",
+     "picked": false,
+     "ranks": [
+      6,
+      13,
+      20
+     ]
+    },
+    {
+     "title": "At the Water's Edge",
+     "tip": "At the Water's Edge · Sara Gruen · 2015 edition",
+     "picked": false,
+     "ranks": [
+      19,
+      18,
+      3
+     ]
+    },
+    {
+     "title": "Spectred Isle (Green Men, #1)",
+     "tip": "Spectred Isle (Green Men, #1) · K.J. Charles · 2017 edition",
+     "picked": false,
+     "ranks": [
+      17,
+      19,
+      12
+     ]
+    },
+    {
+     "title": "Crossing the Tracks",
+     "tip": "Crossing the Tracks · Barbara Stuber · 2010 edition",
+     "picked": false,
+     "ranks": [
+      7,
+      14,
+      15
+     ]
+    },
+    {
+     "title": "The Secret Chord",
+     "tip": "The Secret Chord · Geraldine Brooks · 2015 edition",
+     "picked": false,
+     "ranks": [
+      12,
+      12,
+      5
+     ]
+    },
+    {
+     "title": "Bonhoeffer",
+     "tip": "Bonhoeffer: Pastor, Martyr, Prophet, Spy · Eric Metaxas, Timothy J. Keller · 2010 edition",
+     "picked": false,
+     "ranks": [
+      3,
+      8,
+      19
+     ]
+    },
+    {
+     "title": "The Visionist",
+     "tip": "The Visionist · Rachel Urquhart · 2014 edition",
+     "picked": false,
+     "ranks": [
+      13,
+      20,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+    "__NOTE__": "Step 4 (test): categorical MLP on the full tag vocabulary, a subset of the grid.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_history_biography",
+    "dataset": "goodreads_history_biography",
+    "split": "test",
+    "model": "supervised_tabular_baseline",
+    "seed": 123,
+    "param": {
+        "scoring_function": "interaction_mlp",
+        "hidden_layer_sizes": ["[64]", "[128]", "[64, 32]"],
+        "alpha": 0.0001,
+        "train_pairs": [
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/history_biography/val_test_pairs_random_5x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/history_biography/val_test_pairs_random_10x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/history_biography/val_test_pairs_popularity_weighted_5x_no-eval-candidates.parquet",
+            "${PAPER_DATA_DIR}/goodreads/train_tabular/history_biography/val_test_pairs_popularity_weighted_10x_no-eval-candidates.parquet"
+        ]
+    }
+}

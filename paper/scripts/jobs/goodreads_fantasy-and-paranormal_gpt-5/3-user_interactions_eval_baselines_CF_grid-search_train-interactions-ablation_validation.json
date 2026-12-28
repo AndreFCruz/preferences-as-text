@@ -1,0 +1,19 @@
+{
+    "__NOTE__": "Step 3 (validation): collaborative filtering, 154 hyper-parameter sets at 9 training sizes.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_fantasy_paranormal",
+    "dataset": "goodreads_fantasy_paranormal",
+    "split": "train",
+    "model": "collaborative_filtering_baseline",
+    "seed": 123,
+    "n_train_interactions": [1000, 3000, 10000, 30000, 100000, 300000, 1000000, 3000000, 10000000],
+    "param": {
+        "factors": [10, 25, 50, 100, 250, 500, 1000],
+        "regularization": [0.01, 0.1],
+        "alpha": [0.4, 1.0, 4.0, 10.0, 40.0, 100.0, 400.0, 1000.0, 4000.0, 10000.0, 40000.0],
+        "iterations": 100
+    }
+}

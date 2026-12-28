@@ -1,0 +1,17 @@
+# Reference plotting environment (CPython 3.11 on Linux x86-64). Install from the repository root:
+# `python -m pip install -r paper/requirements/paper.txt`, then `python -m pip install --no-deps ./paper`. The last line
+# installs textprefbench from this checkout with the dependencies pinned above it.
+numpy==2.3.5
+pandas==2.3.3
+pyarrow==23.0.1
+scipy==1.15.1
+scikit-learn==1.8.0
+matplotlib==3.10.8
+seaborn==0.13.2
+tqdm==4.67.1
+python-dotenv==1.0.1
+implicit==0.7.2
+threadpoolctl==3.5.0
+duckdb==1.4.2
+huggingface_hub==1.14.0
+./textprefbench[baselines,link]

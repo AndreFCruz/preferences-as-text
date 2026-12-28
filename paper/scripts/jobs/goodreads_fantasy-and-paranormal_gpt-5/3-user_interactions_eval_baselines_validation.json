@@ -1,0 +1,12 @@
+{
+    "__NOTE__": "Step 3 (validation): random and popularity baselines.",
+    "job_cpus": 8,
+    "job_memory_gb": 256,
+    "job_disk_gb": 300,
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_fantasy_paranormal",
+    "dataset": "goodreads_fantasy_paranormal",
+    "split": "train",
+    "model": ["random_baseline", "review_count_baseline"],
+    "seed": 123
+}

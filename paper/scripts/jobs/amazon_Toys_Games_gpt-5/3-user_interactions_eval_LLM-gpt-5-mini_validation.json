@@ -1,0 +1,15 @@
+{
+    "__NOTE__": "Step 3 (validation): text model, GPT-5-mini scores each validation user's candidates.",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/amazon_toys_games",
+    "dataset": "amazon_toys_games",
+    "split": "train",
+    "model": "azure/gpt-5-mini",
+    "seed": 123,
+    "run_dir": "${PAPER_DATA_DIR}/llm_runs/amazon_toys_games/gpt_5_mini",
+    "param": {
+        "max_api_rpm": 100,
+        "max_api_tpm": 400000,
+        "temperature": 1.0
+    }
+}

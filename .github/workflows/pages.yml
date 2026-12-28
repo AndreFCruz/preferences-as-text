@@ -1,0 +1,43 @@
+# Publishes the project website (the static files of site/) and, under textprefbench/, the documentation (docs/, built
+# by MkDocs with mkdocs.yml) with GitHub Pages. In the repository settings, set
+# Pages > Build and deployment > Source to "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "docs/**", "mkdocs.yml", "textprefbench/src/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Build the documentation into textprefbench/ of the page
+      run: |
+        python -m pip install -r docs/requirements.txt
+        NO_MKDOCS_2_WARNING=1 mkdocs build --strict -d "$RUNNER_TEMP/pages/textprefbench"
+    - name: Add the website, without the tools and the README that maintain it
+      run: rsync -a --exclude /tools --exclude /README.md site/ "$RUNNER_TEMP/pages/"
+    - uses: actions/configure-pages@v5
+    - uses: actions/upload-pages-artifact@v3
+      with:
+        path: ${{ runner.temp }}/pages
+    - id: deployment
+      uses: actions/deploy-pages@v4

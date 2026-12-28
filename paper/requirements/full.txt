@@ -1,0 +1,8 @@
+# Full install, from the repository root: `python -m pip install -r paper/requirements/full.txt`. The light install plus
+# what the LLM steps need (profiles and scores through an API, item tags from embeddings).
+./textprefbench[api,baselines,link,tags]
+./paper
+openai>=2.0
+# Optional: HTCondor Python bindings, only to submit jobs with paper/scripts/submit_htcondor_jobs.py (a dry run does
+# not need them). Install the version that matches your pool.
+# htcondor

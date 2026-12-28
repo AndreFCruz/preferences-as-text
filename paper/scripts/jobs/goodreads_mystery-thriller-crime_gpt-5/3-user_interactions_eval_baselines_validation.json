@@ -1,0 +1,10 @@
+{
+    "__NOTE__": "Step 3 (validation): random and popularity baselines.",
+    "script_path": "${PAPER_REPO_ROOT}/paper/scripts/run_eval.py",
+    "dataset_dir": "${PAPER_DATA_DIR}/datasets/goodreads_mystery_thriller_crime",
+    "dataset": "goodreads_mystery_thriller_crime",
+    "split": "train",
+    "model": ["random_baseline", "review_count_baseline"],
+    "seed": 123,
+    "n_eval_users": 1000
+}

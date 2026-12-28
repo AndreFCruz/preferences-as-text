@@ -1,0 +1,4 @@
+# GLM-5.3-Flash. Always reasons; "max" is the template's default effort.
+template = { reasoning_effort = "max" }
+sampling = { max_tokens = 32768 }    # at 16,384, 1.3% of replies were cut off
+engine = { max_model_len = 49152, max_num_seqs = 128 }  # on 4 GPUs with 180 GB; use 32 on 8 GPUs with 80 GB
